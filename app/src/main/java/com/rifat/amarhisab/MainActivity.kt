@@ -50,6 +50,9 @@ class MainActivity : Activity() {
         webView = WebView(this).apply {
             setBackgroundColor(Color.WHITE)
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false)
+            }
             overScrollMode = View.OVER_SCROLL_NEVER
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
@@ -244,9 +247,9 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.3"
+                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.4"
             } catch (e: Exception) {
-                "4.0.3"
+                "4.0.4"
             }
         }
 

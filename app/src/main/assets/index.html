@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Amar Hisab v4.0.3 — Track Your Hisab!</title>
+<title>Amar Hisab v4.0.4 — Track Your Hisab!</title>
 <style>
   :root {
     --bg: #F3F6F5;
@@ -2645,6 +2645,247 @@
       transition-delay: 0ms !important;
       transition-duration: 90ms !important;
     }
+  
+    /* === ZERO-LAG ANDROID WEBVIEW 60-120FPS ENGINE === */
+    /* Replace giant 500%-wide horizontal slide-track with direct GPU cross-fade + 10px glide */
+    .slide-track {
+      position: relative !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+    .slide-track > .page {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      flex: none !important;
+      height: 100% !important;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 4px 15px 96px;
+      scrollbar-width: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 10px, 0);
+      transition:
+        opacity 160ms ease,
+        transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 210ms;
+      contain: layout style;
+      z-index: 1;
+    }
+    .slide-track > .page.active-page {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 170ms ease,
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+      z-index: 2;
+    }
+    /* ZERO GPU/CPU cost on hidden pages (Budget/Calendar/Report/Lend paused when not visible!) */
+    .slide-track > .page:not(.active-page) * {
+      animation-play-state: paused !important;
+    }
+
+    /* Eliminate redundant GPU layers on category pills & scrolling cards for locked 60-120fps */
+    .cat-pill::after {
+      display: none !important;
+      animation: none !important;
+    }
+    .dlang-btn.active::after {
+      display: none !important;
+      animation: none !important;
+    }
+    .exp-card, .debt-card, .rep-cat-row {
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07) !important;
+      will-change: auto !important;
+    }
+
+    /* Snappy, zero-lag drawer open/close (pure transform on app-shell, zero border-radius repaint!) */
+    .app-shell {
+      border-radius: 0px !important;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .root-stage.drawer-open .app-shell {
+      transform: translate3d(72%, 0, 0) scale3d(0.88, 0.88, 1) !important;
+      border-radius: 22px !important;
+    }
+    .side-drawer {
+      transform: translate3d(-24px, 0, 0) !important;
+      opacity: 0 !important;
+      transition:
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 180ms ease !important;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .root-stage.drawer-open .side-drawer {
+      transform: translate3d(0, 0, 0) !important;
+      opacity: 1 !important;
+    }
+    /* Crisp fast stagger on menu items (short 14ms steps, instant close = zero sluggish feel) */
+    .side-drawer .drawer-lang-bar,
+    .side-drawer .drawer-profile,
+    .side-drawer .drawer-gmail-chip,
+    .side-drawer .drawer-item {
+      opacity: 0;
+      transform: translate3d(-14px, 0, 0);
+      animation: none !important;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease !important;
+      transition-delay: 0ms !important;
+      will-change: auto !important;
+    }
+    .root-stage.drawer-open .side-drawer .drawer-lang-bar,
+    .root-stage.drawer-open .side-drawer .drawer-profile,
+    .root-stage.drawer-open .side-drawer .drawer-gmail-chip,
+    .root-stage.drawer-open .side-drawer .drawer-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease !important;
+    }
+    .root-stage.drawer-open .side-drawer .drawer-lang-bar   { transition-delay: 15ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-profile    { transition-delay: 30ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-gmail-chip { transition-delay: 45ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(1) { transition-delay: 55ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(2) { transition-delay: 70ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(3) { transition-delay: 85ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(4) { transition-delay: 100ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(5) { transition-delay: 115ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(6) { transition-delay: 130ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(7) { transition-delay: 145ms !important; }
+
+  
+    /* === EYE-CATCHING PRISM THEME BUTTON === */
+    .top-right {
+      overflow: visible !important;
+    }
+    .menu-btn#quickThemeBtn {
+      position: relative !important;
+      overflow: visible !important;
+      isolation: isolate;
+      background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 50%, #06B6D4 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow:
+        0 3px 12px rgba(139, 92, 246, 0.52),
+        0 0 6px rgba(236, 72, 153, 0.45),
+        inset 0 1px 5px rgba(255, 255, 255, 0.55) !important;
+      z-index: 4;
+    }
+    
+    .tb-ico {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      font-size: 18px;
+      line-height: 1;
+      pointer-events: none;
+      will-change: transform;
+      animation: tbPaletteTilt 3.2s ease-in-out infinite;
+    }
+    .tb-star {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      font-size: 11px;
+      line-height: 1;
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: tbStarTwinkle 1.8s ease-in-out infinite;
+    }
+    
+    @keyframes tbPaletteTilt {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg) scale3d(1, 1, 1); }
+      50%      { transform: translate3d(0, -1.5px, 0) rotate(8deg) scale3d(1.08, 1.08, 1); }
+    }
+    @keyframes tbStarTwinkle {
+      0%, 100% { transform: scale3d(0.85, 0.85, 1) rotate(0deg); opacity: 0.85; }
+      50%      { transform: scale3d(1.22, 1.22, 1) rotate(18deg); opacity: 1; }
+    }
+
+  
+    /* === UNIVERSAL WHITE-SHEET CONTRAST & BUG FIXES === */
+    .sheet:not(.dark-sheet) {
+      --bg: #F3F6F9;
+      --surface: #FFFFFF;
+      --surface-strong: #E9EFF4;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --muted: #64748B;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #059669;
+      --on-accent: #FFFFFF;
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+    }
+    .sheet:not(.dark-sheet) .sheet-title {
+      color: #0F172A !important;
+    }
+    .sheet:not(.dark-sheet) .sec-reset {
+      color: #334155 !important;
+      text-shadow: none !important;
+      background: #F1F5F9 !important;
+      padding: 6px 12px !important;
+      border-radius: 99px !important;
+      font-weight: 700 !important;
+    }
+    .sheet:not(.dark-sheet) .rem-row,
+    .sheet:not(.dark-sheet) .rem-chip,
+    .sheet:not(.dark-sheet) .tone-row,
+    .sheet:not(.dark-sheet) .upd-card,
+    .sheet:not(.dark-sheet) .gpick-row {
+      background: #F3F6F9 !important;
+      color: #0F172A !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    }
+    .sheet:not(.dark-sheet) .rem-row small,
+    .sheet:not(.dark-sheet) .rem-sub,
+    .sheet:not(.dark-sheet) .upd-row span:first-child {
+      color: #475569 !important;
+    }
+    .sheet:not(.dark-sheet) .rem-chip.active,
+    .sheet:not(.dark-sheet) .tone-row.active {
+      background: #ECFDF5 !important;
+      color: #047857 !important;
+      border-color: #10B981 !important;
+    }
+    .sheet:not(.dark-sheet) .tone-play {
+      background: #E2E8F0 !important;
+      color: #0F172A !important;
+    }
+    .sheet:not(.dark-sheet) .tone-row.active .tone-play {
+      background: #D1FAE5 !important;
+      color: #047857 !important;
+    }
+    .sheet:not(.dark-sheet) .finput,
+    .sheet:not(.dark-sheet) select.finput {
+      background: #F8FAFC !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+    }
+    .sheet:not(.dark-sheet) .btn-sec {
+      background: #F1F5F9 !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+    }
+    .sheet.dark-sheet .sec-reset {
+      color: #F8FAFC !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+      padding: 6px 12px !important;
+      border-radius: 99px !important;
+      text-shadow: none !important;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2746,7 +2987,7 @@
       </div>
       <button class="drawer-upd-ico" id="dAppUpdate" type="button" title="App Update" aria-label="App Update">
         <span class="upd-spin-ico">🔄</span>
-        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.3</span>
+        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.4</span>
       </button>
     </div>
     <button class="drawer-gmail-chip" id="drawerGmailChip" type="button">
@@ -2792,7 +3033,10 @@
       </div>
       <div class="top-right">
         <button class="menu-btn bell-quick-btn" id="quickRemBtn" type="button" title="Notification Reminder" aria-label="Notification Reminder">🔔<span class="bell-dot" id="topRemDot"></span></button>
-        <button class="menu-btn" id="quickThemeBtn" type="button" title="Themes & Background" aria-label="Themes">🎨</button>
+        <button class="menu-btn" id="quickThemeBtn" type="button" title="Themes & Background" aria-label="Themes">
+          <span class="tb-ico">🎨</span>
+          <span class="tb-star" aria-hidden="true">✨</span>
+        </button>
       </div>
     </header>
 
@@ -3276,7 +3520,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.3</span></div>
+      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.4</span></div>
       <div class="upd-row"><span data-i18n="upd_latest">Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span data-i18n="upd_size">APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -3447,7 +3691,7 @@
   </div>
 </div>
 
-<!-- v4.0.3 CLEAN GMAIL & BACKUP SHEET -->
+<!-- v4.0.4 CLEAN GMAIL & BACKUP SHEET -->
 <div class="backdrop" id="backupSheet">
   <div class="sheet">
     <div class="handle"></div>
@@ -3493,7 +3737,7 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
         <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
           <div style="font-size:10px;color:#94A3B8;">App Version</div>
-          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.0.3</div>
+          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.0.4</div>
         </div>
         <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
           <div style="font-size:10px;color:#94A3B8;">Total Records</div>
@@ -3731,7 +3975,12 @@
       ? ["আপনার দৈনিক হিসাব!", "বাজেট ও গড় খরচ", "ক্যালেন্ডার ট্র্যাকার", "মাসিক রিপোর্ট", "দেনা-পাওনা"]
       : ["Track Your Expenses!", "Budget & Average", "Calendar Tracker", "Monthly Report", "Lend & Borrow"];
     document.getElementById("headerTitle").textContent = titles[page];
-    document.getElementById("slideTrack").style.transform = `translate3d(-${(page * 100) / 5}%, 0, 0)`;
+    const pages = document.querySelectorAll("#slideTrack > .page");
+    pages.forEach((p, i) => {
+      const isAct = (i === page);
+      p.classList.toggle("active-page", isAct);
+      if (isAct && p.scrollTop > 0) p.scrollTop = 0;
+    });
     document.querySelectorAll(".bnav-btn").forEach((b, i) => b.classList.toggle("active", i === page));
     document.querySelectorAll(".drawer-item[data-dpage]").forEach(b => b.classList.toggle("active", Number(b.dataset.dpage) === page));
     setDrawer(false);
@@ -4536,7 +4785,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "4.0.3";
+  const FALLBACK_VERSION = "4.0.4";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -5855,7 +6104,7 @@
       sessionStorage.removeItem("amar_hisab_gg_skip");
 
       // Close open sheets/drawer and show fresh Gmail Login Gate
-      document.getElementById("backupModal")?.classList.remove("open");
+      document.getElementById("backupSheet")?.classList.remove("open");
       if (typeof setDrawer === "function") setDrawer(false);
       const ggInp = document.getElementById("ggEmailInput");
       if (ggInp) ggInp.value = "";
