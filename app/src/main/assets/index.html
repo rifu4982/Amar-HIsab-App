@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Amar Hisab v4.0.4 — Track Your Hisab!</title>
+<title>Amar Hisab v4.0.5 — Track Your Hisab!</title>
 <style>
   :root {
     --bg: #F3F6F5;
@@ -2886,6 +2886,69 @@
       text-shadow: none !important;
     }
 
+  
+    /* === FLAGSHIP 120HZ DIRECTIONAL SLIDE & FULL APP POLISH === */
+    /* Directional silky page-to-page slide animation (zero 500% texture lag!) */
+    .slide-track > .page {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 190ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 240ms;
+    }
+    .slide-track > .page.slide-out-left  { transform: translate3d(-20px, 0, 0); }
+    .slide-track > .page.slide-out-right { transform: translate3d(20px, 0, 0); }
+    .slide-track > .page.active-page {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+    }
+    .slide-track > .page.active-page.slide-from-right {
+      animation: pageGlideFromRight 270ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide-track > .page.active-page.slide-from-left {
+      animation: pageGlideFromLeft 270ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes pageGlideFromRight {
+      0%   { opacity: 0; transform: translate3d(28px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes pageGlideFromLeft {
+      0%   { opacity: 0; transform: translate3d(-28px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Silky App Open splash exit */
+    #ytSplash.done {
+      opacity: 0 !important;
+      transform: scale3d(1.04, 1.04, 1) !important;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* Silky Bottom Sheet open & close */
+    .backdrop {
+      transition: opacity 210ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .sheet {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* Tactile spring tap feedback on every interactive element */
+    .swatch, .lux-bg-card, .cat-pill, .btn-pri, .btn-sec, .rem-chip, .tone-row, .menu-btn, .cal-quick-fab, .fab {
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease !important;
+    }
+    .swatch:active, .lux-bg-card:active, .cat-pill:active, .btn-pri:active, .btn-sec:active, .rem-chip:active {
+      transform: scale3d(0.95, 0.95, 1) !important;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2987,7 +3050,7 @@
       </div>
       <button class="drawer-upd-ico" id="dAppUpdate" type="button" title="App Update" aria-label="App Update">
         <span class="upd-spin-ico">🔄</span>
-        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.4</span>
+        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.5</span>
       </button>
     </div>
     <button class="drawer-gmail-chip" id="drawerGmailChip" type="button">
@@ -3520,7 +3583,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.4</span></div>
+      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.5</span></div>
       <div class="upd-row"><span data-i18n="upd_latest">Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span data-i18n="upd_size">APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -3691,7 +3754,7 @@
   </div>
 </div>
 
-<!-- v4.0.4 CLEAN GMAIL & BACKUP SHEET -->
+<!-- v4.0.5 CLEAN GMAIL & BACKUP SHEET -->
 <div class="backdrop" id="backupSheet">
   <div class="sheet">
     <div class="handle"></div>
@@ -3737,7 +3800,7 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
         <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
           <div style="font-size:10px;color:#94A3B8;">App Version</div>
-          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.0.4</div>
+          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.0.5</div>
         </div>
         <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
           <div style="font-size:10px;color:#94A3B8;">Total Records</div>
@@ -3870,6 +3933,7 @@
       if (!Array.isArray(merged.transfers)) merged.transfers = [];
       if (!Array.isArray(merged.debts)) merged.debts = [];
       if (!merged.gmail) merged.gmail = defaultState().gmail;
+      if (merged.bgPhoto) merged.bgPhoto = resolveBgPhoto(merged.bgPhoto);
       if (!merged.mainThemeAppliedV403 && merged.theme === "classic-light" && !merged.bgPhoto) {
         merged.theme = "taupe-amoled";
         merged.bgPhoto = LUXURY_BGS.crimson;
@@ -3880,26 +3944,61 @@
     } catch { return defaultState(); }
   })();
 
+  function compactBgPhoto(uri) {
+    if (!uri) return "";
+    if (uri === LUXURY_BGS.crimson) return "lux:crimson";
+    if (uri === LUXURY_BGS.royal) return "lux:royal";
+    if (uri === LUXURY_BGS.gold) return "lux:gold";
+    return uri;
+  }
+  function resolveBgPhoto(val) {
+    if (!val) return "";
+    if (val === "lux:crimson") return LUXURY_BGS.crimson;
+    if (val === "lux:royal") return LUXURY_BGS.royal;
+    if (val === "lux:gold") return LUXURY_BGS.gold;
+    return val;
+  }
+  function serializeStateCompact(st) {
+    const copy = { ...st, bgPhoto: compactBgPhoto(st.bgPhoto) };
+    return JSON.stringify(copy);
+  }
+
+  let _saveTimer = null;
+  function flushSaveNow(silentCloud = true) {
+    clearTimeout(_saveTimer);
+    _saveTimer = null;
+    try { localStorage.setItem(KEY, serializeStateCompact(state)); } catch {}
+    if (state.gmail && state.gmail.loggedIn && state.gmail.autoSync) {
+      syncToGmailCloud(silentCloud);
+    }
+  }
+
   function syncToGmailCloud(silent = true) {
     if (!state.gmail || !state.gmail.loggedIn || !state.gmail.email) return;
     const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     state.gmail.lastSyncedAt = nowStr;
     try {
       const map = JSON.parse(localStorage.getItem(CLOUD_KEY) || "{}");
+      const compactPayload = JSON.parse(serializeStateCompact(state));
       map[state.gmail.email.toLowerCase()] = {
         savedAt: new Date().toISOString(),
         displayTime: nowStr,
-        payload: JSON.parse(JSON.stringify(state))
+        payload: compactPayload
       };
       localStorage.setItem(CLOUD_KEY, JSON.stringify(map));
     } catch {}
     if (!silent) toast(state.lang === "bn" ? "জিমেইল ক্লাউডে সিঙ্ক হয়েছে!" : "Synced to Gmail Cloud!");
   }
 
+  // ASYNC DEBOUNCED SAVE: Zero UI-thread freeze on theme clicks, sliders, or taps!
   const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
-    if (state.gmail && state.gmail.loggedIn && state.gmail.autoSync) syncToGmailCloud(true);
+    clearTimeout(_saveTimer);
+    _saveTimer = setTimeout(() => flushSaveNow(true), 160);
   };
+  window.addEventListener("pagehide", () => flushSaveNow(true));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) flushSaveNow(true);
+  });
   const fmt = n => "৳" + Math.round(Number(n) || 0).toLocaleString("en-IN");
 
   let page = 0;
@@ -3951,13 +4050,20 @@
 
     const shell = document.getElementById("appShell");
     const dim = document.getElementById("bgDimOverlay");
-    if (state.bgPhoto) {
-      shell.style.backgroundImage = `url(${state.bgPhoto})`;
+    const resolvedBg = resolveBgPhoto(state.bgPhoto);
+    if (resolvedBg) {
+      if (window.__lastBgUri !== resolvedBg) {
+        window.__lastBgUri = resolvedBg;
+        shell.style.backgroundImage = `url(${resolvedBg})`;
+      }
       dim.style.backgroundColor = `rgba(0, 0, 0, ${(state.bgDim ?? 25) / 100})`;
       const isDarkBg = (state.theme === "taupe-amoled" || state.theme === "midnight-teal" || state.theme === "deep-pine" || (state.bgDim ?? 25) >= 22);
       document.body.classList.toggle("has-dark-bg", isDarkBg);
     } else {
-      shell.style.backgroundImage = "none";
+      if (window.__lastBgUri !== "") {
+        window.__lastBgUri = "";
+        shell.style.backgroundImage = "none";
+      }
       dim.style.backgroundColor = "rgba(0, 0, 0, 0)";
       document.body.classList.remove("has-dark-bg");
     }
@@ -3970,20 +4076,39 @@
   }
 
   function goPage(idx) {
-    page = Math.max(0, Math.min(4, idx));
+    const next = Math.max(0, Math.min(4, idx));
+    const prev = page;
+    const dir = next >= prev ? 1 : -1;
+    page = next;
     const titles = state.lang === "bn"
       ? ["আপনার দৈনিক হিসাব!", "বাজেট ও গড় খরচ", "ক্যালেন্ডার ট্র্যাকার", "মাসিক রিপোর্ট", "দেনা-পাওনা"]
       : ["Track Your Expenses!", "Budget & Average", "Calendar Tracker", "Monthly Report", "Lend & Borrow"];
     document.getElementById("headerTitle").textContent = titles[page];
-    const pages = document.querySelectorAll("#slideTrack > .page");
-    pages.forEach((p, i) => {
-      const isAct = (i === page);
-      p.classList.toggle("active-page", isAct);
-      if (isAct && p.scrollTop > 0) p.scrollTop = 0;
-    });
     document.querySelectorAll(".bnav-btn").forEach((b, i) => b.classList.toggle("active", i === page));
     document.querySelectorAll(".drawer-item[data-dpage]").forEach(b => b.classList.toggle("active", Number(b.dataset.dpage) === page));
-    setDrawer(false);
+
+    const wasDrawerOpen = document.getElementById("rootStage").classList.contains("drawer-open");
+    const doSwap = () => {
+      const pages = document.querySelectorAll("#slideTrack > .page");
+      pages.forEach((p, i) => {
+        p.classList.remove("slide-from-right", "slide-from-left", "slide-out-left", "slide-out-right");
+        if (i === page) {
+          if (prev !== page) p.classList.add(dir > 0 ? "slide-from-right" : "slide-from-left");
+          p.classList.add("active-page");
+          if (p.scrollTop > 0) p.scrollTop = 0;
+        } else {
+          if (i === prev && prev !== page) p.classList.add(dir > 0 ? "slide-out-left" : "slide-out-right");
+          p.classList.remove("active-page");
+        }
+      });
+    };
+
+    if (wasDrawerOpen) {
+      setDrawer(false);
+      requestAnimationFrame(() => requestAnimationFrame(doSwap));
+    } else {
+      doSwap();
+    }
   }
 
   function expMonth(e) { return typeof e.month === "number" ? e.month : todayNow.getMonth(); }
@@ -4239,14 +4364,23 @@
   }
 
   function renderSolidThemes() {
-    document.getElementById("themeGrid").innerHTML = SOLID_THEMES.map(t => `
-      <button class="swatch ${state.theme === t.id ? "active" : ""}" data-picktheme="${t.id}" type="button">
-        <div class="swatch-box" style="background:${t.bg}"></div>
-        <div style="font-size:10.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.name}</div>
-      </button>
-    `).join("");
-    document.getElementById("dimSlider").value = state.bgDim || 35;
-    document.getElementById("dimVal").textContent = `${state.bgDim || 35}%`;
+    const grid = document.getElementById("themeGrid");
+    if (!grid.children.length) {
+      grid.innerHTML = SOLID_THEMES.map(t => `
+        <button class="swatch ${state.theme === t.id ? "active" : ""}" data-picktheme="${t.id}" type="button">
+          <div class="swatch-box" style="background:${t.bg}"></div>
+          <div style="font-size:10.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.name}</div>
+        </button>
+      `).join("");
+    } else {
+      grid.querySelectorAll(".swatch").forEach(el => {
+        el.classList.toggle("active", el.dataset.picktheme === state.theme);
+      });
+    }
+    const sl = document.getElementById("dimSlider");
+    const dv = document.getElementById("dimVal");
+    if (sl) sl.value = state.bgDim ?? 28;
+    if (dv) dv.textContent = `${state.bgDim ?? 28}%`;
   }
 
   // Wiring Events
@@ -4785,7 +4919,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "4.0.4";
+  const FALLBACK_VERSION = "4.0.5";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -6237,6 +6371,7 @@
       nextState = {
         ...freshBlankState(currentLang),
         ...JSON.parse(JSON.stringify(snap.payload)),
+        bgPhoto: resolveBgPhoto(snap.payload.bgPhoto),
         gmail: { loggedIn: true, email, autoSync: true, lastSyncedAt: snap.displayTime || nowStr }
       };
     } else {
