@@ -263,7 +263,125 @@
   }
   .filter-fab:active { transform: scale(0.9); }
 
-  /* Hero Wallet Card (Exact Video Style) */
+  /* Cute Monthly Expenses & Income Hero Card (Matches User Screenshot) */
+  .summary-hero {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 18px 18px 14px;
+    margin-bottom: 14px;
+    transition: background-color 0.22s ease;
+  }
+  .sum-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .sum-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tri-down { color: #E05A47; font-size: 10px; }
+  .tri-up { color: #1D9A8A; font-size: 10px; }
+  .sum-exp-val {
+    font-size: 27px;
+    font-weight: 850;
+    color: #E05A47;
+    margin-top: 4px;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sum-inc-val {
+    font-size: 27px;
+    font-weight: 850;
+    color: #1D9A8A;
+    margin-top: 4px;
+    letter-spacing: -0.5px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .sum-mid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    gap: 10px;
+  }
+  .net-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FAF6F0;
+    border: 1.5px solid #E8DFD1;
+    color: #475569;
+    border-radius: 14px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform 0.14s var(--bounce);
+  }
+  .net-pill:active { transform: scale(0.95); }
+  .net-val { font-weight: 850; font-variant-numeric: tabular-nums; }
+  .cat-mascot-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    line-height: 0;
+    transition: transform 0.16s var(--bounce);
+  }
+  .cat-mascot-btn:active { transform: scale(0.88) rotate(-5deg); }
+  .sum-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .sum-edit-link {
+    border: none;
+    background: var(--surface-strong);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Floating "+ Add Khoroc" Pill placed cleanly above the Report tab */
+  .fab-khoroc {
+    position: absolute;
+    right: 14px;
+    bottom: 68px;
+    z-index: 22;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 11px 17px;
+    font-size: 13px;
+    font-weight: 850;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    transition: transform 0.15s var(--bounce), background-color 0.2s ease;
+  }
+  .fab-khoroc:active { transform: scale(0.92); }
+
+  /* Legacy Wallet Stats */
   .wallet-card {
     background: var(--wallet-bg);
     color: var(--wallet-text);
@@ -300,11 +418,58 @@
   .sec-title { font-size: 14px; font-weight: 800; }
   .sec-reset { border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; }
 
+  /* Pastel Category Cards (Food/Drink/Coffee/Fruit + Bangla subtitles) */
   .cat-scroll {
-    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 11px;
+    display: flex; gap: 9px; overflow-x: auto; padding: 2px 0 6px; margin-bottom: 12px;
     scrollbar-width: none;
   }
   .cat-scroll::-webkit-scrollbar { display: none; }
+  .cat-card {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 13px; border-radius: 15px;
+    border: 1.5px solid var(--c-bd, var(--border));
+    background: var(--c-bg, var(--surface));
+    color: #0F172A;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    transition: transform 0.14s var(--bounce), box-shadow 0.16s ease;
+  }
+  .cat-card:active { transform: scale(0.93); }
+  .cat-card.active {
+    border-color: #059669;
+    box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
+  }
+  .cat-card-ico { font-size: 20px; line-height: 1; }
+  .cat-card-en { font-size: 12.5px; font-weight: 800; line-height: 1.15; text-align: left; }
+  .cat-card-bn { font-size: 10px; font-weight: 650; opacity: 0.72; text-align: left; margin-top: 1px; }
+
+  /* Branded Payment Method Tile Grid (Cash, bKash, Nagad, Rocket, Card, Bank) */
+  .pay-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 4px;
+  }
+  .pay-tile {
+    border: none; background: transparent; padding: 3px 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    color: inherit; transition: transform 0.14s var(--bounce);
+  }
+  .pay-tile:active { transform: scale(0.9); }
+  .pay-icon-box {
+    width: 44px; height: 44px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 20px; color: #FFFFFF;
+    border: 2.5px solid transparent;
+    transition: border-color 0.16s ease, transform 0.14s var(--bounce);
+  }
+  .pay-tile.active .pay-icon-box {
+    border-color: #0F172A;
+    transform: translateY(-2px);
+  }
+  .pay-lbl { font-size: 10.5px; font-weight: 750; opacity: 0.85; }
+  .pay-tile.active .pay-lbl { opacity: 1; font-weight: 850; color: #059669; }
+
+  .method-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; color: #FFFFFF;
+  }
   .cat-pill {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 8px 13px; border-radius: 999px;
@@ -582,7 +747,6 @@
       </div>
       <div class="top-right">
         <button class="menu-btn" id="quickThemeBtn" type="button" title="Themes & Background">🎨</button>
-        <button class="add-khoroc-btn" id="topAddBtn" type="button">+ Add Khoroc</button>
       </div>
     </header>
 
@@ -599,32 +763,48 @@
             <button class="filter-fab" id="openFilterBtn" type="button" title="Filters">🎛️</button>
           </div>
 
-          <div class="wallet-card">
-            <div class="wallet-top">
+          <div class="summary-hero">
+            <div class="sum-top">
               <div>
-                <div class="wallet-lbl">Amar Koto Taka Ache (Current Balance)</div>
-                <div class="wallet-bal" id="balText">৳2,440</div>
+                <div class="sum-lbl">Monthly-Expenses <span class="tri-down">▼</span></div>
+                <div class="sum-exp-val" id="monthSpentText">৳ 0</div>
               </div>
-              <button class="edit-wallet-btn" id="editWalletBtn" type="button">Edit Wallet</button>
+              <div style="text-align:right;cursor:pointer;" id="incomeTapBox" title="Tap to edit income">
+                <div class="sum-lbl">Monthly-Income <span class="tri-up">▲</span></div>
+                <div class="sum-inc-val" id="monthIncomeText">৳ 0</div>
+              </div>
             </div>
-            <div class="wallet-stats">
-              <div>
-                <div class="w-stat-lbl">This Month Spent</div>
-                <div class="w-stat-val" id="monthSpentText">৳3,160</div>
-              </div>
-              <div>
-                <div class="w-stat-lbl">Daily Avg</div>
-                <div class="w-stat-val" id="dailyAvgText">৳790</div>
-              </div>
-              <div>
-                <div class="w-stat-lbl">Safe / Day Left</div>
-                <div class="w-stat-val" id="safeDayText">৳137</div>
-              </div>
+
+            <div class="sum-mid">
+              <button class="net-pill" id="editWalletBtn" type="button">
+                <span>Net Balance:</span>
+                <span class="net-val" id="balText" style="color:#1D9A8A;">+৳ 0</span>
+              </button>
+
+              <button class="cat-mascot-btn" id="catWalletBtn" type="button" title="Edit Wallet & Income" aria-label="Edit Wallet">
+                <svg width="52" height="46" viewBox="0 0 64 56" fill="none">
+                  <path d="M14 23 L10 6 L25 14 Z" fill="#FFFDF9" stroke="#2B3042" stroke-width="2.6" stroke-linejoin="round"/>
+                  <path d="M14 20 L12.5 10 L21 15 Z" fill="#F9B4AB"/>
+                  <path d="M50 23 L54 6 L39 14 Z" fill="#F29E63" stroke="#2B3042" stroke-width="2.6" stroke-linejoin="round"/>
+                  <path d="M50 20 L51.5 10 L43 15 Z" fill="#F29E63"/>
+                  <ellipse cx="32" cy="34" rx="22" ry="18" fill="#FFFDF9" stroke="#2B3042" stroke-width="2.6"/>
+                  <circle cx="17" cy="36" r="3.6" fill="#FBC4B8" opacity="0.85"/>
+                  <circle cx="47" cy="36" r="3.6" fill="#FBC4B8" opacity="0.85"/>
+                  <path d="M20 31 Q23 26.5 26 31" stroke="#2B3042" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                  <path d="M38 31 Q41 26.5 44 31" stroke="#2B3042" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                  <path d="M29 36.5 Q32 39.5 35 36.5" stroke="#2B3042" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="sum-foot">
+              <span>Daily Avg: <strong id="dailyAvgText">৳0</strong> · Safe/Day: <strong id="safeDayText">৳0</strong></span>
+              <button class="sum-edit-link" id="editWalletSmallBtn" type="button">Edit Wallet</button>
             </div>
           </div>
 
           <div class="sec-row">
-            <span class="sec-title on-bg">Categories</span>
+            <span class="sec-title on-bg">Categories 🌿</span>
             <button class="sec-reset on-bg-muted" id="resetCatBtn" type="button">Reset</button>
           </div>
           <div class="cat-scroll" id="catPills"></div>
@@ -743,6 +923,8 @@
       </div>
     </div>
 
+    <button class="fab-khoroc" id="topAddBtn" type="button">＋ Add Khoroc</button>
+
     <nav class="bottom-nav" id="bottomNav">
       <button class="bnav-btn active" data-page="0" type="button"><span class="bnav-ico">🏠</span>Home</button>
       <button class="bnav-btn" data-page="1" type="button"><span class="bnav-ico">📊</span>Budget</button>
@@ -765,12 +947,12 @@
       <input type="date" id="aDate" />
     </div>
     <div class="field">
-      <label>Category</label>
-      <div class="pill-wrap" id="fCatWrap"></div>
+      <label>Categories 🌿</label>
+      <div class="cat-scroll" id="fCatWrap" style="margin-bottom:4px;"></div>
     </div>
     <div class="field">
-      <label>Payment Method (Kivabe)</label>
-      <div class="pill-wrap" id="fMethodWrap"></div>
+      <label>Payment Method</label>
+      <div class="pay-grid" id="fMethodWrap"></div>
     </div>
     <div class="field">
       <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:4px;">
@@ -798,7 +980,7 @@
       <input type="text" id="wNameInput" />
     </div>
     <div class="field">
-      <label>Amar Koto Taka Ache (Current Balance ৳)</label>
+      <label>Monthly Income (Mashe Ay ৳)</label>
       <input type="number" id="wBalInput" />
     </div>
     <div class="field">
@@ -806,7 +988,7 @@
       <input type="number" id="wBudgetInput" />
     </div>
     <div class="field">
-      <label>Quick Add Money / Income (+৳)</label>
+      <label>Add Extra Income (+৳)</label>
       <input type="number" id="wAddMoneyInput" placeholder="Optional: add taka to balance" />
     </div>
     <button class="btn-pri" id="saveWalletBtn" type="button" style="width:100%;">Save Changes</button>
@@ -830,32 +1012,18 @@
       <input type="text" id="aTitle" placeholder="e.g. Khana, Rickshaw, Tea..." />
     </div>
     <div class="field">
-      <label>Category</label>
-      <select id="aCat">
-        <option value="Food">🍛 Food</option>
-        <option value="Transport">🚌 Transport</option>
-        <option value="Bills">⚡ Bills</option>
-        <option value="Shopping">🛍️ Shopping</option>
-        <option value="Education">🎓 Education</option>
-        <option value="Health">💊 Health</option>
-        <option value="Others">✨ Others</option>
-      </select>
+      <label>Category 🌿</label>
+      <div class="cat-scroll" id="aCatPicker" style="margin-bottom:2px;"></div>
+      <input type="hidden" id="aCat" value="Food" />
     </div>
-    <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
-      <div>
-        <label>Kivabe (Method)</label>
-        <select id="aMethod">
-          <option value="Cash">Cash</option>
-          <option value="bKash">bKash</option>
-          <option value="Nagad">Nagad</option>
-          <option value="Card">Card</option>
-          <option value="Bank">Bank</option>
-        </select>
-      </div>
-      <div>
-        <label>Kotay (Place)</label>
-        <input type="text" id="aPlace" value="General" placeholder="e.g. Mess, Shop" />
-      </div>
+    <div class="field">
+      <label>Payment Method (Kivabe)</label>
+      <div class="pay-grid" id="aMethodPicker"></div>
+      <input type="hidden" id="aMethod" value="Cash" />
+    </div>
+    <div class="field">
+      <label>Kotay (Place)</label>
+      <input type="text" id="aPlace" value="General" placeholder="e.g. Mess, Restaurant, Shop" />
     </div>
     <button class="btn-pri" id="saveExpBtn" type="button" style="width:100%;">Save Khoroc</button>
   </div>
@@ -911,15 +1079,26 @@
 <script>
 (() => {
   const CATS = [
-    { id: "Food", ico: "🍛", color: "#10B981" },
-    { id: "Transport", ico: "🚌", color: "#38BDF8" },
-    { id: "Bills", ico: "⚡", color: "#F59E0B" },
-    { id: "Shopping", ico: "🛍️", color: "#EC4899" },
-    { id: "Education", ico: "🎓", color: "#6366F1" },
-    { id: "Health", ico: "💊", color: "#F43F5E" },
-    { id: "Others", ico: "✨", color: "#94A3B8" }
+    { id: "Food", bn: "খাবার", ico: "🍔", color: "#F97316", bg: "#FFF3E6", bd: "#FBD3A8" },
+    { id: "Drink", bn: "পানীয়", ico: "🧋", color: "#6366F1", bg: "#EEF2FF", bd: "#C7D2FE" },
+    { id: "Coffee", bn: "কফি ও চা", ico: "☕", color: "#92400E", bg: "#F5F2EB", bd: "#DDD6C7" },
+    { id: "Fruit", bn: "ফলমূল", ico: "🥭", color: "#CA8A04", bg: "#FEFCE8", bd: "#FDE047" },
+    { id: "Groceries", bn: "বাজার", ico: "🥦", color: "#10B981", bg: "#ECFDF5", bd: "#A7F3D0" },
+    { id: "Transport", bn: "যাতায়াত", ico: "🚌", color: "#0284C7", bg: "#F0F9FF", bd: "#BAE6FD" },
+    { id: "Bills", bn: "বিল ও রিচার্জ", ico: "⚡", color: "#D97706", bg: "#FFFBEB", bd: "#FDE68A" },
+    { id: "Shopping", bn: "শপিং", ico: "🛍️", color: "#DB2777", bg: "#FDF2F8", bd: "#FBCFE8" },
+    { id: "Education", bn: "পড়াশোনা", ico: "🎓", color: "#4F46E5", bg: "#EEF2FF", bd: "#C7D2FE" },
+    { id: "Health", bn: "চিকিৎসা", ico: "💊", color: "#E11D48", bg: "#FFF1F2", bd: "#FECDD3" },
+    { id: "Others", bn: "অন্যান্য", ico: "✨", color: "#64748B", bg: "#F1F5F9", bd: "#CBD5E1" }
   ];
-  const METHODS = ["All", "Cash", "bKash", "Nagad", "Card", "Bank"];
+  const PAY_METHODS = [
+    { id: "Cash", ico: "💵", color: "#10B981" },
+    { id: "bKash", ico: "📱", color: "#E2136E" },
+    { id: "Nagad", ico: "📲", color: "#F7941D" },
+    { id: "Rocket", ico: "🚀", color: "#8E24AA" },
+    { id: "Card", ico: "💳", color: "#2563EB" },
+    { id: "Bank", ico: "🏛️", color: "#0F172A" }
+  ];
   const SOLID_THEMES = [
     { id: "classic-light", name: "Classic White", bg: "#F3F6F5" },
     { id: "midnight-teal", name: "Midnight Teal", bg: "#01232C" },
@@ -938,6 +1117,7 @@
     return {
       name: "Amar Hisab",
       balance: 0,
+      income: 0,
       budget: 0,
       theme: "classic-light",
       custom: { bg: "#01232C", surf: "#0A333E", acc: "#2DD4BF", txt: "#F1F8F8" },
@@ -1049,15 +1229,20 @@
     const dailyAvg = Math.round(spent / daysElapsed);
     const safeDay = state.budget > 0 ? Math.max(0, Math.round((state.budget - spent) / daysLeft)) : 0;
 
-    document.getElementById("balText").textContent = fmt(state.balance);
-    document.getElementById("monthSpentText").textContent = fmt(spent);
+    const incVal = Number(state.income || 0);
+    const netVal = incVal - spent;
+    document.getElementById("monthSpentText").textContent = "৳ " + Math.round(spent).toLocaleString("en-IN");
+    document.getElementById("monthIncomeText").textContent = "৳ " + Math.round(incVal).toLocaleString("en-IN");
+    const balEl = document.getElementById("balText");
+    balEl.textContent = (netVal >= 0 ? "+৳ " : "−৳ ") + Math.round(Math.abs(netVal)).toLocaleString("en-IN");
+    balEl.style.color = netVal >= 0 ? "#1D9A8A" : "#E05A47";
     document.getElementById("dailyAvgText").textContent = fmt(dailyAvg);
     document.getElementById("safeDayText").textContent = fmt(safeDay);
 
-    // Category Pills
+    // Pastel Category Cards (Food/খাবার, Drink/পানীয়, Coffee/কফি ও চা, Fruit/ফলমূল...)
     document.getElementById("catPills").innerHTML =
-      `<button class="cat-pill ${activeCat === "All" ? "active" : ""}" data-cat="All" type="button">All</button>` +
-      CATS.map(c => `<button class="cat-pill ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}" type="button"><span class="c-dot" style="background:${c.color}"></span>${c.id}</button>`).join("");
+      `<button class="cat-card ${activeCat === "All" ? "active" : ""}" data-cat="All" style="--c-bg:#FFFFFF;--c-bd:#CBD5E1;" type="button"><span class="cat-card-ico">✨</span><div><div class="cat-card-en">All</div><div class="cat-card-bn">সবগুলো</div></div></button>` +
+      CATS.map(c => `<button class="cat-card ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}" style="--c-bg:${c.bg};--c-bd:${c.bd};" type="button"><span class="cat-card-ico">${c.ico}</span><div><div class="cat-card-en">${c.id}</div><div class="cat-card-bn">${c.bn}</div></div></button>`).join("");
 
     // Filtered List
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -1073,14 +1258,18 @@
 
     document.getElementById("txList").innerHTML = list.length
       ? list.map(e => {
-          const cm = CATS.find(c => c.id === e.cat) || CATS[6];
+          const cm = CATS.find(c => c.id === e.cat) || CATS[CATS.length - 1];
+          const pm = PAY_METHODS.find(m => m.id === e.method) || PAY_METHODS[0];
           return `
             <div class="card" data-delwrap="${e.id}">
               <div class="tx-row">
-                <div class="tx-ico">${cm.ico}</div>
+                <div class="tx-ico" style="background:${cm.bg};border:1px solid ${cm.bd};">${cm.ico}</div>
                 <div class="tx-mid">
                   <div class="tx-title">${e.title}</div>
-                  <div class="tx-sub">📍 ${e.place} · ${e.method} · ${e.time}</div>
+                  <div class="tx-sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">
+                    <span class="method-badge" style="background:${pm.color};">${pm.ico} ${pm.id}</span>
+                    <span>📍 ${e.place} · ${e.time}</span>
+                  </div>
                 </div>
                 <div class="tx-right">
                   <div class="tx-amt">−${fmt(e.amount)}</div>
@@ -1173,7 +1362,8 @@
     });
     document.getElementById("repMethodList").innerHTML = Object.entries(byMethod).sort((a,b)=>b[1]-a[1]).map(([m, amt]) => {
       const p = spent > 0 ? Math.round((amt / spent) * 100) : 0;
-      return `<div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:750;"><span>${m}</span><span>${fmt(amt)} (${p}%)</span></div><div class="prog-track"><div class="prog-fill" style="width:${p}%;background:#0F172A;"></div></div></div>`;
+      const pm = PAY_METHODS.find(x => x.id === m) || PAY_METHODS[0];
+      return `<div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:750;"><span>${pm.ico} ${m}</span><span>${fmt(amt)} (${p}%)</span></div><div class="prog-track"><div class="prog-fill" style="width:${p}%;background:${pm.color};"></div></div></div>`;
     }).join("") || `<div style="opacity:.7;font-size:12px;">No payment records this month.</div>`;
     document.getElementById("repPlaceList").innerHTML = Object.entries(byPlace).sort((a,b)=>b[1]-a[1]).map(([pl, amt]) => {
       const p = spent > 0 ? Math.round((amt / spent) * 100) : 0;
@@ -1231,12 +1421,35 @@
 
   function renderFilterSheet() {
     document.getElementById("fCatWrap").innerHTML =
-      `<button class="pick-chip ${activeCat==="All"?"active":""}" data-fcat="All" type="button">All</button>` +
-      CATS.map(c => `<button class="pick-chip ${activeCat===c.id?"active":""}" data-fcat="${c.id}" type="button">${c.ico} ${c.id}</button>`).join("");
-    document.getElementById("fMethodWrap").innerHTML =
-      METHODS.map(m => `<button class="pick-chip ${activeMethod===m?"active":""}" data-fmethod="${m}" type="button">${m}</button>`).join("");
+      `<button class="cat-card ${activeCat==="All"?"active":""}" data-fcat="All" style="--c-bg:#F8FAFC;--c-bd:#CBD5E1;padding:7px 11px;" type="button"><span class="cat-card-ico" style="font-size:16px;">✨</span><span class="cat-card-en">All</span></button>` +
+      CATS.map(c => `<button class="cat-card ${activeCat===c.id?"active":""}" data-fcat="${c.id}" style="--c-bg:${c.bg};--c-bd:${c.bd};padding:7px 11px;" type="button"><span class="cat-card-ico" style="font-size:16px;">${c.ico}</span><span class="cat-card-en">${c.id}</span></button>`).join("");
+
+    document.getElementById("fMethodWrap").innerHTML = PAY_METHODS.map(m => `
+      <button class="pay-tile ${activeMethod===m.id ? "active" : ""}" data-fmethod="${m.id}" type="button">
+        <div class="pay-icon-box" style="background:${m.color};">${m.ico}</div>
+        <span class="pay-lbl">${m.id}</span>
+      </button>
+    `).join("");
+
     document.getElementById("fMaxRange").value = maxAmt;
-    document.getElementById("fMaxLabel").textContent = maxAmt >= 10000 ? "Any" : fmt(maxAmt);
+    document.getElementById("fMaxLabel").textContent = maxAmt >= 10000 ? "Any amount" : fmt(maxAmt);
+  }
+
+  function renderAddPickers() {
+    const curCat = document.getElementById("aCat").value || "Food";
+    const curMet = document.getElementById("aMethod").value || "Cash";
+    document.getElementById("aCatPicker").innerHTML = CATS.map(c => `
+      <button class="cat-card ${curCat===c.id ? "active" : ""}" data-acat="${c.id}" style="--c-bg:${c.bg};--c-bd:${c.bd};padding:7px 11px;" type="button">
+        <span class="cat-card-ico" style="font-size:17px;">${c.ico}</span>
+        <div><div class="cat-card-en">${c.id}</div><div class="cat-card-bn">${c.bn}</div></div>
+      </button>
+    `).join("");
+    document.getElementById("aMethodPicker").innerHTML = PAY_METHODS.map(m => `
+      <button class="pay-tile ${curMet===m.id ? "active" : ""}" data-amet="${m.id}" type="button">
+        <div class="pay-icon-box" style="background:${m.color};">${m.ico}</div>
+        <span class="pay-lbl">${m.id}</span>
+      </button>
+    `).join("");
   }
 
   function renderSolidThemes() {
@@ -1303,7 +1516,7 @@
   const openWallet = () => {
     setDrawer(false);
     document.getElementById("wNameInput").value = state.name;
-    document.getElementById("wBalInput").value = state.balance;
+    document.getElementById("wBalInput").value = state.income || 0;
     document.getElementById("wBudgetInput").value = state.budget;
     document.getElementById("wAddMoneyInput").value = "";
     document.getElementById("walletSheet").classList.add("open");
@@ -1314,6 +1527,9 @@
     document.getElementById("themeSheet").classList.add("open");
   };
   document.getElementById("editWalletBtn").addEventListener("click", openWallet);
+  document.getElementById("catWalletBtn").addEventListener("click", openWallet);
+  document.getElementById("incomeTapBox").addEventListener("click", openWallet);
+  document.getElementById("editWalletSmallBtn").addEventListener("click", openWallet);
   document.getElementById("budgetEditBtn").addEventListener("click", openWallet);
   document.getElementById("dWallet").addEventListener("click", openWallet);
   document.getElementById("quickThemeBtn").addEventListener("click", openThemes);
@@ -1332,6 +1548,7 @@
     const m = exp ? expMonth(exp) : viewMonth;
     const d = exp ? exp.day : (selectedCalDay || (viewYear === todayNow.getFullYear() && viewMonth === todayNow.getMonth() ? todayNow.getDate() : 1));
     document.getElementById("aDate").value = `${y}-${pad2(m + 1)}-${pad2(d)}`;
+    renderAddPickers();
     document.getElementById("addSheet").classList.add("open");
   }
   document.getElementById("topAddBtn").addEventListener("click", () => openAddEditSheet(null));
@@ -1340,6 +1557,7 @@
     setDrawer(false);
     if (confirm("Shob hisab & balance clear korben?")) {
       state.expenses = [];
+      state.income = 0;
       state.balance = 0;
       state.budget = 0;
       save(); render();
@@ -1361,7 +1579,7 @@
     const bal = Number(document.getElementById("wBalInput").value) || 0;
     const bud = Math.max(0, Number(document.getElementById("wBudgetInput").value) || 0);
     const addM = Math.max(0, Number(document.getElementById("wAddMoneyInput").value) || 0);
-    state.name = nm; state.balance = bal + addM; state.budget = bud;
+    state.name = nm; state.income = bal + addM; state.balance = Math.max(0, state.income - state.expenses.reduce((s,e)=>s+Number(e.amount),0)); state.budget = bud;
     save(); render();
     document.getElementById("walletSheet").classList.remove("open");
     toast(addM > 0 ? `Added ${fmt(addM)} to balance!` : "Wallet updated!");
@@ -1410,6 +1628,15 @@
     document.getElementById("addSheet").classList.remove("open");
   });
 
+  document.getElementById("aCatPicker").addEventListener("click", e => {
+    const b = e.target.closest("[data-acat]");
+    if (b) { document.getElementById("aCat").value = b.dataset.acat; renderAddPickers(); }
+  });
+  document.getElementById("aMethodPicker").addEventListener("click", e => {
+    const b = e.target.closest("[data-amet]");
+    if (b) { document.getElementById("aMethod").value = b.dataset.amet; renderAddPickers(); }
+  });
+
   // Filters & Category clicks
   document.getElementById("catPills").addEventListener("click", e => {
     const p = e.target.closest("[data-cat]");
@@ -1429,7 +1656,7 @@
     const fc = e.target.closest("[data-fcat]");
     if (fc) { activeCat = fc.dataset.fcat; renderFilterSheet(); }
     const fm = e.target.closest("[data-fmethod]");
-    if (fm) { activeMethod = fm.dataset.fmethod; renderFilterSheet(); }
+    if (fm) { activeMethod = (activeMethod === fm.dataset.fmethod ? "All" : fm.dataset.fmethod); renderFilterSheet(); }
   });
   document.getElementById("fMaxRange").addEventListener("input", e => {
     maxAmt = Number(e.target.value);
