@@ -2576,24 +2576,24 @@
       backface-visibility: hidden;
     }
 
-    /* === SILKY MENU OPEN & CLOSE SPRING CASCADE ANIMATION === */
+    /* === SILKY MENU OPEN & CLOSE SLIDE ANIMATION (ZERO GLITCH, PURE GPU) === */
     .side-drawer {
-      transform: translate3d(-28px, 0, 0) scale3d(0.96, 0.96, 1) !important;
+      transform: translate3d(-32px, 0, 0) !important;
       opacity: 0 !important;
       transition:
-        transform 300ms cubic-bezier(0.22, 1.12, 0.36, 1),
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
         opacity 220ms ease !important;
       will-change: transform, opacity;
     }
     .root-stage.drawer-open .side-drawer {
-      transform: translate3d(0, 0, 0) scale3d(1, 1, 1) !important;
+      transform: translate3d(0, 0, 0) !important;
       opacity: 1 !important;
     }
 
     .app-shell {
+      border-radius: 0px;
       transition:
-        transform 320ms cubic-bezier(0.22, 1.14, 0.36, 1),
-        border-radius 280ms ease,
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
         background-color 220ms ease !important;
       will-change: transform;
     }
@@ -2602,60 +2602,49 @@
       border-radius: 26px !important;
     }
 
-    /* Staggered spring slide-in on open + gentle up-down float after landing */
+    /* Clean pure-transition stagger (zero animation/transition conflict!) */
     .side-drawer .drawer-lang-bar,
     .side-drawer .drawer-profile,
-    .side-drawer .drawer-gmail-chip {
-      opacity: 0;
-      transform: translate3d(-18px, 0, 0);
-      transition: transform 280ms cubic-bezier(0.22, 1.2, 0.36, 1), opacity 200ms ease;
-    }
-    .root-stage.drawer-open .side-drawer .drawer-lang-bar {
-      opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 30ms;
-    }
-    .root-stage.drawer-open .side-drawer .drawer-profile {
-      opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 65ms;
-    }
-    .root-stage.drawer-open .side-drawer .drawer-gmail-chip {
-      opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 95ms;
-    }
-
+    .side-drawer .drawer-gmail-chip,
     .side-drawer .drawer-item {
       opacity: 0;
-      transform: translate3d(-26px, 0, 0) scale3d(0.95, 0.95, 1);
+      transform: translate3d(-18px, 0, 0);
       animation: none !important;
       transition:
-        transform 240ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
         opacity 180ms ease,
-        background-color 160ms ease !important;
+        background-color 150ms ease !important;
+      transition-delay: 0ms !important;
+      will-change: transform, opacity;
     }
+    .root-stage.drawer-open .side-drawer .drawer-lang-bar,
+    .root-stage.drawer-open .side-drawer .drawer-profile,
+    .root-stage.drawer-open .side-drawer .drawer-gmail-chip,
     .root-stage.drawer-open .side-drawer .drawer-item {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-      animation:
-        drawerCascadeIn 380ms cubic-bezier(0.22, 1.24, 0.36, 1) var(--stagger, 0ms) both,
-        smoothUpDown 3.4s ease-in-out calc(420ms + var(--stagger, 0ms)) infinite !important;
-      animation-play-state: running !important;
+      transform: translate3d(0, 0, 0);
+      animation: none !important;
+      transition:
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 230ms ease,
+        background-color 150ms ease !important;
     }
-    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(1) { --stagger: 60ms; }
-    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(2) { --stagger: 95ms; }
-    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(3) { --stagger: 130ms; }
-    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(4) { --stagger: 165ms; }
-    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(5) { --stagger: 200ms; }
-    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(6) { --stagger: 235ms; }
-    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(7) { --stagger: 270ms; }
+    .root-stage.drawer-open .side-drawer .drawer-lang-bar  { transition-delay: 20ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-profile   { transition-delay: 45ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-gmail-chip{ transition-delay: 70ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(1) { transition-delay: 85ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(2) { transition-delay: 110ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(3) { transition-delay: 135ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(4) { transition-delay: 160ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(5) { transition-delay: 185ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(6) { transition-delay: 210ms !important; }
+    .root-stage.drawer-open .side-drawer .drawer-item:nth-of-type(7) { transition-delay: 235ms !important; }
 
-    @keyframes drawerCascadeIn {
-      0% {
-        opacity: 0;
-        transform: translate3d(-28px, 6px, 0) scale3d(0.94, 0.94, 1);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-      }
+    .root-stage.drawer-open .side-drawer .drawer-item:active {
+      transform: scale3d(0.96, 0.96, 1) !important;
+      transition-delay: 0ms !important;
+      transition-duration: 90ms !important;
     }
-
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4588,7 +4577,7 @@
   const drawerBadgeEl = document.getElementById("drawerUpdateBadge");
   if (drawerBadgeEl) drawerBadgeEl.textContent = "v" + INSTALLED_VER;
 
-  async function checkForAppUpdate(silent = false) {
+  async function checkForAppUpdate(silent = false, autoPopup = false) {
     const statusBox = document.getElementById("updStatusBox");
     const statusText = document.getElementById("updStatusText");
     const currEl = document.getElementById("updCurrVer");
@@ -4655,7 +4644,7 @@
         drawerBadgeEl.classList.remove("has-update");
       }
 
-      if (silent) {
+      if (silent && !(autoPopup && isNewer)) {
         if (isNewer) toast("New update v" + tag + " available! (Menu → App Update)");
         return;
       }
@@ -4670,9 +4659,13 @@
       if (isNewer) {
         statusBox.className = "upd-status available";
         statusBox.firstElementChild.textContent = "🚀";
-        statusText.textContent = "New Update Available: v" + tag;
-        dlBtn.textContent = "⬇️ Download v" + tag + " APK";
+        statusText.textContent = state.lang === "bn" ? ("নতুন আপডেট এসেছে: v" + tag) : ("New Update Available: v" + tag);
+        dlBtn.textContent = state.lang === "bn" ? ("⬇️ v" + tag + " APK ডাউনলোড করুন") : ("⬇️ Download v" + tag + " APK");
         dlBtn.style.display = "block";
+        if (autoPopup && !sessionStorage.getItem("amar_hisab_upd_popup_shown")) {
+          sessionStorage.setItem("amar_hisab_upd_popup_shown", "1");
+          document.getElementById("updateModal")?.classList.add("open");
+        }
       } else {
         statusBox.className = "upd-status latest";
         statusBox.firstElementChild.textContent = "✅";
@@ -6027,6 +6020,8 @@
 
     sendWelcomeToUserGmail(email);
     maybeShowMonthlyWalletSetup();
+    // Auto-check GitHub for new app update right after Gmail login and popup if newer version exists
+    setTimeout(() => checkForAppUpdate(true, true), 900);
   }
 
   window.onGoogleAccountPicked = function(email) {
@@ -6308,6 +6303,7 @@
     } else {
       gate.classList.remove("show");
       setTimeout(maybeShowMonthlyWalletSetup, 1750);
+      if (isLoggedIn) setTimeout(() => checkForAppUpdate(true, true), 2200);
     }
   })();
   updateRemGmailUI();
