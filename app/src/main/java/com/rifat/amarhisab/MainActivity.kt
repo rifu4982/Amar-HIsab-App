@@ -3,12 +3,16 @@ package com.rifat.amarhisab
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlarmManager
+import android.app.NotificationManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Base64
 import android.view.View
 import android.webkit.JavascriptInterface
@@ -37,7 +41,6 @@ class MainActivity : Activity() {
         ReminderReceiver.ensureDefaultScheduled(this)
 
         webView = WebView(this).apply {
-            // Matches Theme.AmarHisab windowBackground (#FFFFFF) for zero startup flash/glitch
             setBackgroundColor(Color.WHITE)
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -147,9 +150,9 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                packageManager.getPackageInfo(packageName, 0).versionName ?: "3.7.0"
+                packageManager.getPackageInfo(packageName, 0).versionName ?: "3.7.1"
             } catch (e: Exception) {
-                "3.7.0"
+                "3.7.1"
             }
         }
 
@@ -172,20 +175,53 @@ class MainActivity : Activity() {
             startTime: String,
             intervalHours: Int,
             quietNight: Boolean,
+            customTimesCsv: String,
             message: String,
             soundId: String
-        ) {
+        ): String {
+            if (enabled) {
+                runOnUiThread { requestNotificationPermissionIfNeeded() }
+            }
+            return ReminderReceiver.saveConfigAndSchedule(
+                context = this@MainActivity,
+                enabled = enabled,
+                startTime = startTime,
+                intervalHours = intervalHours,
+                quietNight = quietNight,
+                customTimesCsv = customTimesCsv,
+                message = message,
+                soundId = soundId
+            )
+        }
+
+        @JavascriptInterface
+        fun getNotifStatus(): String {
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val notifOk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                nm.areNotificationsEnabled()
+            } else true
+            val am = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val exactOk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                am.canScheduleExactAlarms()
+            } else true
+            val nextText = ReminderReceiver.getNextAlarmDisplay(this@MainActivity).replace("\"", "'")
+            return "{\"notifOk\":$notifOk,\"exactOk\":$exactOk,\"nextText\":\"$nextText\"}"
+        }
+
+        @JavascriptInterface
+        fun openNotifSettings() {
             runOnUiThread {
-                if (enabled) requestNotificationPermissionIfNeeded()
-                ReminderReceiver.saveConfigAndSchedule(
-                    context = this@MainActivity,
-                    enabled = enabled,
-                    startTime = startTime,
-                    intervalHours = intervalHours,
-                    quietNight = quietNight,
-                    message = message,
-                    soundId = soundId
-                )
+                try {
+                    val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                            putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                        }
+                    } else {
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+                    }
+                    startActivity(intent)
+                } catch (_: Exception) {
+                }
             }
         }
 

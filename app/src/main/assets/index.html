@@ -1123,6 +1123,81 @@
     line-height: 1.45;
   }
 
+
+  .custom-time-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .custom-time-row input[type="time"] {
+    flex: 1;
+  }
+  .custom-time-add {
+    border: none;
+    background: #059669;
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .custom-time-add:active { transform: scale(0.96); }
+  .time-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .time-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #047857;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .time-chip button {
+    border: none;
+    background: transparent;
+    color: #DC2626;
+    font-weight: 900;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+  .perm-warn {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    color: #BE123C;
+    font-size: 11.5px;
+    font-weight: 750;
+    margin-bottom: 10px;
+  }
+  .perm-warn button {
+    border: none;
+    background: #BE123C;
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
 </style>
 </head>
 <body data-theme="classic-light">
@@ -1180,7 +1255,7 @@
     <button class="drawer-item" id="dThemes" type="button">🎨 <span>Themes &amp; BG Photo</span></button>
     <button class="drawer-item" id="dBackup" type="button">💾 <span>Backup Data (JSON)</span></button>
     <button class="drawer-item" id="dReminder" type="button">🔔 <span>Notification Reminder</span><span class="drawer-badge" id="drawerRemBadge">5h ON</span></button>
-    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span>App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.7.0</span></button>
+    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span>App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.7.1</span></button>
     <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span>Clear All Hisab</span></button>
   </aside>
 
@@ -1541,6 +1616,11 @@
       </label>
     </div>
 
+    <div class="perm-warn" id="remPermWarn">
+      <span>⚠️ Notification permission off ache!</span>
+      <button id="remFixPermBtn" type="button">Allow Now</button>
+    </div>
+
     <div class="rem-schedule-preview" id="remScheduleText">
       ⏰ Daily start 10:00 AM • Repeats every 5 hours (10:00 AM, 3:00 PM, 8:00 PM)
     </div>
@@ -1567,6 +1647,15 @@
         <button class="notif-pill" data-hours="6" type="button">Every 6h</button>
         <button class="notif-pill" data-hours="24" type="button">1x Daily</button>
       </div>
+    </div>
+
+    <div class="field" style="margin-bottom:10px;">
+      <label>Exact Custom Time (Jototay set korba tototay bajbe)</label>
+      <div class="custom-time-row">
+        <input type="time" id="remCustomTimeInput" value="21:00" />
+        <button class="custom-time-add" id="remAddCustomTimeBtn" type="button">＋ Add Time</button>
+      </div>
+      <div class="time-chips" id="remCustomChips"></div>
     </div>
 
     <div class="toggle-row" style="margin-bottom:10px;">
@@ -1607,7 +1696,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.7.0</span></div>
+      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.7.1</span></div>
       <div class="upd-row"><span>Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span>APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -2387,7 +2476,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "3.7.0";
+  const FALLBACK_VERSION = "3.7.1";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -2556,10 +2645,12 @@
   let remCfg = (() => {
     try {
       const r = localStorage.getItem(REM_KEY);
-      return r ? { enabled: true, startTime: "10:00", intervalHours: 5, quietNight: true, lang: "en", sound: "tone_coin", ...JSON.parse(r) }
-               : { enabled: true, startTime: "10:00", intervalHours: 5, quietNight: true, lang: "en", sound: "tone_coin" };
+      const base = { enabled: true, startTime: "10:00", intervalHours: 5, quietNight: true, customTimes: [], lang: "en", sound: "tone_coin" };
+      const parsed = r ? { ...base, ...JSON.parse(r) } : base;
+      if (!Array.isArray(parsed.customTimes)) parsed.customTimes = [];
+      return parsed;
     } catch {
-      return { enabled: true, startTime: "10:00", intervalHours: 5, quietNight: true, lang: "en", sound: "tone_coin" };
+      return { enabled: true, startTime: "10:00", intervalHours: 5, quietNight: true, customTimes: [], lang: "en", sound: "tone_coin" };
     }
   })();
 
@@ -2642,11 +2733,25 @@
       slots.push(format12h(mDay));
       if (remCfg.intervalHours >= 24) break;
     }
+    const customFmt = (remCfg.customTimes || []).map(ct => {
+      const [ch, cm] = ct.split(":").map(Number);
+      return format12h((ch || 0) * 60 + (cm || 0));
+    });
+    let nextNative = "";
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge.getNotifStatus === "function") {
+        const st = JSON.parse(window.AndroidBridge.getNotifStatus() || "{}");
+        const warn = document.getElementById("remPermWarn");
+        if (warn) warn.style.display = st.notifOk === false ? "flex" : "none";
+        if (st.nextText && st.nextText !== "OFF") nextNative = ` • Next Exact: ${st.nextText}`;
+      }
+    } catch (_) {}
     if (el) {
-      el.textContent = `⏰ Daily from ${format12h(startM)} • Every ${remCfg.intervalHours}h → ${slots.join(", ")}`;
+      const customPart = customFmt.length ? ` | Exact: ${customFmt.join(", ")}` : "";
+      el.textContent = `⏰ Every ${remCfg.intervalHours}h (${slots.join(", ")})${customPart}${nextNative}`;
     }
     if (badge) {
-      badge.textContent = remCfg.intervalHours >= 24 ? "Daily ON" : `${remCfg.intervalHours}h ON`;
+      badge.textContent = customFmt.length ? `${remCfg.intervalHours}h+${customFmt.length}` : (remCfg.intervalHours >= 24 ? "Daily ON" : `${remCfg.intervalHours}h ON`);
     }
   }
 
@@ -2668,6 +2773,16 @@
       </div>
     `).join("");
 
+    const chipsEl = document.getElementById("remCustomChips");
+    if (chipsEl) {
+      const cts = remCfg.customTimes || [];
+      chipsEl.innerHTML = cts.length
+        ? cts.map((ct, idx) => {
+            const [ch, cm] = ct.split(":").map(Number);
+            return `<span class="time-chip">⏰ ${format12h((ch || 0) * 60 + (cm || 0))}<button type="button" data-del-ctime="${idx}" aria-label="Remove">✕</button></span>`;
+          }).join("")
+        : `<span style="font-size:11px;color:var(--muted);font-weight:600;">Kono extra exact time add kora hoyni (chaile upore time diye ＋ Add Time dao)</span>`;
+    }
     updateReminderPreviewText();
   }
 
@@ -2745,15 +2860,49 @@
   });
 
   document.getElementById("remTestBtn").addEventListener("click", showNotifPopupDemo);
+  document.getElementById("remFixPermBtn").addEventListener("click", () => {
+    if (window.AndroidBridge && typeof window.AndroidBridge.openNotifSettings === "function") {
+      window.AndroidBridge.openNotifSettings();
+    }
+  });
+  document.getElementById("remAddCustomTimeBtn").addEventListener("click", () => {
+    const val = (document.getElementById("remCustomTimeInput").value || "").trim();
+    if (!val || !val.includes(":")) return;
+    if (!Array.isArray(remCfg.customTimes)) remCfg.customTimes = [];
+    if (!remCfg.customTimes.includes(val)) {
+      remCfg.customTimes.push(val);
+      remCfg.customTimes.sort();
+      renderReminderSheet();
+      toast("Exact time added! Save Reminder chapo");
+    }
+  });
+  document.getElementById("remCustomChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-del-ctime]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.delCtime);
+    remCfg.customTimes.splice(idx, 1);
+    renderReminderSheet();
+  });
+
   document.getElementById("remSaveBtn").addEventListener("click", () => {
     localStorage.setItem(REM_KEY, JSON.stringify(remCfg));
     const msg = remCfg.lang === "bn" ? "আজকের হিসাব লেখা হয়েছে তো ??" : "Ajker hishab lekha hoyeche to ??";
+    const customCsv = (remCfg.customTimes || []).join(",");
+    let nextLabel = "";
     if (window.AndroidBridge && typeof window.AndroidBridge.scheduleReminder === "function") {
-      window.AndroidBridge.scheduleReminder(!!remCfg.enabled, remCfg.startTime, Number(remCfg.intervalHours), !!remCfg.quietNight, msg, remCfg.sound);
+      nextLabel = window.AndroidBridge.scheduleReminder(
+        !!remCfg.enabled,
+        remCfg.startTime,
+        Number(remCfg.intervalHours),
+        !!remCfg.quietNight,
+        customCsv,
+        msg,
+        remCfg.sound
+      ) || "";
     }
     updateReminderPreviewText();
     document.getElementById("reminderModal").classList.remove("open");
-    toast(remCfg.enabled ? `Reminder set! Every ${remCfg.intervalHours}h 🔔` : "Reminder turned off");
+    toast(remCfg.enabled ? (nextLabel ? `Exact Alarm Set: ${nextLabel} 🔔` : `Reminder set! Every ${remCfg.intervalHours}h 🔔`) : "Reminder turned off");
   });
 
   updateReminderPreviewText();
