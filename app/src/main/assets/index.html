@@ -1198,6 +1198,36 @@
     white-space: nowrap;
   }
 
+
+  /* Top-of-Menu Language Switcher (English / বাংলা) */
+  .drawer-lang-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
+    padding: 4px;
+    margin-bottom: 14px;
+  }
+  .dlang-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    background: transparent;
+    color: #94A3B8;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  }
+  .dlang-btn:active { transform: scale(0.95); }
+  .dlang-btn.active {
+    background: #10B981;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+  }
+
 </style>
 </head>
 <body data-theme="classic-light">
@@ -1235,28 +1265,32 @@
 
   <!-- SLIDE-OVER SIDE DRAWER (Exact Video 00:13 - 00:16) -->
   <aside class="side-drawer">
+    <div class="drawer-lang-bar" id="drawerLangBar">
+      <button class="dlang-btn active" data-applang="en" type="button">English</button>
+      <button class="dlang-btn" data-applang="bn" type="button">বাংলা</button>
+    </div>
     <div class="drawer-profile">
       <div class="drawer-avatar" id="drawerInitial">A</div>
       <div>
-        <div class="drawer-hello">Hello 👋</div>
+        <div class="drawer-hello" data-i18n="hello">Hello 👋</div>
         <div class="drawer-name" id="drawerName">Amar Hisab</div>
       </div>
     </div>
 
-    <button class="drawer-item active" data-dpage="0" type="button">🏠 <span>Home &amp; Khoroc</span></button>
-    <button class="drawer-item" data-dpage="1" type="button">📊 <span>Budget &amp; Average</span></button>
-    <button class="drawer-item" data-dpage="2" type="button">📅 <span>Calendar Tracker</span></button>
-    <button class="drawer-item" data-dpage="3" type="button">📄 <span>Monthly Report</span></button>
+    <button class="drawer-item active" data-dpage="0" type="button">🏠 <span data-i18n="nav_home">Home &amp; Expenses</span></button>
+    <button class="drawer-item" data-dpage="1" type="button">📊 <span data-i18n="nav_budget">Budget &amp; Average</span></button>
+    <button class="drawer-item" data-dpage="2" type="button">📅 <span data-i18n="nav_cal">Calendar Tracker</span></button>
+    <button class="drawer-item" data-dpage="3" type="button">📄 <span data-i18n="nav_rep">Monthly Report</span></button>
 
     <div class="drawer-sep"></div>
 
-    <button class="drawer-item" id="dAddExp" type="button">⊕ <span>Add New Expense</span></button>
-    <button class="drawer-item" id="dWallet" type="button">👛 <span>Wallet &amp; Profile</span></button>
-    <button class="drawer-item" id="dThemes" type="button">🎨 <span>Themes &amp; BG Photo</span></button>
-    <button class="drawer-item" id="dBackup" type="button">💾 <span>Backup Data (JSON)</span></button>
-    <button class="drawer-item" id="dReminder" type="button">🔔 <span>Notification Reminder</span><span class="drawer-badge" id="drawerRemBadge">5h ON</span></button>
-    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span>App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.7.1</span></button>
-    <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span>Clear All Hisab</span></button>
+    <button class="drawer-item" id="dAddExp" type="button">⊕ <span data-i18n="nav_add">Add New Expense</span></button>
+    <button class="drawer-item" id="dWallet" type="button">👛 <span data-i18n="nav_wallet">Wallet &amp; Profile</span></button>
+    <button class="drawer-item" id="dThemes" type="button">🎨 <span data-i18n="nav_themes">Themes &amp; BG Photo</span></button>
+    <button class="drawer-item" id="dBackup" type="button">💾 <span data-i18n="nav_backup">Backup Data (JSON)</span></button>
+    <button class="drawer-item" id="dReminder" type="button">🔔 <span data-i18n="nav_rem">Notification Reminder</span><span class="drawer-badge" id="drawerRemBadge">5h ON</span></button>
+    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span data-i18n="nav_upd">App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.8.0</span></button>
+    <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span data-i18n="nav_clear">Clear All Records</span></button>
   </aside>
 
   <!-- MAIN SLIDING APP SHELL -->
@@ -1293,18 +1327,18 @@
           <div class="summary-hero">
             <div class="sum-top">
               <div>
-                <div class="sum-lbl">Monthly-Expenses <span class="tri-down">▼</span></div>
+                <div class="sum-lbl"><span data-i18n="m_exp">Monthly Expenses</span> <span class="tri-down">▼</span></div>
                 <div class="sum-exp-val" id="monthSpentText">৳ 0</div>
               </div>
               <div style="text-align:right;cursor:pointer;" id="incomeTapBox" title="Tap to edit income">
-                <div class="sum-lbl">Monthly-Income <span class="tri-up">▲</span></div>
+                <div class="sum-lbl"><span data-i18n="m_inc">Monthly Income</span> <span class="tri-up">▲</span></div>
                 <div class="sum-inc-val" id="monthIncomeText">৳ 0</div>
               </div>
             </div>
 
             <div class="sum-mid">
               <button class="net-pill" id="editWalletBtn" type="button">
-                <span>Net Balance:</span>
+                <span data-i18n="net_bal">Net Balance:</span>
                 <span class="net-val" id="balText" style="color:#1D9A8A;">+৳ 0</span>
               </button>
 
@@ -1325,21 +1359,21 @@
             </div>
 
             <div class="sum-foot">
-              <span>Daily Avg: <strong id="dailyAvgText">৳0</strong> · Safe/Day: <strong id="safeDayText">৳0</strong></span>
-              <button class="sum-edit-link" id="editWalletSmallBtn" type="button">Edit Wallet</button>
+              <span><span data-i18n="daily_avg_lbl">Daily Avg:</span> <strong id="dailyAvgText">৳0</strong> · <span data-i18n="safe_day_lbl">Safe/Day:</span> <strong id="safeDayText">৳0</strong></span>
+              <button class="sum-edit-link" id="editWalletSmallBtn" type="button" data-i18n="edit_wallet">Edit Wallet</button>
             </div>
           </div>
 
           <div class="sec-row">
-            <span class="sec-title on-bg">Categories 🌿</span>
-            <button class="sec-reset on-bg-muted" id="resetCatBtn" type="button">Reset</button>
+            <span class="sec-title on-bg" data-i18n="categories">Categories 🌿</span>
+            <button class="sec-reset on-bg-muted" id="resetCatBtn" type="button" data-i18n="reset">Reset</button>
           </div>
           <div class="cat-scroll" id="catPills"></div>
 
           <div class="sort-tabs" id="sortTabs">
-            <button class="sort-tab active" data-sort="recent" type="button">Recent</button>
-            <button class="sort-tab" data-sort="today" type="button">Today</button>
-            <button class="sort-tab" data-sort="highest" type="button">Highest</button>
+            <button class="sort-tab active" data-sort="recent" type="button" data-i18n="tab_recent">Recent</button>
+            <button class="sort-tab" data-sort="today" type="button" data-i18n="tab_today">Today</button>
+            <button class="sort-tab" data-sort="highest" type="button" data-i18n="tab_highest">Highest</button>
           </div>
 
           <div id="txList"></div>
@@ -1349,8 +1383,8 @@
         <section class="page" id="pageBudget">
           <div class="card">
             <div class="sec-row" style="margin-top:0;">
-              <span class="sec-title">1 Mash Cholar Budget</span>
-              <button class="sec-reset" id="budgetEditBtn" type="button" style="color:var(--accent);">Edit</button>
+              <span class="sec-title" data-i18n="monthly_budget">Monthly Budget</span>
+              <button class="sec-reset" id="budgetEditBtn" type="button" style="color:var(--accent);" data-i18n="edit">Edit</button>
             </div>
             <div style="font-size:26px;font-weight:850;" id="bTargetVal">৳7,000</div>
             <div style="font-size:12px;color:var(--text-muted);margin-top:3px;" id="bSavedMsg">Saved ৳3,840 under your monthly budget.</div>
@@ -1359,7 +1393,7 @@
             </div>
           </div>
           <div class="card">
-            <div class="sec-title" style="margin-bottom:10px;">Spending by Category</div>
+            <div class="sec-title" style="margin-bottom:10px;" data-i18n="spend_by_cat">Spending by Category</div>
             <div id="budgetCatBars"></div>
           </div>
         </section>
@@ -1374,9 +1408,9 @@
           <div class="card">
             <div class="sec-row" style="margin-top:0;margin-bottom:8px;">
               <span class="sec-title" id="calMonthSpendSum">Month Spent: ৳0</span>
-              <span style="font-size:11px;color:var(--text-muted);">Tap day to view</span>
+              <span style="font-size:11px;color:var(--text-muted);" data-i18n="tap_day">Tap day to view</span>
             </div>
-            <div class="cal-weekdays">
+            <div class="cal-weekdays" id="calWeekdays">
               <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
             </div>
             <div class="cal-grid" id="calGrid"></div>
@@ -1393,29 +1427,29 @@
           </div>
 
           <div class="report-hero">
-            <div style="font-size:12px;opacity:.78;">Monthly Total Spending</div>
+            <div style="font-size:12px;opacity:.78;" data-i18n="rep_total_lbl">Monthly Total Spending</div>
             <div style="font-size:32px;font-weight:850;margin:3px 0;" id="repTotal">৳0</div>
             <div style="font-size:12px;opacity:.82;" id="repSub">Set your monthly budget in Wallet to track savings.</div>
             <div class="wallet-stats" style="margin-top:14px;">
-              <div><div class="w-stat-lbl">Transactions</div><div class="w-stat-val" id="repCount">0</div></div>
-              <div><div class="w-stat-lbl">Daily Avg</div><div class="w-stat-val" id="repAvg">৳0</div></div>
-              <div><div class="w-stat-lbl">Highest Spend</div><div class="w-stat-val" id="repHigh">৳0</div></div>
+              <div><div class="w-stat-lbl" data-i18n="rep_tx">Transactions</div><div class="w-stat-val" id="repCount">0</div></div>
+              <div><div class="w-stat-lbl" data-i18n="rep_avg">Daily Avg</div><div class="w-stat-val" id="repAvg">৳0</div></div>
+              <div><div class="w-stat-lbl" data-i18n="rep_high">Highest Spend</div><div class="w-stat-val" id="repHigh">৳0</div></div>
             </div>
           </div>
 
           <div class="card">
             <div class="sec-row" style="margin-top:0;">
-              <span class="sec-title">Monthly Spending Chart (Last 6 Months)</span>
+              <span class="sec-title" data-i18n="rep_chart">Monthly Spending Chart (Last 6 Months)</span>
             </div>
             <div class="bar-chart" id="monthlyBarChart"></div>
           </div>
 
           <div class="card">
-            <div class="sec-title">Category Breakdown (Kishe Khoroc)</div>
+            <div class="sec-title" data-i18n="rep_cat">Category Breakdown</div>
             <div class="donut-wrap">
               <div class="donut-ring" id="donutRing">
                 <div class="donut-hole">
-                  <span style="font-size:10px;color:var(--text-muted);">Total</span>
+                  <span style="font-size:10px;color:var(--text-muted);" data-i18n="total">Total</span>
                   <strong style="font-size:14px;" id="donutTotal">৳0</strong>
                 </div>
               </div>
@@ -1424,12 +1458,12 @@
           </div>
 
           <div class="card">
-            <div class="sec-title" style="margin-bottom:8px;">Payment Method (Kivabe)</div>
+            <div class="sec-title" style="margin-bottom:8px;" data-i18n="rep_method">Payment Method</div>
             <div id="repMethodList"></div>
           </div>
 
           <div class="card">
-            <div class="sec-title" style="margin-bottom:8px;">Top Places (Kotay Beshi)</div>
+            <div class="sec-title" style="margin-bottom:8px;" data-i18n="rep_places">Top Places</div>
             <div id="repPlaceList"></div>
           </div>
 
@@ -1442,15 +1476,15 @@
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
-            <button class="btn-pri" id="csvBtn" type="button" style="border-radius:14px;font-size:12px;">📥 Export CSV / Share</button>
-            <button class="btn-sec" id="copySumBtn" type="button" style="background:#0F172A;color:#fff;border:none;border-radius:14px;font-size:12px;">📋 Share Monthly Chart</button>
+            <button class="btn-pri" id="csvBtn" type="button" style="border-radius:14px;font-size:12px;" data-i18n="btn_csv">📥 Export CSV / Share</button>
+            <button class="btn-sec" id="copySumBtn" type="button" style="background:#0F172A;color:#fff;border:none;border-radius:14px;font-size:12px;" data-i18n="btn_share_rep">📋 Share Monthly Report</button>
           </div>
         </section>
 
       </div>
     </div>
 
-    <button class="fab-khoroc" id="topAddBtn" type="button">＋ Add Khoroc</button>
+    <button class="fab-khoroc" id="topAddBtn" type="button" data-i18n="fab_add">＋ Add Expense</button>
   </div>
 </div>
 
@@ -1459,7 +1493,7 @@
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-hdr">
-      <span class="sheet-title">Filters</span>
+      <span class="sheet-title" data-i18n="filters">Filters</span>
       <button class="sec-reset" id="resetFilterSheet" type="button">Reset</button>
     </div>
     <div class="field">
@@ -1492,8 +1526,8 @@
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-hdr">
-      <span class="sheet-title">Wallet &amp; Profile</span>
-      <button class="sec-reset" data-close="walletSheet" type="button">Close</button>
+      <span class="sheet-title" data-i18n="nav_wallet">Wallet &amp; Profile</span>
+      <button class="sec-reset" data-close="walletSheet" type="button" data-i18n="close">Close</button>
     </div>
     <div class="field">
       <label>Your Name</label>
@@ -1521,7 +1555,7 @@
     <div class="handle"></div>
     <div class="sheet-hdr">
       <span class="sheet-title" id="addSheetTitle">Add Khoroc (Expense)</span>
-      <button class="sec-reset" data-close="addSheet" type="button">Close</button>
+      <button class="sec-reset" data-close="addSheet" type="button" data-i18n="close">Close</button>
     </div>
     <div class="field">
       <label>Koto Taka (৳)</label>
@@ -1554,8 +1588,8 @@
   <div class="sheet dark-sheet">
     <div class="handle"></div>
     <div class="sheet-hdr">
-      <span class="sheet-title">Themes &amp; Background Photo</span>
-      <button class="sec-reset" data-close="themeSheet" type="button" style="color:#fff;">Close</button>
+      <span class="sheet-title" data-i18n="themes_title">Themes &amp; Background Photo</span>
+      <button class="sec-reset" data-close="themeSheet" type="button" style="color:#fff;" data-i18n="close">Close</button>
     </div>
 
     <!-- Phone Gallery Background Photo Uploader -->
@@ -1601,14 +1635,14 @@
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-hdr">
-      <span class="sheet-title">🔔 Notification Reminder</span>
-      <button class="sec-reset" data-close="reminderModal" type="button">Close</button>
+      <span class="sheet-title" data-i18n="rem_title">🔔 Notification Reminder</span>
+      <button class="sec-reset" data-close="reminderModal" type="button" data-i18n="close">Close</button>
     </div>
 
     <div class="toggle-row">
       <div>
-        <div class="toggle-title">Daily Mobile Reminder</div>
-        <div class="toggle-sub">Protidin nirdishto shomoy theke remind korbe</div>
+        <div class="toggle-title" data-i18n="rem_daily_t">Daily Mobile Reminder</div>
+        <div class="toggle-sub" data-i18n="rem_daily_s">Reminds you daily from your start time</div>
       </div>
       <label class="sw">
         <input type="checkbox" id="remEnabled" checked />
@@ -1650,18 +1684,18 @@
     </div>
 
     <div class="field" style="margin-bottom:10px;">
-      <label>Exact Custom Time (Jototay set korba tototay bajbe)</label>
+      <label data-i18n="rem_exact_lbl">Exact Custom Time (Rings at exact time)</label>
       <div class="custom-time-row">
         <input type="time" id="remCustomTimeInput" value="21:00" />
-        <button class="custom-time-add" id="remAddCustomTimeBtn" type="button">＋ Add Time</button>
+        <button class="custom-time-add" id="remAddCustomTimeBtn" type="button" data-i18n="rem_add_time">＋ Add Time</button>
       </div>
       <div class="time-chips" id="remCustomChips"></div>
     </div>
 
     <div class="toggle-row" style="margin-bottom:10px;">
       <div>
-        <div class="toggle-title">Quiet Night (11 PM – 8 AM)</div>
-        <div class="toggle-sub">Raat-e ghum-er shomoy notification dibe na</div>
+        <div class="toggle-title" data-i18n="rem_quiet_t">Quiet Night (11 PM – 8 AM)</div>
+        <div class="toggle-sub" data-i18n="rem_quiet_s">No notifications while sleeping</div>
       </div>
       <label class="sw">
         <input type="checkbox" id="remQuietNight" checked />
@@ -1675,8 +1709,8 @@
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <button class="btn-sec" id="remTestBtn" type="button">🔔 Test Popup</button>
-      <button class="btn-pri" id="remSaveBtn" type="button">Save Reminder</button>
+      <button class="btn-sec" id="remTestBtn" type="button" data-i18n="rem_test">🔔 Test Popup</button>
+      <button class="btn-pri" id="remSaveBtn" type="button" data-i18n="rem_save">Save Reminder</button>
     </div>
   </div>
 </div>
@@ -1686,8 +1720,8 @@
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-hdr">
-      <span class="sheet-title">🔄 App Update</span>
-      <button class="sec-reset" data-close="updateModal" type="button">Close</button>
+      <span class="sheet-title" data-i18n="upd_title">🔄 App Update</span>
+      <button class="sec-reset" data-close="updateModal" type="button" data-i18n="close">Close</button>
     </div>
 
     <div class="upd-status checking" id="updStatusBox">
@@ -1696,7 +1730,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.7.1</span></div>
+      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.8.0</span></div>
       <div class="upd-row"><span>Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span>APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -1759,6 +1793,7 @@
       income: 0,
       budget: 0,
       theme: "classic-light",
+      lang: "en",
       custom: { bg: "#01232C", surf: "#0A333E", acc: "#2DD4BF", txt: "#F1F8F8" },
       bgPhoto: "",
       bgDim: 35,
@@ -1839,7 +1874,7 @@
 
   function goPage(idx) {
     page = Math.max(0, Math.min(3, idx));
-    const titles = ["Track Your Hisab!", "Budget & Average", "Calendar Tracker", "Monthly Report"];
+    const titles = state.lang === "bn" ? ["আপনার দৈনিক হিসাব!", "বাজেট ও গড় খরচ", "ক্যালেন্ডার ট্র্যাকার", "মাসিক রিপোর্ট"] : ["Track Your Expenses!", "Budget & Average", "Calendar Tracker", "Monthly Report"];
     document.getElementById("headerTitle").textContent = titles[page];
     document.getElementById("slideTrack").style.transform = `translate3d(-${page * 25}%, 0, 0)`;
     document.querySelectorAll(".bnav-btn").forEach((b, i) => b.classList.toggle("active", i === page));
@@ -1879,9 +1914,10 @@
     document.getElementById("safeDayText").textContent = fmt(safeDay);
 
     // Pastel Category Cards (Food/খাবার, Drink/পানীয়, Coffee/কফি ও চা, Fruit/ফলমূল...)
+    const isBn = state.lang === "bn";
     document.getElementById("catPills").innerHTML =
-      `<button class="cat-card ${activeCat === "All" ? "active" : ""}" data-cat="All" style="--c-bg:#FFFFFF;--c-bd:#CBD5E1;" type="button"><span class="cat-card-ico">✨</span><div><div class="cat-card-en">All</div><div class="cat-card-bn">সবগুলো</div></div></button>` +
-      CATS.map(c => `<button class="cat-card ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}" style="--c-bg:${c.bg};--c-bd:${c.bd};" type="button"><span class="cat-card-ico">${c.ico}</span><div><div class="cat-card-en">${c.id}</div><div class="cat-card-bn">${c.bn}</div></div></button>`).join("");
+      `<button class="cat-card ${activeCat === "All" ? "active" : ""}" data-cat="All" style="--c-bg:#FFFFFF;--c-bd:#CBD5E1;" type="button"><span class="cat-card-ico">✨</span><div><div class="cat-card-en">${isBn ? "সবগুলো" : "All"}</div></div></button>` +
+      CATS.map(c => `<button class="cat-card ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}" style="--c-bg:${c.bg};--c-bd:${c.bd};" type="button"><span class="cat-card-ico">${c.ico}</span><div><div class="cat-card-en">${isBn ? c.bn : c.id}</div></div></button>`).join("");
 
     // Filtered List
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -1921,7 +1957,7 @@
             </div>
           `;
         }).join("")
-      : `<div class="card" style="text-align:center;padding:22px;color:var(--text-muted);">Hisaber khata ekdom clean!<br><span style="font-size:12px;">Tap <strong>+ Add Khoroc</strong> or <strong>Edit Wallet</strong> to start.</span></div>`;
+      : `<div class="card" style="text-align:center;padding:22px;color:var(--text-muted);">${state.lang === "bn" ? "এখনো কোনো খরচ লেখা হয়নি!<br><span style=\"font-size:12px;\">শুরু করতে <strong>+ খরচ যোগ করুন</strong> বা <strong>ওয়ালেট এডিট</strong> চাপুন।</span>" : "No expenses recorded yet!<br><span style=\"font-size:12px;\">Tap <strong>+ Add Expense</strong> or <strong>Edit Wallet</strong> to start.</span>"}</div>`;
 
     // Budget Page
     const savedAmt = state.budget - spent;
@@ -2476,7 +2512,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "3.7.1";
+  const FALLBACK_VERSION = "3.8.0";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -2910,7 +2946,162 @@
   // Silent non-blocking background check after opening animation finishes
   setTimeout(() => checkForAppUpdate(true), 2300);
 
+
+  // =========================================================
+  // FULL APP LANGUAGE SWITCHER (ENGLISH / বাংলা)
+  // =========================================================
+  const I18N = {
+    en: {
+      hello: "Hello 👋",
+      nav_home: "Home & Expenses",
+      nav_budget: "Budget & Average",
+      nav_cal: "Calendar Tracker",
+      nav_rep: "Monthly Report",
+      nav_add: "Add New Expense",
+      nav_wallet: "Wallet & Profile",
+      nav_themes: "Themes & BG Photo",
+      nav_backup: "Backup Data (JSON)",
+      nav_rem: "Notification Reminder",
+      nav_upd: "App Update",
+      nav_clear: "Clear All Records",
+      m_exp: "Monthly Expenses",
+      m_inc: "Monthly Income",
+      net_bal: "Net Balance:",
+      daily_avg_lbl: "Daily Avg:",
+      safe_day_lbl: "Safe/Day:",
+      edit_wallet: "Edit Wallet",
+      categories: "Categories 🌿",
+      reset: "Reset",
+      tab_recent: "Recent",
+      tab_today: "Today",
+      tab_highest: "Highest",
+      monthly_budget: "Monthly Budget",
+      edit: "Edit",
+      spend_by_cat: "Spending by Category",
+      tap_day: "Tap day to view",
+      rep_total_lbl: "Monthly Total Spending",
+      rep_tx: "Transactions",
+      rep_avg: "Daily Avg",
+      rep_high: "Highest Spend",
+      rep_chart: "Monthly Spending Chart (Last 6 Months)",
+      rep_cat: "Category Breakdown",
+      total: "Total",
+      rep_method: "Payment Method",
+      rep_places: "Top Places",
+      btn_csv: "📥 Export CSV / Share",
+      btn_share_rep: "📋 Share Monthly Report",
+      fab_add: "＋ Add Expense",
+      filters: "Filters",
+      themes_title: "Themes & Background Photo",
+      rem_title: "🔔 Notification Reminder",
+      upd_title: "🔄 App Update",
+      rem_daily_t: "Daily Mobile Reminder",
+      rem_daily_s: "Reminds you daily from your start time",
+      rem_quiet_t: "Quiet Night (11 PM – 8 AM)",
+      rem_quiet_s: "No notifications while sleeping",
+      rem_exact_lbl: "Exact Custom Time (Rings at exact time)",
+      rem_add_time: "＋ Add Time",
+      rem_test: "🔔 Test Popup",
+      rem_save: "Save Reminder",
+      close: "Close",
+      search_ph: "Search item, place, or method...",
+      weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    },
+    bn: {
+      hello: "স্বাগতম 👋",
+      nav_home: "হোম ও খরচ",
+      nav_budget: "বাজেট ও গড়",
+      nav_cal: "ক্যালেন্ডার ট্র্যাকার",
+      nav_rep: "মাসিক রিপোর্ট",
+      nav_add: "নতুন খরচ যোগ করুন",
+      nav_wallet: "ওয়ালেট ও প্রোফাইল",
+      nav_themes: "থিম ও ব্যাকগ্রাউন্ড",
+      nav_backup: "ডাটা ব্যাকআপ (JSON)",
+      nav_rem: "নোটিফিকেশন রিমাইন্ডার",
+      nav_upd: "অ্যাপ আপডেট",
+      nav_clear: "সব হিসাব মুছুন",
+      m_exp: "মাসিক খরচ",
+      m_inc: "মাসিক আয়",
+      net_bal: "অবশিষ্ট ব্যালেন্স:",
+      daily_avg_lbl: "দৈনিক গড়:",
+      safe_day_lbl: "দৈনিক নিরাপদ:",
+      edit_wallet: "ওয়ালেট এডিট",
+      categories: "ক্যাটাগরি 🌿",
+      reset: "রিসেট",
+      tab_recent: "সাম্প্রতিক",
+      tab_today: "আজকের",
+      tab_highest: "সর্বোচ্চ",
+      monthly_budget: "মাসিক বাজেট",
+      edit: "এডিট",
+      spend_by_cat: "ক্যাটাগরি অনুযায়ী খরচ",
+      tap_day: "দেখতে তারিখে ট্যাপ করুন",
+      rep_total_lbl: "মাসের মোট খরচ",
+      rep_tx: "লেনদেন",
+      rep_avg: "দৈনিক গড়",
+      rep_high: "সর্বোচ্চ খরচ",
+      rep_chart: "মাসিক খরচের চার্ট (শেষ ৬ মাস)",
+      rep_cat: "ক্যাটাগরি অনুযায়ী খরচ",
+      total: "মোট",
+      rep_method: "পেমেন্ট মাধ্যম",
+      rep_places: "সবচেয়ে বেশি খরচের স্থান",
+      btn_csv: "📥 CSV এক্সপোর্ট / শেয়ার",
+      btn_share_rep: "📋 মাসিক রিপোর্ট শেয়ার",
+      fab_add: "＋ খরচ যোগ করুন",
+      filters: "ফিল্টার",
+      themes_title: "থিম ও ব্যাকগ্রাউন্ড ছবি",
+      rem_title: "🔔 নোটিফিকেশন রিমাইন্ডার",
+      upd_title: "🔄 অ্যাপ আপডেট",
+      rem_daily_t: "দৈনিক মোবাইল রিমাইন্ডার",
+      rem_daily_s: "প্রতিদিন নির্দিষ্ট সময় থেকে রিমাইন্ড করবে",
+      rem_quiet_t: "নীরব রাত (রাত ১১টা – সকাল ৮টা)",
+      rem_quiet_s: "রাতে ঘুমানোর সময় নোটিফিকেশন দেবে না",
+      rem_exact_lbl: "নির্দিষ্ট সময় যোগ করুন (যতটায় সেট করবেন ততটায় বাজবে)",
+      rem_add_time: "＋ সময় যোগ",
+      rem_test: "🔔 পপআপ টেস্ট",
+      rem_save: "সেভ করুন",
+      close: "বন্ধ",
+      search_ph: "কী, কোথায় বা কীভাবে খরচ খুঁজুন...",
+      weekdays: ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"]
+    }
+  };
+
+  function applyLanguage() {
+    const lang = state.lang === "bn" ? "bn" : "en";
+    const dict = I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[key]) el.textContent = dict[key];
+    });
+    const si = document.getElementById("searchInput");
+    if (si) si.placeholder = dict.search_ph;
+    const wk = document.getElementById("calWeekdays");
+    if (wk) wk.innerHTML = dict.weekdays.map(d => `<span>${d}</span>`).join("");
+    document.querySelectorAll(".dlang-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.applang === lang);
+    });
+    const titles = lang === "bn"
+      ? ["আপনার দৈনিক হিসাব!", "বাজেট ও গড় খরচ", "ক্যালেন্ডার ট্র্যাকার", "মাসিক রিপোর্ট"]
+      : ["Track Your Expenses!", "Budget & Average", "Calendar Tracker", "Monthly Report"];
+    const ht = document.getElementById("headerTitle");
+    if (ht) ht.textContent = titles[page] || titles[0];
+  }
+
+  document.getElementById("drawerLangBar").addEventListener("click", e => {
+    const btn = e.target.closest(".dlang-btn");
+    if (!btn) return;
+    const newLang = btn.dataset.applang === "bn" ? "bn" : "en";
+    if (state.lang === newLang) return;
+    state.lang = newLang;
+    remCfg.lang = newLang;
+    localStorage.setItem(REM_KEY, JSON.stringify(remCfg));
+    save();
+    applyLanguage();
+    render();
+    toast(newLang === "bn" ? "অ্যাপ বাংলা ভার্সনে চালু হয়েছে" : "Switched to English version");
+  });
+
   applyTheme();
+  applyLanguage();
   render();
   goPage(0);
 })();
