@@ -87,10 +87,7 @@
     overscroll-behavior: none;
   }
 
-  body.lite-mode { --anim-dur: 120ms; }
-  body.lite-mode * { transition-duration: 120ms !important; animation-duration: 120ms !important; }
-
-  /* Root Wrapper for 3D Slide-Over Drawer (Exact Video Animation, 1GB RAM GPU-Only) */
+  /* Root Wrapper for Pure GPU Slide-Over Drawer (Universal 1GB RAM -> 120Hz Smooth) */
   .root-stage {
     position: relative;
     width: 100%;
@@ -101,17 +98,27 @@
     background: var(--drawer-bg);
   }
 
-  /* SIDE DRAWER (Underneath the sliding app shell) */
+  /* SIDE DRAWER (GPU transform + opacity glide, zero layout thrash) */
   .side-drawer {
     position: absolute;
     inset: 0;
-    width: 76%;
+    width: 74%;
     padding: max(28px, env(safe-area-inset-top)) 18px 24px;
     color: #F1F5F9;
     display: flex;
     flex-direction: column;
     z-index: 1;
     overflow-y: auto;
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+    transition: transform 240ms var(--spring), opacity 200ms ease;
+    pointer-events: none;
+    backface-visibility: hidden;
+  }
+  .root-stage.drawer-open .side-drawer {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
   }
   .drawer-profile {
     display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
@@ -140,7 +147,7 @@
     height: 1px; background: rgba(255,255,255,0.10); margin: 12px 4px;
   }
 
-  /* MAIN APP SHELL (Slides right + scales down smoothly when drawer opens) */
+  /* MAIN APP SHELL (Pure GPU transform-only: zero border-radius/shadow re-rasterization!) */
   .app-shell {
     position: relative;
     z-index: 2;
@@ -152,16 +159,17 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    will-change: transform, border-radius;
-    transform-origin: center left;
-    transform: translate3d(0, 0, 0) scale(1);
-    border-radius: 0;
-    transition: transform var(--anim-dur) var(--spring), border-radius var(--anim-dur) var(--spring), background-color 0.25s ease;
+    will-change: transform;
+    transform-origin: 0% 50%;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    backface-visibility: hidden;
+    contain: layout style;
+    transition: transform 250ms var(--spring), background-color 220ms ease;
   }
   .root-stage.drawer-open .app-shell {
-    transform: translate3d(70%, 0, 0) scale(0.86);
-    border-radius: 26px;
-    box-shadow: -14px 12px 32px rgba(0, 0, 0, 0.42);
+    transform: translate3d(72%, 0, 0) scale3d(0.86, 0.86, 1);
+    border-radius: 24px;
+    outline: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   /* Dim Overlay when Custom Photo Background is active (keeps text crisp!) */
@@ -349,6 +357,14 @@
   .tx-right { text-align: right; flex-shrink: 0; }
   .tx-amt { font-size: 15px; font-weight: 850; font-variant-numeric: tabular-nums; }
   .tx-time { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+  .tx-act-row { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
+  .tx-act-btn {
+    border: 1px solid var(--border); background: var(--surface-strong); color: var(--text);
+    border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 750; cursor: pointer;
+    transition: transform 0.12s var(--bounce);
+  }
+  .tx-act-btn:active { transform: scale(0.9); }
+  .tx-act-btn.del { color: #F43F5E; }
 
   /* Monthly Report Card (Exact Video Screen 00:00) */
   .report-hero {
@@ -371,16 +387,56 @@
   .prog-fill { height: 100%; border-radius: 999px; transition: width 0.3s var(--spring); }
 
   /* Calendar Grid */
+  .month-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 15px; padding: 8px 10px; margin-bottom: 11px;
+  }
+  .mnav-btn {
+    width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-strong); color: var(--text); font-size: 16px; font-weight: 800;
+    cursor: pointer; display: grid; place-items: center;
+  }
+  .mnav-btn:active { transform: scale(0.9); }
+  .mnav-title { font-size: 14px; font-weight: 850; }
+  .cal-weekdays {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 6px;
+    text-align: center; font-size: 10px; font-weight: 800; color: var(--text-muted);
+  }
   .cal-grid {
-    display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
   }
   .cal-cell {
-    aspect-ratio: 1; border-radius: 11px; background: var(--surface-strong);
+    aspect-ratio: 1; border-radius: 10px; background: var(--surface-strong);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 750; position: relative;
+    font-size: 11.5px; font-weight: 750; position: relative; cursor: pointer;
   }
+  .cal-cell.empty { background: transparent; cursor: default; }
   .cal-cell.has-spend { border: 1.5px solid var(--accent); }
-  .cal-amt { font-size: 8.5px; color: var(--accent); font-weight: 800; margin-top: 2px; }
+  .cal-amt { font-size: 8px; color: var(--accent); font-weight: 800; margin-top: 1px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Lightweight GPU Monthly Bar Chart */
+  .bar-chart {
+    display: flex; align-items: flex-end; gap: 6px; height: 132px;
+    padding: 12px 4px 4px; overflow-x: auto; scrollbar-width: none;
+  }
+  .bar-chart::-webkit-scrollbar { display: none; }
+  .bar-col {
+    flex: 1; min-width: 38px; display: flex; flex-direction: column;
+    align-items: center; height: 100%; justify-content: flex-end; gap: 4px;
+  }
+  .bar-val { font-size: 9px; font-weight: 800; color: var(--text-muted); white-space: nowrap; }
+  .bar-fill {
+    width: 100%; max-width: 28px; min-height: 4px; border-radius: 7px 7px 3px 3px;
+    background: var(--accent); transition: height 0.28s var(--spring);
+  }
+  .bar-lbl { font-size: 10px; font-weight: 750; color: var(--text-muted); }
+
+  .month-item-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12.5px;
+  }
+  .month-item-row:last-child { border-bottom: none; }
 
   /* Bottom Navigation Bar (4 Tabs: Home, Budget, Calendar, Report) */
   .bottom-nav {
@@ -507,8 +563,8 @@
     <button class="drawer-item" id="dAddExp" type="button">⊕ <span>Add New Expense</span></button>
     <button class="drawer-item" id="dWallet" type="button">👛 <span>Wallet &amp; Profile</span></button>
     <button class="drawer-item" id="dThemes" type="button">🎨 <span>Themes &amp; BG Photo</span></button>
-    <button class="drawer-item" id="dLiteToggle" type="button">⚡ <span id="dLiteTxt">1GB RAM Mode: OFF</span></button>
     <button class="drawer-item" id="dBackup" type="button">💾 <span>Backup Data (JSON)</span></button>
+    <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span>Clear All Hisab</span></button>
   </aside>
 
   <!-- MAIN SLIDING APP SHELL -->
@@ -601,29 +657,50 @@
           </div>
         </section>
 
-        <!-- PAGE 2: CALENDAR TRACKER -->
+        <!-- PAGE 2: CALENDAR TRACKER (Multi-Month) -->
         <section class="page" id="pageCalendar">
+          <div class="month-nav">
+            <button class="mnav-btn" data-mshift="-1" type="button">‹</button>
+            <span class="mnav-title" id="calMonthTitle">December 2026</span>
+            <button class="mnav-btn" data-mshift="1" type="button">›</button>
+          </div>
           <div class="card">
-            <div class="sec-row" style="margin-top:0;">
-              <span class="sec-title">December 2026 Spending</span>
-              <span style="font-size:11.5px;color:var(--text-muted);">Tap day to filter</span>
+            <div class="sec-row" style="margin-top:0;margin-bottom:8px;">
+              <span class="sec-title" id="calMonthSpendSum">Month Spent: ৳0</span>
+              <span style="font-size:11px;color:var(--text-muted);">Tap day to view</span>
+            </div>
+            <div class="cal-weekdays">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
             </div>
             <div class="cal-grid" id="calGrid"></div>
           </div>
           <div id="calDayList"></div>
         </section>
 
-        <!-- PAGE 3: MONTHLY REPORT (Exact Video 00:00) -->
+        <!-- PAGE 3: MONTHLY REPORT + VISUAL CHART + ITEMIZED LIST -->
         <section class="page" id="pageReport">
+          <div class="month-nav">
+            <button class="mnav-btn" data-mshift="-1" type="button">‹</button>
+            <span class="mnav-title" id="repMonthTitle">December 2026 Report</span>
+            <button class="mnav-btn" data-mshift="1" type="button">›</button>
+          </div>
+
           <div class="report-hero">
             <div style="font-size:12px;opacity:.78;">Monthly Total Spending</div>
-            <div style="font-size:32px;font-weight:850;margin:3px 0;" id="repTotal">৳3,160</div>
-            <div style="font-size:12px;opacity:.82;" id="repSub">Saved ৳3,840 under your ৳7,000 monthly budget.</div>
+            <div style="font-size:32px;font-weight:850;margin:3px 0;" id="repTotal">৳0</div>
+            <div style="font-size:12px;opacity:.82;" id="repSub">Set your monthly budget in Wallet to track savings.</div>
             <div class="wallet-stats" style="margin-top:14px;">
-              <div><div class="w-stat-lbl">Transactions</div><div class="w-stat-val" id="repCount">6</div></div>
-              <div><div class="w-stat-lbl">Daily Avg</div><div class="w-stat-val" id="repAvg">৳790</div></div>
-              <div><div class="w-stat-lbl">Highest Spend</div><div class="w-stat-val" id="repHigh">৳2,400</div></div>
+              <div><div class="w-stat-lbl">Transactions</div><div class="w-stat-val" id="repCount">0</div></div>
+              <div><div class="w-stat-lbl">Daily Avg</div><div class="w-stat-val" id="repAvg">৳0</div></div>
+              <div><div class="w-stat-lbl">Highest Spend</div><div class="w-stat-val" id="repHigh">৳0</div></div>
             </div>
+          </div>
+
+          <div class="card">
+            <div class="sec-row" style="margin-top:0;">
+              <span class="sec-title">Monthly Spending Chart (Last 6 Months)</span>
+            </div>
+            <div class="bar-chart" id="monthlyBarChart"></div>
           </div>
 
           <div class="card">
@@ -632,7 +709,7 @@
               <div class="donut-ring" id="donutRing">
                 <div class="donut-hole">
                   <span style="font-size:10px;color:var(--text-muted);">Total</span>
-                  <strong style="font-size:14px;" id="donutTotal">৳3,160</strong>
+                  <strong style="font-size:14px;" id="donutTotal">৳0</strong>
                 </div>
               </div>
               <div style="flex:1;" id="repCatList"></div>
@@ -649,9 +726,17 @@
             <div id="repPlaceList"></div>
           </div>
 
-          <div style="display:flex;gap:8px;margin-top:6px;">
-            <button class="btn-pri" id="csvBtn" type="button" style="border-radius:14px;font-size:12.5px;">Download CSV Report</button>
-            <button class="btn-sec" id="copySumBtn" type="button" style="background:#0F172A;color:#fff;border:none;border-radius:14px;font-size:12.5px;">Copy Summary</button>
+          <div class="card">
+            <div class="sec-row" style="margin-top:0;">
+              <span class="sec-title" id="repItemsHdr">Month Itemized Hisab List</span>
+              <span style="font-size:11px;color:var(--text-muted);" id="repItemsCount">0 items</span>
+            </div>
+            <div id="repItemizedList"></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+            <button class="btn-pri" id="csvBtn" type="button" style="border-radius:14px;font-size:12px;">📥 Export CSV / Share</button>
+            <button class="btn-sec" id="copySumBtn" type="button" style="background:#0F172A;color:#fff;border:none;border-radius:14px;font-size:12px;">📋 Share Monthly Chart</button>
           </div>
         </section>
 
@@ -674,6 +759,10 @@
     <div class="sheet-hdr">
       <span class="sheet-title">Filters</span>
       <button class="sec-reset" id="resetFilterSheet" type="button">Reset</button>
+    </div>
+    <div class="field">
+      <label>Date (Tarikh)</label>
+      <input type="date" id="aDate" />
     </div>
     <div class="field">
       <label>Category</label>
@@ -729,7 +818,7 @@
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-hdr">
-      <span class="sheet-title">Add Khoroc (Expense)</span>
+      <span class="sheet-title" id="addSheetTitle">Add Khoroc (Expense)</span>
       <button class="sec-reset" data-close="addSheet" type="button">Close</button>
     </div>
     <div class="field">
@@ -844,25 +933,17 @@
     { id: "crimson-light", name: "Crimson Light", bg: "#FFFFFF" }
   ];
 
-  const KEY = "amar_hisab_v3_data";
+  const KEY = "amar_hisab_v32_clean";
   function defaultState() {
     return {
       name: "Amar Hisab",
-      balance: 2440,
-      budget: 7000,
+      balance: 0,
+      budget: 0,
       theme: "classic-light",
       custom: { bg: "#01232C", surf: "#0A333E", acc: "#2DD4BF", txt: "#F1F8F8" },
       bgPhoto: "",
       bgDim: 35,
-      liteMode: false,
-      expenses: [
-        { id: 1, title: "Ajaira", cat: "Food", method: "Cash", place: "General", amount: 110, day: 3, time: "3 Dec · 3:07 PM" },
-        { id: 2, title: "Khana", cat: "Food", method: "Cash", place: "General", amount: 150, day: 3, time: "3 Dec · 3:04 PM" },
-        { id: 3, title: "Khana ++ loan complete", cat: "Food", method: "Cash", place: "General", amount: 2400, day: 3, time: "3 Dec · 1:14 AM" },
-        { id: 4, title: "Khana", cat: "Food", method: "Cash", place: "General", amount: 150, day: 3, time: "3 Dec · 1:13 AM" },
-        { id: 5, title: "Khana", cat: "Food", method: "Cash", place: "General", amount: 200, day: 2, time: "2 Dec · 1:11 AM" },
-        { id: 6, title: "Khana", cat: "Food", method: "Cash", place: "General", amount: 150, day: 1, time: "1 Dec · 1:11 AM" }
-      ]
+      expenses: []
     };
   }
 
@@ -881,7 +962,13 @@
   let activeMethod = "All";
   let maxAmt = 10000;
   let sortMode = "recent";
+  const todayNow = new Date();
+  let viewYear = todayNow.getFullYear();
+  let viewMonth = todayNow.getMonth();
   let selectedCalDay = null;
+  let editingExpId = null;
+  const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const MONTH_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
   function toast(msg) {
     const t = document.getElementById("toast");
@@ -924,8 +1011,7 @@
       dim.style.backgroundColor = "rgba(0, 0, 0, 0)";
     }
 
-    document.body.classList.toggle("lite-mode", !!state.liteMode);
-    document.getElementById("dLiteTxt").textContent = state.liteMode ? "1GB RAM Mode: ON" : "1GB RAM Mode: OFF";
+
   }
 
   function setDrawer(open) {
@@ -942,15 +1028,26 @@
     setDrawer(false);
   }
 
+  function expMonth(e) { return typeof e.month === "number" ? e.month : todayNow.getMonth(); }
+  function expYear(e) { return typeof e.year === "number" ? e.year : todayNow.getFullYear(); }
+
   function render() {
     document.getElementById("drawerName").textContent = state.name || "Amar Hisab";
     document.getElementById("drawerInitial").textContent = (state.name || "A").trim().charAt(0).toUpperCase();
 
-    const spent = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
-    const daysElapsed = Math.max(1, new Date().getDate());
-    const daysLeft = Math.max(1, 31 - daysElapsed);
+    const monthLabel = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+    document.getElementById("headerMonth").textContent = monthLabel.toUpperCase();
+    document.getElementById("calMonthTitle").textContent = monthLabel;
+    document.getElementById("repMonthTitle").textContent = `${monthLabel} Report`;
+
+    const monthExps = state.expenses.filter(e => expYear(e) === viewYear && expMonth(e) === viewMonth);
+    const spent = monthExps.reduce((s, e) => s + Number(e.amount), 0);
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const isCurrentMonth = (viewYear === todayNow.getFullYear() && viewMonth === todayNow.getMonth());
+    const daysElapsed = isCurrentMonth ? Math.max(1, todayNow.getDate()) : daysInMonth;
+    const daysLeft = isCurrentMonth ? Math.max(1, daysInMonth - daysElapsed + 1) : 1;
     const dailyAvg = Math.round(spent / daysElapsed);
-    const safeDay = Math.max(0, Math.round((state.budget - spent) / daysLeft));
+    const safeDay = state.budget > 0 ? Math.max(0, Math.round((state.budget - spent) / daysLeft)) : 0;
 
     document.getElementById("balText").textContent = fmt(state.balance);
     document.getElementById("monthSpentText").textContent = fmt(spent);
@@ -964,12 +1061,12 @@
 
     // Filtered List
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-    let list = state.expenses.filter(e => {
+    let list = monthExps.filter(e => {
       if (activeCat !== "All" && e.cat !== activeCat) return false;
       if (activeMethod !== "All" && e.method !== activeMethod) return false;
       if (maxAmt < 10000 && e.amount > maxAmt) return false;
       if (q && !(e.title.toLowerCase().includes(q) || e.place.toLowerCase().includes(q) || e.method.toLowerCase().includes(q) || e.cat.toLowerCase().includes(q))) return false;
-      if (sortMode === "today" && e.day !== 3 && e.day !== new Date().getDate()) return false;
+      if (sortMode === "today" && !(expYear(e) === todayNow.getFullYear() && expMonth(e) === todayNow.getMonth() && e.day === todayNow.getDate())) return false;
       return true;
     });
     if (sortMode === "highest") list = [...list].sort((a, b) => b.amount - a.amount);
@@ -983,17 +1080,20 @@
                 <div class="tx-ico">${cm.ico}</div>
                 <div class="tx-mid">
                   <div class="tx-title">${e.title}</div>
-                  <div class="tx-sub">📍 ${e.place} · ${e.method}</div>
+                  <div class="tx-sub">📍 ${e.place} · ${e.method} · ${e.time}</div>
                 </div>
                 <div class="tx-right">
                   <div class="tx-amt">−${fmt(e.amount)}</div>
-                  <div class="tx-time">${e.time}</div>
+                  <div class="tx-act-row">
+                    <button class="tx-act-btn" data-editexp="${e.id}" type="button">✏️ Edit</button>
+                    <button class="tx-act-btn del" data-delexp="${e.id}" type="button">🗑️</button>
+                  </div>
                 </div>
               </div>
             </div>
           `;
         }).join("")
-      : `<div class="card" style="text-align:center;color:var(--text-muted);">No matching khoroc found.</div>`;
+      : `<div class="card" style="text-align:center;padding:22px;color:var(--text-muted);">Hisaber khata ekdom clean!<br><span style="font-size:12px;">Tap <strong>+ Add Khoroc</strong> or <strong>Edit Wallet</strong> to start.</span></div>`;
 
     // Budget Page
     const savedAmt = state.budget - spent;
@@ -1004,9 +1104,9 @@
       : `Over budget by ${fmt(Math.abs(savedAmt))}!`;
     document.getElementById("bProgFill").style.width = `${pct}%`;
 
-    // Category Breakdown (Budget + Report)
+    // Category Breakdown (Budget + Report for selected month)
     const byCat = {};
-    state.expenses.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + Number(e.amount));
+    monthExps.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + Number(e.amount));
     const catEntries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
     const catBarsHtml = catEntries.map(([cat, amt]) => {
       const p = spent > 0 ? Math.round((amt / spent) * 100) : 0;
@@ -1035,42 +1135,97 @@
     document.getElementById("donutRing").style.background = stops.length ? `conic-gradient(${stops.join(",")})` : "var(--surface-strong)";
     document.getElementById("donutTotal").textContent = fmt(spent);
 
-    // Report Hero + Methods + Places
-    const high = state.expenses.reduce((m, e) => Math.max(m, Number(e.amount)), 0);
+    // Report Hero + Methods + Places + 6-Month Bar Chart + Itemized List
+    const high = monthExps.reduce((m, e) => Math.max(m, Number(e.amount)), 0);
     document.getElementById("repTotal").textContent = fmt(spent);
-    document.getElementById("repSub").textContent = savedAmt >= 0
-      ? `Saved ${fmt(savedAmt)} under your ${fmt(state.budget)} monthly budget.`
-      : `Exceeded budget by ${fmt(Math.abs(savedAmt))}.`;
-    document.getElementById("repCount").textContent = state.expenses.length;
+    document.getElementById("repSub").textContent = state.budget > 0
+      ? (savedAmt >= 0 ? `Saved ${fmt(savedAmt)} under your ${fmt(state.budget)} monthly budget.` : `Exceeded budget by ${fmt(Math.abs(savedAmt))}.`)
+      : `Total ${monthExps.length} transactions in ${monthLabel}.`;
+    document.getElementById("repCount").textContent = monthExps.length;
     document.getElementById("repAvg").textContent = fmt(dailyAvg);
     document.getElementById("repHigh").textContent = fmt(high);
 
+    // 6-Month Spending Bar Chart (ending on viewMonth/viewYear)
+    const bars = [];
+    for (let offset = 5; offset >= 0; offset--) {
+      const dt = new Date(viewYear, viewMonth - offset, 1);
+      const y = dt.getFullYear(), m = dt.getMonth();
+      const tot = state.expenses.filter(e => expYear(e) === y && expMonth(e) === m).reduce((s, e) => s + Number(e.amount), 0);
+      bars.push({ label: MONTH_SHORT[m], tot, active: (y === viewYear && m === viewMonth) });
+    }
+    const maxBar = Math.max(1, ...bars.map(b => b.tot));
+    document.getElementById("monthlyBarChart").innerHTML = bars.map(b => {
+      const h = b.tot > 0 ? Math.max(8, Math.round((b.tot / maxBar) * 86)) : 4;
+      const lblVal = b.tot >= 1000 ? `${(b.tot/1000).toFixed(1)}k` : (b.tot > 0 ? `${b.tot}` : "0");
+      return `
+        <div class="bar-col">
+          <span class="bar-val">${lblVal}</span>
+          <div class="bar-fill" style="height:${h}px;opacity:${b.active ? 1 : 0.45};"></div>
+          <span class="bar-lbl" style="${b.active ? "color:var(--accent);font-weight:850;" : ""}">${b.label}</span>
+        </div>
+      `;
+    }).join("");
+
     const byMethod = {}, byPlace = {};
-    state.expenses.forEach(e => {
+    monthExps.forEach(e => {
       byMethod[e.method] = (byMethod[e.method] || 0) + Number(e.amount);
       byPlace[e.place] = (byPlace[e.place] || 0) + Number(e.amount);
     });
     document.getElementById("repMethodList").innerHTML = Object.entries(byMethod).sort((a,b)=>b[1]-a[1]).map(([m, amt]) => {
       const p = spent > 0 ? Math.round((amt / spent) * 100) : 0;
       return `<div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:750;"><span>${m}</span><span>${fmt(amt)} (${p}%)</span></div><div class="prog-track"><div class="prog-fill" style="width:${p}%;background:#0F172A;"></div></div></div>`;
-    }).join("");
+    }).join("") || `<div style="opacity:.7;font-size:12px;">No payment records this month.</div>`;
     document.getElementById("repPlaceList").innerHTML = Object.entries(byPlace).sort((a,b)=>b[1]-a[1]).map(([pl, amt]) => {
       const p = spent > 0 ? Math.round((amt / spent) * 100) : 0;
       return `<div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:750;"><span>📍 ${pl}</span><span>${fmt(amt)}</span></div><div class="prog-track"><div class="prog-fill" style="width:${p}%;background:#F97316;"></div></div></div>`;
-    }).join("");
+    }).join("") || `<div style="opacity:.7;font-size:12px;">No places logged this month.</div>`;
 
-    // Calendar Grid
+    // Full Itemized Month List inside Report
+    document.getElementById("repItemsHdr").textContent = `${MONTH_SHORT[viewMonth]} ${viewYear} Khoroc List`;
+    document.getElementById("repItemsCount").textContent = `${monthExps.length} items`;
+    document.getElementById("repItemizedList").innerHTML = monthExps.length
+      ? monthExps.map(e => `
+          <div class="month-item-row">
+            <div>
+              <div style="font-weight:750;">${e.title}</div>
+              <div style="font-size:11px;color:var(--text-muted);">${e.cat} · ${e.method} · ${e.time}</div>
+            </div>
+            <strong style="font-variant-numeric:tabular-nums;">−${fmt(e.amount)}</strong>
+          </div>
+        `).join("")
+      : `<div style="opacity:.7;font-size:12.5px;padding:6px 0;">Ei mashe kono khoroc nei.</div>`;
+
+    // Real Multi-Month Calendar Grid (exact first weekday + exact days in month)
+    document.getElementById("calMonthSpendSum").textContent = `Month Spent: ${fmt(spent)}`;
+    const firstWeekday = new Date(viewYear, viewMonth, 1).getDay();
     const byDay = {};
-    state.expenses.forEach(e => byDay[e.day] = (byDay[e.day] || 0) + Number(e.amount));
+    monthExps.forEach(e => byDay[e.day] = (byDay[e.day] || 0) + Number(e.amount));
     let calHtml = "";
-    for (let d = 1; d <= 31; d++) {
+    for (let blank = 0; blank < firstWeekday; blank++) {
+      calHtml += `<div class="cal-cell empty"></div>`;
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
       const amt = byDay[d] || 0;
-      calHtml += `<div class="cal-cell ${amt > 0 ? "has-spend" : ""}" data-calday="${d}" style="${selectedCalDay===d ? "background:var(--accent);color:var(--on-accent);" : ""}"><span>${d}</span>${amt > 0 ? `<span class="cal-amt">৳${amt}</span>` : ""}</div>`;
+      const shortAmt = amt >= 1000 ? `${(amt/1000).toFixed(1)}k` : `${amt}`;
+      calHtml += `<div class="cal-cell ${amt > 0 ? "has-spend" : ""}" data-calday="${d}" style="${selectedCalDay===d ? "background:var(--accent);color:var(--on-accent);" : ""}"><span>${d}</span>${amt > 0 ? `<span class="cal-amt" style="${selectedCalDay===d ? "color:var(--on-accent);" : ""}">৳${shortAmt}</span>` : ""}</div>`;
     }
     document.getElementById("calGrid").innerHTML = calHtml;
-    const dayItems = selectedCalDay ? state.expenses.filter(e => e.day === selectedCalDay) : [];
+    const dayItems = selectedCalDay ? monthExps.filter(e => e.day === selectedCalDay) : [];
     document.getElementById("calDayList").innerHTML = selectedCalDay
-      ? (dayItems.length ? dayItems.map(e => `<div class="card"><div class="tx-row"><div class="tx-mid"><div class="tx-title">${e.title}</div><div class="tx-sub">${e.cat} · ${e.method}</div></div><div class="tx-amt">−${fmt(e.amount)}</div></div></div>`).join("") : `<div class="card" style="text-align:center;color:var(--text-muted);">No spending on Dec ${selectedCalDay}</div>`)
+      ? (dayItems.length ? dayItems.map(e => `
+          <div class="card">
+            <div class="tx-row">
+              <div class="tx-mid"><div class="tx-title">${e.title}</div><div class="tx-sub">${e.cat} · ${e.method} · 📍 ${e.place}</div></div>
+              <div class="tx-right">
+                <div class="tx-amt">−${fmt(e.amount)}</div>
+                <div class="tx-act-row">
+                  <button class="tx-act-btn" data-editexp="${e.id}" type="button">✏️ Edit</button>
+                  <button class="tx-act-btn del" data-delexp="${e.id}" type="button">🗑️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("") : `<div class="card" style="text-align:center;color:var(--text-muted);">No spending on ${MONTH_SHORT[viewMonth]} ${selectedCalDay}, ${viewYear}</div>`)
       : "";
   }
 
@@ -1107,16 +1262,42 @@
     if (b) goPage(Number(b.dataset.page));
   });
 
-  // Swipe between tabs
+  // Universal smooth swipe gestures (edge-swipe drawer + tab swipe)
   let sx = 0, sy = 0;
-  document.getElementById("viewport").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  document.getElementById("viewport").addEventListener("touchend", e => {
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      if (dx < 0 && page < 3) goPage(page + 1);
-      if (dx > 0 && page > 0) goPage(page - 1);
+  document.getElementById("rootStage").addEventListener("touchstart", e => {
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  document.getElementById("rootStage").addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const isOpen = document.getElementById("rootStage").classList.contains("drawer-open");
+    if (isOpen && dx < -45) {
+      setDrawer(false);
+      return;
+    }
+    if (!isOpen && sx < 32 && dx > 55) {
+      setDrawer(true);
+      return;
+    }
+    if (!isOpen) {
+      if (dx < -60 && page < 3) goPage(page + 1);
+      else if (dx > 60 && page > 0) goPage(page - 1);
     }
   }, { passive: true });
+
+  // Android Hardware Back Button hook: close sheet or drawer first before exiting
+  window.handleAndroidBack = () => {
+    const openSheet = document.querySelector(".backdrop.open");
+    if (openSheet) { openSheet.classList.remove("open"); return "handled"; }
+    if (document.getElementById("rootStage").classList.contains("drawer-open")) {
+      setDrawer(false);
+      return "handled";
+    }
+    if (page !== 0) { goPage(0); return "handled"; }
+    return "exit";
+  };
 
   // Open Modals
   const openWallet = () => {
@@ -1137,15 +1318,35 @@
   document.getElementById("dWallet").addEventListener("click", openWallet);
   document.getElementById("quickThemeBtn").addEventListener("click", openThemes);
   document.getElementById("dThemes").addEventListener("click", openThemes);
-  document.getElementById("topAddBtn").addEventListener("click", () => document.getElementById("addSheet").classList.add("open"));
-  document.getElementById("dAddExp").addEventListener("click", () => { setDrawer(false); document.getElementById("addSheet").classList.add("open"); });
-  document.getElementById("openFilterBtn").addEventListener("click", () => { renderFilterSheet(); document.getElementById("filterSheet").classList.add("open"); });
-
-  document.getElementById("dLiteToggle").addEventListener("click", () => {
-    state.liteMode = !state.liteMode;
-    applyTheme(); save();
-    toast(state.liteMode ? "1GB RAM Mode ON" : "Standard Smooth Mode ON");
+  function openAddEditSheet(exp = null) {
+    editingExpId = exp ? exp.id : null;
+    document.getElementById("addSheetTitle").textContent = exp ? "Edit Khoroc" : "Add Khoroc (Expense)";
+    document.getElementById("saveExpBtn").textContent = exp ? "Update Khoroc" : "Save Khoroc";
+    document.getElementById("aAmt").value = exp ? exp.amount : "";
+    document.getElementById("aTitle").value = exp ? exp.title : "";
+    document.getElementById("aCat").value = exp ? exp.cat : "Food";
+    document.getElementById("aMethod").value = exp ? exp.method : "Cash";
+    document.getElementById("aPlace").value = exp ? exp.place : "General";
+    const pad2 = n => String(n).padStart(2, "0");
+    const y = exp ? expYear(exp) : viewYear;
+    const m = exp ? expMonth(exp) : viewMonth;
+    const d = exp ? exp.day : (selectedCalDay || (viewYear === todayNow.getFullYear() && viewMonth === todayNow.getMonth() ? todayNow.getDate() : 1));
+    document.getElementById("aDate").value = `${y}-${pad2(m + 1)}-${pad2(d)}`;
+    document.getElementById("addSheet").classList.add("open");
+  }
+  document.getElementById("topAddBtn").addEventListener("click", () => openAddEditSheet(null));
+  document.getElementById("dAddExp").addEventListener("click", () => { setDrawer(false); openAddEditSheet(null); });
+  document.getElementById("dClearAll").addEventListener("click", () => {
+    setDrawer(false);
+    if (confirm("Shob hisab & balance clear korben?")) {
+      state.expenses = [];
+      state.balance = 0;
+      state.budget = 0;
+      save(); render();
+      toast("Hisaber khata full clear hoyeche!");
+    }
   });
+  document.getElementById("openFilterBtn").addEventListener("click", () => { renderFilterSheet(); document.getElementById("filterSheet").classList.add("open"); });
 
   document.getElementById("dBackup").addEventListener("click", () => {
     setDrawer(false);
@@ -1158,7 +1359,7 @@
   document.getElementById("saveWalletBtn").addEventListener("click", () => {
     const nm = document.getElementById("wNameInput").value.trim() || "Amar Hisab";
     const bal = Number(document.getElementById("wBalInput").value) || 0;
-    const bud = Math.max(100, Number(document.getElementById("wBudgetInput").value) || 7000);
+    const bud = Math.max(0, Number(document.getElementById("wBudgetInput").value) || 0);
     const addM = Math.max(0, Number(document.getElementById("wAddMoneyInput").value) || 0);
     state.name = nm; state.balance = bal + addM; state.budget = bud;
     save(); render();
@@ -1166,29 +1367,47 @@
     toast(addM > 0 ? `Added ${fmt(addM)} to balance!` : "Wallet updated!");
   });
 
-  // Save Expense
+  // Save or Update Expense
   document.getElementById("saveExpBtn").addEventListener("click", () => {
     const amt = Number(document.getElementById("aAmt").value);
     const title = document.getElementById("aTitle").value.trim() || document.getElementById("aCat").value;
     if (!Number.isFinite(amt) || amt <= 0) { toast("Valid amount din"); return; }
-    const now = new Date();
-    const tStr = `${now.getDate()} Dec · ${now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
-    state.expenses.unshift({
-      id: Date.now(),
-      title,
-      cat: document.getElementById("aCat").value,
-      method: document.getElementById("aMethod").value,
-      place: document.getElementById("aPlace").value.trim() || "General",
-      amount: amt,
-      day: now.getDate(),
-      time: tStr
-    });
-    state.balance = Math.max(0, state.balance - amt);
-    document.getElementById("aAmt").value = "";
-    document.getElementById("aTitle").value = "";
+    const cat = document.getElementById("aCat").value;
+    const method = document.getElementById("aMethod").value;
+    const place = document.getElementById("aPlace").value.trim() || "General";
+
+    const dateRaw = document.getElementById("aDate").value;
+    const parts = dateRaw ? dateRaw.split("-").map(Number) : [viewYear, viewMonth + 1, todayNow.getDate()];
+    const eYear = parts[0] || viewYear;
+    const eMonth = (parts[1] ? parts[1] - 1 : viewMonth);
+    const eDay = parts[2] || todayNow.getDate();
+    const nowTime = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    const tStr = `${eDay} ${MONTH_SHORT[eMonth]} · ${nowTime}`;
+
+    if (editingExpId !== null) {
+      const idx = state.expenses.findIndex(x => x.id === editingExpId);
+      if (idx >= 0) {
+        const diff = state.expenses[idx].amount - amt;
+        state.expenses[idx] = { ...state.expenses[idx], title, cat, method, place, amount: amt, year: eYear, month: eMonth, day: eDay, time: tStr };
+        state.balance = Math.max(0, state.balance + diff);
+      }
+      editingExpId = null;
+      toast("Khoroc updated!");
+    } else {
+      state.expenses.unshift({
+        id: Date.now(),
+        title, cat, method, place,
+        amount: amt,
+        year: eYear,
+        month: eMonth,
+        day: eDay,
+        time: tStr
+      });
+      state.balance = Math.max(0, state.balance - amt);
+      toast("Khoroc saved!");
+    }
     save(); render();
     document.getElementById("addSheet").classList.remove("open");
-    toast("Khoroc saved!");
   });
 
   // Filters & Category clicks
@@ -1230,20 +1449,52 @@
     if (cell) { selectedCalDay = Number(cell.dataset.calday); render(); }
   });
 
-  // Report CSV & Summary
-  document.getElementById("copySumBtn").addEventListener("click", () => {
-    const spent = state.expenses.reduce((s, e) => s + e.amount, 0);
-    const txt = `Amar Hisab Report — Total Spent: ${fmt(spent)} | Balance: ${fmt(state.balance)} | Budget: ${fmt(state.budget)}`;
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast("Summary copied!")).catch(() => toast(txt));
-    else toast("Summary copied!");
+  // Month Switcher (< / >) for Calendar & Report
+  document.querySelectorAll("[data-mshift]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const d = new Date(viewYear, viewMonth + Number(btn.dataset.mshift), 1);
+      viewYear = d.getFullYear();
+      viewMonth = d.getMonth();
+      selectedCalDay = null;
+      render();
+    });
   });
+
+  // Share / Export Monthly Chart Summary + Full Month CSV (works on Android APK & Browser!)
+  document.getElementById("copySumBtn").addEventListener("click", () => {
+    const mExps = state.expenses.filter(e => expYear(e) === viewYear && expMonth(e) === viewMonth);
+    const spent = mExps.reduce((s, e) => s + Number(e.amount), 0);
+    const byCat = {};
+    mExps.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + Number(e.amount));
+    const catLines = Object.entries(byCat).sort((a,b)=>b[1]-a[1])
+      .map(([c, a]) => `• ${c}: ${fmt(a)} (${spent > 0 ? Math.round((a/spent)*100) : 0}%)`).join("\n");
+    const itemLines = mExps.map((e, i) => `${i+1}. ${e.title} (${e.cat}, ${e.method}) — ${fmt(e.amount)} [${e.time}]`).join("\n");
+    const reportText = `📊 Amar Hisab — ${MONTH_NAMES[viewMonth]} ${viewYear}\nTotal Spent: ${fmt(spent)} | Balance: ${fmt(state.balance)} | Budget: ${fmt(state.budget)}\n\nCategory Chart:\n${catLines || "No expenses"}\n\nItemized Khoroc List:\n${itemLines || "Empty"}`;
+
+    if (window.AndroidBridge && window.AndroidBridge.shareText) {
+      window.AndroidBridge.shareText(`Amar Hisab ${MONTH_NAMES[viewMonth]} ${viewYear}`, reportText);
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(reportText).then(() => toast("Monthly chart summary copied!")).catch(() => toast("Summary ready"));
+    } else {
+      toast("Monthly summary ready!");
+    }
+  });
+
   document.getElementById("csvBtn").addEventListener("click", () => {
-    const csv = "Title,Category,Method,Place,Amount,Time\n" +
-      state.expenses.map(e => `"${e.title}","${e.cat}","${e.method}","${e.place}",${e.amount},"${e.time}"`).join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "Amar_Hisab_Report.csv"; a.click();
-    toast("CSV Report downloaded!");
+    const mExps = state.expenses.filter(e => expYear(e) === viewYear && expMonth(e) === viewMonth);
+    const csv = "Month,Date,Title,Category,Method,Place,Amount\n" +
+      mExps.map(e => `"${MONTH_NAMES[viewMonth]} ${viewYear}","${e.time}","${e.title}","${e.cat}","${e.method}","${e.place}",${e.amount}`).join("\n");
+    if (window.AndroidBridge && window.AndroidBridge.shareText) {
+      window.AndroidBridge.shareText(`Amar_Hisab_${MONTH_SHORT[viewMonth]}_${viewYear}.csv`, csv);
+      toast("CSV Share opened!");
+    } else {
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Amar_Hisab_${MONTH_SHORT[viewMonth]}_${viewYear}.csv`;
+      a.click();
+      toast("CSV Report downloaded!");
+    }
   });
 
   // Solid Themes + Custom Color + Phone Gallery Background Image (Auto-Compressed for 1GB RAM!)
@@ -1311,8 +1562,29 @@
     applyTheme(); save();
   });
 
-  // Global close backdrop
+  // Global close backdrop + Edit / Delete Khoroc delegation
   document.addEventListener("click", e => {
+    const editBtn = e.target.closest("[data-editexp]");
+    if (editBtn) {
+      const exp = state.expenses.find(x => x.id === Number(editBtn.dataset.editexp));
+      if (exp) openAddEditSheet(exp);
+      return;
+    }
+    const delBtn = e.target.closest("[data-delexp]");
+    if (delBtn) {
+      const id = Number(delBtn.dataset.delexp);
+      const exp = state.expenses.find(x => x.id === id);
+      if (!exp) return;
+      const card = delBtn.closest(".card");
+      if (card) card.classList.add("exiting");
+      setTimeout(() => {
+        state.expenses = state.expenses.filter(x => x.id !== id);
+        state.balance = state.balance + Number(exp.amount);
+        save(); render();
+        toast("Khoroc deleted & balance refunded!");
+      }, 170);
+      return;
+    }
     const cb = e.target.closest("[data-close]");
     if (cb) document.getElementById(cb.dataset.close).classList.remove("open");
     else if (e.target.classList.contains("backdrop")) e.target.classList.remove("open");
