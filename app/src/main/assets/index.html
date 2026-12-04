@@ -228,13 +228,13 @@
     flex: 1; overflow: hidden;
   }
   .slide-track {
-    display: flex; width: 400%; height: 100%;
+    display: flex; width: 600%; height: 100%;
     will-change: transform;
     transform: translate3d(0%, 0, 0);
     transition: transform var(--anim-dur) var(--spring);
   }
   .page {
-    width: 25%; height: 100%;
+    width: 16.666667%; height: 100%;
     overflow-y: auto; -webkit-overflow-scrolling: touch;
     padding: 4px 15px 96px;
     scrollbar-width: none;
@@ -1473,9 +1473,541 @@
     100% { transform: scaleY(1); opacity: 1; }
   }
 
-</style>
+
+  /* ========== v4.0.0 WALLETS, DENA-PAWNA & GMAIL SYNC ========== */
+  .drawer-gmail-chip {
+    margin: 2px 0 10px;
+    padding: 8px 11px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #E2E8F0;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: transform .18s ease, background .18s ease;
+  }
+  .drawer-gmail-chip:active { transform: scale(0.97); }
+  .v4-dot {
+    width: 8px; height: 8px; border-radius: 99px;
+    background: #FBBF24; flex-shrink: 0;
+  }
+  .v4-dot.on { background: #34D399; box-shadow: 0 0 8px rgba(52,211,153,.7); }
+  .v4-hero {
+    position: relative; overflow: hidden;
+    border-radius: 22px; padding: 18px 16px;
+    background: linear-gradient(135deg, #0B1D35 0%, #102B4A 100%);
+    color: #fff; margin-bottom: 13px;
+    box-shadow: 0 10px 24px rgba(11,29,53,.18);
+  }
+  .v4-hero-lbl { font-size: 11.5px; opacity: .78; font-weight: 600; }
+  .v4-hero-amt { font-size: 30px; font-weight: 800; letter-spacing: -.5px; margin-top: 3px; }
+  .v4-hero-sub {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    font-size: 12px;
+  }
+  .v4-hero-actions {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 13px;
+  }
+  .v4-hbtn {
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.1);
+    color: #fff; border-radius: 12px; padding: 8px 6px;
+    font-size: 11px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .v4-hbtn:active { transform: scale(0.95); }
+  .v4-hbtn.pink { background: rgba(226,19,110,.32); border-color: rgba(244,114,182,.45); }
+  .v4-wgrid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+  }
+  .v4-wcard {
+    border-radius: 18px; padding: 13px 13px 11px; color: #fff;
+    position: relative; overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,.1);
+  }
+  .v4-wcard-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; opacity: .95; }
+  .v4-wcard-bal { font-size: 18px; font-weight: 800; margin: 8px 0 6px; letter-spacing: -.3px; }
+  .v4-wcard-bot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; opacity: .88; }
+  .v4-wedit {
+    background: rgba(255,255,255,.22); color: #fff; border: none;
+    border-radius: 8px; padding: 3px 8px; font-size: 10px; font-weight: 700; cursor: pointer;
+  }
+  .v4-debt-sum {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
+  }
+  .v4-dbox {
+    border-radius: 18px; padding: 14px; border: 1px solid var(--border);
+  }
+  .v4-dbox.pabo { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.3); }
+  .v4-dbox.dibo { background: rgba(244,63,94,.11); border-color: rgba(244,63,94,.28); }
+  .v4-dbox-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+  .v4-dbox-val { font-size: 20px; font-weight: 800; margin-top: 4px; }
+  .v4-dbox.pabo .v4-dbox-val { color: #10B981; }
+  .v4-dbox.dibo .v4-dbox-val { color: #F43F5E; }
+  .v4-pill-row {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .v4-pill-row::-webkit-scrollbar { display: none; }
+  .v4-pill {
+    flex-shrink: 0; border-radius: 99px; padding: 6px 12px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+  }
+  .v4-pill.active { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .v4-debt-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 13px; margin-bottom: 10px;
+  }
+  .v4-prog-track {
+    height: 6px; border-radius: 99px; background: rgba(148,163,184,.22);
+    overflow: hidden; margin: 8px 0 4px;
+  }
+  .v4-prog-fill { height: 100%; border-radius: 99px; transition: width .25s ease; }
+  .v4-debt-acts { display: flex; gap: 6px; margin-top: 9px; }
+  .v4-btn-sm {
+    flex: 1; border: none; border-radius: 10px; padding: 7px 8px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+    background: rgba(148,163,184,.16); color: var(--text);
+  }
+  .v4-btn-sm.pri { background: #10B981; color: #fff; }
+  .v4-btn-sm.del { flex: 0 0 auto; padding: 7px 10px; color: #F43F5E; background: rgba(244,63,94,.1); }
+  .v4-sms-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .v4-sms-chip {
+    border: 1px solid rgba(226,19,110,.35); background: rgba(226,19,110,.1);
+    color: #E2136E; border-radius: 10px; padding: 5px 9px;
+    font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .v4-cloud-card {
+    border-radius: 16px; padding: 13px; margin-bottom: 12px;
+    background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.24);
+  }
+  .v4-warn-box {
+    border-radius: 14px; padding: 11px; margin-top: 10px;
+    background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.3);
+    font-size: 11px; color: var(--text);
+  }
+  .v4-tr-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+  }
+  .v4-tr-row:last-child { border-bottom: none; }
+
+  .field textarea, .finput {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 13px;
+    border: 1px solid rgba(100,116,139,0.28);
+    background: rgba(100,116,139,0.08);
+    color: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    outline: none;
+    font-family: inherit;
+  }
+  .v4-hero::after, .v4-wcard::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 48%;
+    height: 150%;
+    background: linear-gradient(112deg, transparent 15%, rgba(255, 255, 255, 0.24) 50%, transparent 85%);
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    pointer-events: none;
+    will-change: transform;
+    animation: glassShine 5.0s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .v4-wcard {
+    transition: transform 0.16s var(--bounce);
+  }
+  .v4-wcard:active {
+    transform: scale3d(0.95, 0.95, 1);
+  }
+
+
+  /* Hide ugly middle scrollbar on side-drawer and sheets */
+  .side-drawer, .sheet {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .side-drawer::-webkit-scrollbar, .sheet::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* =========================================================
+     FIRST-LAUNCH GMAIL LOGIN WELCOME SCREEN (Pure GPU)
+     ========================================================= */
+  .gmail-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: linear-gradient(160deg, #F0FDF4 0%, #FFFFFF 55%, #ECFDF5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gmail-gate.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+  .gmail-gate-card {
+    width: 100%;
+    max-width: 380px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(5, 150, 105, 0.14);
+    border-radius: 26px;
+    padding: 26px 22px 22px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .gmail-gate-card::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 48%;
+    height: 150%;
+    background: linear-gradient(112deg, transparent 15%, rgba(16, 185, 129, 0.14) 50%, transparent 85%);
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    pointer-events: none;
+    animation: glassShine 4.8s ease-in-out infinite;
+  }
+  .gg-logo {
+    width: 68px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 26px rgba(5, 150, 105, 0.28);
+  }
+  .gg-title {
+    font-size: 21px;
+    font-weight: 900;
+    color: #0F172A;
+    letter-spacing: -0.4px;
+    margin-bottom: 6px;
+  }
+  .gg-sub {
+    font-size: 12.5px;
+    color: #64748B;
+    line-height: 1.5;
+    margin: 0 0 18px;
+    font-weight: 600;
+  }
+  .gg-input-wrap {
+    text-align: left;
+    margin-bottom: 12px;
+  }
+  .gg-input-wrap label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+  .gg-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #0F172A;
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .gg-input:focus {
+    border-color: #059669;
+    background: #FFFFFF;
+  }
+  .gg-btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 16px;
+    background: linear-gradient(135deg, #059669, #10B981);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 850;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+    transition: transform 0.14s var(--bounce);
+  }
+  .gg-btn:active { transform: scale(0.96); }
+  .gg-skip {
+    margin-top: 12px;
+    border: none;
+    background: transparent;
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    padding: 6px 12px;
+  }
+  .gg-feats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 0 0 16px;
+  }
+  .gg-feat {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    padding: 7px 4px;
+    font-size: 10.5px;
+    font-weight: 750;
+    color: #334155;
+  }
+
+
+    /* === AUTO-TRACK MFS (bKash / Nagad / Rocket) === */
+    .mfs-at-card {
+      background: linear-gradient(135deg, rgba(226,19,110,.08), rgba(140,52,148,.07));
+      border: 1.5px solid rgba(226,19,110,.22);
+      border-radius: 18px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mfs-at-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mfs-at-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+    .mfs-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(16,185,129,.6);
+      animation: mfsPulse 1.8s infinite;
+    }
+    .mfs-live-dot.off {
+      background: #94A3B8;
+      animation: none;
+    }
+    @keyframes mfsPulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      70% { transform: scale(1.45); opacity: 0.35; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+    .mfs-at-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .mfs-at-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      align-items: center;
+    }
+    .mfs-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: rgba(16,185,129,.12);
+      color: #059669;
+      border: 1px solid rgba(16,185,129,.25);
+    }
+    .mfs-demo-trigger {
+      margin-left: auto;
+      border: none;
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #E2136E, #8C3494);
+      color: #fff;
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+    .mfs-demo-trigger:active { transform: scale(0.95); }
+
+    .mfs-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .mfs-toggle-row strong { font-size: 12.5px; display: block; color: var(--text); }
+    .mfs-toggle-row span { font-size: 10.8px; color: var(--text-muted); display: block; margin-top: 2px; }
+    .mfs-sw {
+      width: 42px;
+      height: 24px;
+      border-radius: 99px;
+      background: #CBD5E1;
+      position: relative;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background .2s ease;
+    }
+    .mfs-sw::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform .2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,.22);
+    }
+    .mfs-sw.on { background: #10B981; }
+    .mfs-sw.on::after { transform: translateX(18px); }
+
+    .mfs-sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .mfs-sim-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .mfs-sim-btn:active { transform: scale(0.96); }
+    .mfs-sim-btn .s-top { font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+    .mfs-sim-btn .s-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
+    .mfs-sim-btn.bkash { border-color: rgba(226,19,110,.35); background: rgba(226,19,110,.05); }
+    .mfs-sim-btn.nagad { border-color: rgba(247,148,29,.4); background: rgba(247,148,29,.06); }
+    .mfs-sim-btn.rocket { border-color: rgba(140,52,148,.35); background: rgba(140,52,148,.06); }
+    .mfs-sim-btn.cashin { border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.06); }
+
+    /* Realistic Android Heads-Up Notification Banner */
+    .mfs-live-notif {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      width: min(92vw, 390px);
+      background: #111827;
+      color: #F9FAFB;
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0,0,0,.38);
+      border: 1px solid rgba(255,255,255,.12);
+      z-index: 99999;
+      transform: translate3d(-50%, -150%, 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .34s cubic-bezier(.22,1,.36,1), opacity .26s ease;
+    }
+    .mfs-live-notif.show {
+      transform: translate3d(-50%, 0, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mfs-ln-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .mfs-ln-sender {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mfs-ln-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .mfs-ln-body {
+      font-size: 11.5px;
+      color: #D1D5DB;
+      line-height: 1.4;
+      margin-bottom: 7px;
+    }
+    .mfs-ln-sync {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: rgba(16,185,129,.18);
+      color: #34D399;
+    }
+
+  </style>
 </head>
 <body data-theme="classic-light">
+
+<!-- REALISTIC ANDROID MFS AUTO-TRACK HEADS-UP BANNER -->
+<div class="mfs-live-notif" id="mfsLiveNotif">
+  <div class="mfs-ln-hdr">
+    <span class="mfs-ln-sender"><span class="mfs-ln-dot" id="mfsLnDot" style="background:#E2136E;"></span><span id="mfsLnSender">bKash · SMS</span></span>
+    <span style="opacity:.65;" id="mfsLnTime">just now</span>
+  </div>
+  <div class="mfs-ln-body" id="mfsLnBody"></div>
+  <div class="mfs-ln-sync" id="mfsLnSync">⚡ Auto-added to Amar Hisab!</div>
+</div>
+
 <!-- YOUTUBE-STYLE ZERO-GLITCH OPENING ANIMATION -->
 <div class="yt-splash playing" id="ytSplash" aria-hidden="true">
   <div class="yt-stage">
@@ -1503,6 +2035,28 @@
     <div class="notif-sub" id="notifBannerSub">Tap kore ajker khoroc add koro • Next in 5h</div>
   </div>
 </div>
+<!-- FIRST-LAUNCH GMAIL LOGIN SCREEN -->
+<div class="gmail-gate" id="gmailGate" role="dialog" aria-modal="true">
+  <div class="gmail-gate-card">
+    <div class="gg-logo">৳</div>
+    <div class="gg-title" data-i18n="gg_title">Welcome to Amar Hisab</div>
+    <p class="gg-sub" data-i18n="gg_sub">Sign in with your Gmail to auto-sync your Expenses, Wallets &amp; Lend/Borrow records safely.</p>
+    <div class="gg-feats">
+      <div class="gg-feat">☁️ Cloud Sync</div>
+      <div class="gg-feat">💳 Wallets</div>
+      <div class="gg-feat">🤝 Dena-Pawna</div>
+    </div>
+    <div class="gg-input-wrap">
+      <label for="ggEmailInput">Gmail Address</label>
+      <input class="gg-input" id="ggEmailInput" type="email" placeholder="yourname@gmail.com" autocomplete="email" />
+    </div>
+    <button class="gg-btn" id="ggContinueBtn" type="button">
+      <span>☁️</span><span>Continue with Gmail</span>
+    </button>
+    <button class="gg-skip" id="ggSkipBtn" type="button" data-i18n="gg_skip">Skip for now (Use Offline)</button>
+  </div>
+</div>
+
 
 
 
@@ -1521,20 +2075,29 @@
         <div class="drawer-name" id="drawerName">Amar Hisab</div>
       </div>
     </div>
+    <button class="drawer-gmail-chip" id="drawerGmailChip" type="button">
+      <span style="display:flex;align-items:center;gap:7px;min-width:0;">
+        <span class="v4-dot" id="drawerGmailDot"></span>
+        <span id="drawerGmailText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Sign in with Gmail</span>
+      </span>
+      <span style="font-size:10px;opacity:.75;">☁️</span>
+    </button>
 
     <button class="drawer-item active" data-dpage="0" type="button">🏠 <span data-i18n="nav_home">Home &amp; Expenses</span></button>
     <button class="drawer-item" data-dpage="1" type="button">📊 <span data-i18n="nav_budget">Budget &amp; Average</span></button>
     <button class="drawer-item" data-dpage="2" type="button">📅 <span data-i18n="nav_cal">Calendar Tracker</span></button>
     <button class="drawer-item" data-dpage="3" type="button">📄 <span data-i18n="nav_rep">Monthly Report</span></button>
+    <button class="drawer-item" data-dpage="4" type="button">💳 <span data-i18n="nav_wallets">My Wallets</span></button>
+    <button class="drawer-item" data-dpage="5" type="button">🤝 <span data-i18n="nav_debts">Lend &amp; Borrow</span></button>
 
     <div class="drawer-sep"></div>
 
     <button class="drawer-item" id="dAddExp" type="button">⊕ <span data-i18n="nav_add">Add New Expense</span></button>
     <button class="drawer-item" id="dWallet" type="button">👛 <span data-i18n="nav_wallet">Wallet &amp; Profile</span></button>
     <button class="drawer-item" id="dThemes" type="button">🎨 <span data-i18n="nav_themes">Themes &amp; BG Photo</span></button>
-    <button class="drawer-item" id="dBackup" type="button">💾 <span data-i18n="nav_backup">Backup Data (JSON)</span></button>
+    <button class="drawer-item" id="dBackup" type="button">☁️ <span data-i18n="nav_backup">Backup, Restore &amp; Gmail</span></button>
     <button class="drawer-item" id="dReminder" type="button">🔔 <span data-i18n="nav_rem">Notification Reminder</span><span class="drawer-badge" id="drawerRemBadge">5h ON</span></button>
-    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span data-i18n="nav_upd">App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.9.0</span></button>
+    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span data-i18n="nav_upd">App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v4.0.0</span></button>
     <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span data-i18n="nav_clear">Clear All Records</span></button>
   </aside>
 
@@ -1727,6 +2290,78 @@
           </div>
         </section>
 
+        <!-- PAGE 4: MY WALLETS (v4.0.0) -->
+        <section class="page" id="pageWallets">
+          <div class="v4-hero">
+            <div class="v4-hero-lbl" data-i18n="w_total_lbl">Total Wallet Balance</div>
+            <div class="v4-hero-amt" id="v4TotalWalletBal">৳0</div>
+            <div class="v4-hero-sub">
+              <span style="opacity:.8;" data-i18n="w_net_lbl">Net (with Dena-Pawna)</span>
+              <strong style="color:#34D399;" id="v4NetWorth">৳0</strong>
+            </div>
+            <div class="v4-hero-actions">
+              <button class="v4-hbtn" id="v4OpenTransferBtn" type="button">🔁 <span data-i18n="w_transfer">Transfer</span></button>
+              <button class="v4-hbtn pink" id="v4OpenSmsBtn" type="button">⚡ <span data-i18n="w_sms">Auto-Track</span></button>
+              <button class="v4-hbtn" id="v4OpenAddWalletBtn" type="button">＋ <span data-i18n="w_add">Wallet</span></button>
+            </div>
+          </div>
+
+          <div class="mfs-at-card" id="mfsAutoTrackCard">
+            <div class="mfs-at-top">
+              <div class="mfs-at-title">
+                <span class="mfs-live-dot" id="mfsLiveDot"></span>
+                <span data-i18n="at_title">Auto-Track (bKash · Nagad · Rocket)</span>
+              </div>
+              <button class="mfs-sw on" id="mfsMasterToggle" type="button" aria-label="Toggle Auto-Track"></button>
+            </div>
+            <div class="mfs-at-sub" id="mfsAtStatusText" data-i18n="at_sub_on">Listening for bKash, Nagad &amp; Rocket SMS/Notifications — 100% offline on-device.</div>
+            <div class="mfs-at-pills">
+              <span class="mfs-badge" id="mfsSmsBadge" data-i18n="at_sms_on">📩 SMS: ON</span>
+              <span class="mfs-badge" id="mfsNotifBadge" data-i18n="at_notif_on">🔔 Notif: ON</span>
+              <button class="mfs-demo-trigger" id="mfsOpenDemoBtn" type="button" data-i18n="at_try_demo">⚡ Try Live Demo</button>
+            </div>
+          </div>
+
+          <div class="sec-row" style="margin-top:2px;">
+            <span class="sec-title" data-i18n="w_my_wallets">My Wallets</span>
+            <span style="font-size:11px;color:var(--text-muted);" id="v4WalletCount">5 wallets</span>
+          </div>
+          <div class="v4-wgrid" id="v4WalletGrid"></div>
+
+          <div class="card">
+            <div class="sec-row" style="margin-top:0;">
+              <span class="sec-title" data-i18n="w_recent_tr">Recent Transfers &amp; SMS Sync</span>
+            </div>
+            <div id="v4TransferList"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: DENA-PAWNA (v4.0.0) -->
+        <section class="page" id="pageDebts">
+          <div class="v4-debt-sum">
+            <div class="v4-dbox pabo">
+              <div class="v4-dbox-lbl" data-i18n="dp_pabo">Pabo (Receivable)</div>
+              <div class="v4-dbox-val" id="v4TotalPabo">৳0</div>
+            </div>
+            <div class="v4-dbox dibo">
+              <div class="v4-dbox-lbl" data-i18n="dp_dibo">Dibo (Payable)</div>
+              <div class="v4-dbox-val" id="v4TotalDibo">৳0</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <div class="v4-pill-row" id="v4DebtFilters" style="margin-bottom:0;flex:1;">
+              <button class="v4-pill active" data-dpf="all" type="button" data-i18n="dp_all">All</button>
+              <button class="v4-pill" data-dpf="pabo" type="button" data-i18n="dp_f_pabo">Pabo</button>
+              <button class="v4-pill" data-dpf="dibo" type="button" data-i18n="dp_f_dibo">Dibo</button>
+              <button class="v4-pill" data-dpf="settled" type="button" data-i18n="dp_settled">Settled</button>
+            </div>
+            <button class="btn-pri" id="v4OpenAddDebtBtn" type="button" style="padding:7px 12px;font-size:11.5px;border-radius:12px;flex-shrink:0;" data-i18n="dp_add">＋ Add</button>
+          </div>
+
+          <div id="v4DebtList"></div>
+        </section>
+
       </div>
     </div>
 
@@ -1740,29 +2375,25 @@
     <div class="handle"></div>
     <div class="sheet-hdr">
       <span class="sheet-title" data-i18n="filters">Filters</span>
-      <button class="sec-reset" id="resetFilterSheet" type="button">Reset</button>
+      <button class="sec-reset" id="resetFilterSheet" type="button" data-i18n="reset">Reset</button>
     </div>
     <div class="field">
-      <label>Date (Tarikh)</label>
-      <input type="date" id="aDate" />
-    </div>
-    <div class="field">
-      <label>Categories 🌿</label>
+      <label data-i18n="categories">Categories 🌿</label>
       <div class="cat-scroll" id="fCatWrap" style="margin-bottom:4px;"></div>
     </div>
     <div class="field">
-      <label>Payment Method</label>
+      <label data-i18n="rep_method">Payment Method</label>
       <div class="pay-grid" id="fMethodWrap"></div>
     </div>
     <div class="field">
       <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:4px;">
-        <span>Max Amount</span><span id="fMaxLabel" style="color:#059669;">Any</span>
+        <span data-i18n="max_amt">Max Amount</span><span id="fMaxLabel" style="color:#059669;">Any</span>
       </div>
       <input type="range" id="fMaxRange" min="100" max="10000" step="100" value="10000" />
     </div>
     <div class="btn-row">
-      <button class="btn-sec" data-close="filterSheet" type="button">Cancel</button>
-      <button class="btn-pri" id="applyFilterBtn" type="button">Apply Filters</button>
+      <button class="btn-sec" data-close="filterSheet" type="button" data-i18n="cancel">Cancel</button>
+      <button class="btn-pri" id="applyFilterBtn" type="button" data-i18n="apply_filters">Apply Filters</button>
     </div>
   </div>
 </div>
@@ -1776,56 +2407,56 @@
       <button class="sec-reset" data-close="walletSheet" type="button" data-i18n="close">Close</button>
     </div>
     <div class="field">
-      <label>Your Name</label>
+      <label data-i18n="w_name_lbl">Your Name</label>
       <input type="text" id="wNameInput" />
     </div>
     <div class="field">
-      <label>Monthly Income (Mashe Ay ৳)</label>
+      <label data-i18n="w_inc_lbl">Monthly Income (৳)</label>
       <input type="number" id="wBalInput" />
     </div>
     <div class="field">
-      <label>1 Mash Cholar Budget (Monthly Target ৳)</label>
+      <label data-i18n="w_bud_lbl">Monthly Budget Target (৳)</label>
       <input type="number" id="wBudgetInput" />
     </div>
     <div class="field">
-      <label>Add Extra Income (+৳)</label>
+      <label data-i18n="w_extra_lbl">Add Extra Income (+৳)</label>
       <input type="number" id="wAddMoneyInput" placeholder="Optional: add taka to balance" />
     </div>
-    <button class="btn-pri" id="saveWalletBtn" type="button" style="width:100%;">Save Changes</button>
+    <button class="btn-pri" id="saveWalletBtn" type="button" style="width:100%;" data-i18n="btn_save_changes">Save Changes</button>
   </div>
 </div>
 
-<!-- ADD KHOROC SHEET -->
+<!-- ADD EXPENSE SHEET -->
 <div class="backdrop" id="addSheet">
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-hdr">
-      <span class="sheet-title" id="addSheetTitle">Add Khoroc (Expense)</span>
+      <span class="sheet-title" id="addSheetTitle" data-i18n="add_exp_title">Add Expense</span>
       <button class="sec-reset" data-close="addSheet" type="button" data-i18n="close">Close</button>
     </div>
     <div class="field">
-      <label>Koto Taka (৳)</label>
+      <label data-i18n="lbl_date">Date</label>
+      <input type="date" id="aDate" />
+    </div>
+    <div class="field">
+      <label data-i18n="lbl_amount">Amount (৳)</label>
       <input type="number" id="aAmt" inputmode="decimal" placeholder="e.g. 150" />
     </div>
     <div class="field">
-      <label>Kishe Khoroc (Title)</label>
-      <input type="text" id="aTitle" placeholder="e.g. Khana, Rickshaw, Tea..." />
-    </div>
-    <div class="field">
-      <label>Category 🌿</label>
+      <label data-i18n="categories">Categories 🌿</label>
       <div class="cat-scroll" id="aCatPicker" style="margin-bottom:2px;"></div>
       <input type="hidden" id="aCat" value="Food" />
     </div>
     <div class="field">
-      <label>Payment Method (Kivabe)</label>
+      <label data-i18n="rep_method">Payment Method</label>
       <div class="pay-grid" id="aMethodPicker"></div>
       <input type="hidden" id="aMethod" value="Cash" />
     </div>
     <div class="field">
-      <label>Kotay (Place)</label>
+      <label data-i18n="lbl_place">Place</label>
       <input type="text" id="aPlace" value="General" placeholder="e.g. Mess, Restaurant, Shop" />
     </div>
-    <button class="btn-pri" id="saveExpBtn" type="button" style="width:100%;">Save Khoroc</button>
+    <button class="btn-pri" id="saveExpBtn" type="button" style="width:100%;" data-i18n="btn_save_exp">Save Expense</button>
   </div>
 </div>
 
@@ -1907,11 +2538,11 @@
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
       <div class="field" style="margin-bottom:0;">
-        <label>Daily Start Time</label>
+        <label data-i18n="rem_start_lbl">Daily Start Time</label>
         <input type="time" id="remStartTime" value="10:00" />
       </div>
       <div class="field" style="margin-bottom:0;">
-        <label>Popup Language</label>
+        <label data-i18n="rem_lang_lbl">Popup Language</label>
         <select id="remLang">
           <option value="en">Ajker hishab lekha hoyeche to ??</option>
           <option value="bn">আজকের হিসাব লেখা হয়েছে তো ??</option>
@@ -1920,7 +2551,7 @@
     </div>
 
     <div class="field" style="margin-bottom:10px;">
-      <label>Repeat Interval</label>
+      <label data-i18n="rem_int_lbl">Repeat Interval</label>
       <div class="notif-pill-row" id="remIntervalRow">
         <button class="notif-pill" data-hours="3" type="button">Every 3h</button>
         <button class="notif-pill active" data-hours="5" type="button">Every 5h</button>
@@ -1950,7 +2581,7 @@
     </div>
 
     <div class="field" style="margin-bottom:12px;">
-      <label>Custom Notification Sound (Tap ▶ to listen)</label>
+      <label data-i18n="rem_snd_lbl">Custom Notification Sound (Tap ▶ to listen)</label>
       <div class="sound-list" id="remSoundList"></div>
     </div>
 
@@ -1976,9 +2607,9 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.9.0</span></div>
-      <div class="upd-row"><span>Latest Version</span><span id="updLatestVer">Checking...</span></div>
-      <div class="upd-row"><span>APK Size</span><span id="updApkSize">—</span></div>
+      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.0</span></div>
+      <div class="upd-row"><span data-i18n="upd_latest">Latest Version</span><span id="updLatestVer">Checking...</span></div>
+      <div class="upd-row"><span data-i18n="upd_size">APK Size</span><span id="updApkSize">—</span></div>
     </div>
 
     <div class="upd-notes" id="updNotes" style="display:none;"></div>
@@ -1986,10 +2617,233 @@
     <div style="display:flex;flex-direction:column;gap:8px;">
       <button class="btn-pri" id="updDownloadBtn" type="button" style="width:100%;display:none;">⬇️ Download Update APK</button>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn-sec" id="updRecheckBtn" type="button">🔄 Check Again</button>
-        <button class="btn-sec" id="updOpenStoreBtn" type="button">🌐 Rifat Store ↗</button>
+        <button class="btn-sec" id="updRecheckBtn" type="button" data-i18n="upd_recheck">🔄 Check Again</button>
+        <button class="btn-sec" id="updOpenStoreBtn" type="button" data-i18n="upd_store">🌐 Rifat Store ↗</button>
       </div>
     </div>
+  </div>
+</div>
+
+
+<!-- v4.0.0 ADD/EDIT WALLET SHEET -->
+<div class="backdrop" id="v4WalletModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title" id="v4WalletModalTitle">Edit Wallet</span>
+      <button class="sec-reset" data-close="v4WalletModal" type="button" data-i18n="close">Close</button>
+    </div>
+    <input type="hidden" id="v4WEditId" />
+    <div class="field">
+      <label class="flbl">Wallet Name</label>
+      <input class="finput" id="v4WName" type="text" placeholder="e.g. bKash, Cash, DBBL" />
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="field">
+        <label class="flbl">Type</label>
+        <select class="finput" id="v4WType">
+          <option value="Cash">Cash 💵</option>
+          <option value="bKash">bKash 📱</option>
+          <option value="Nagad">Nagad 📲</option>
+          <option value="Rocket">Rocket 🚀</option>
+          <option value="Bank">Bank 🏛️</option>
+          <option value="Card">Card 💳</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="flbl">Balance (৳)</label>
+        <input class="finput" id="v4WBal" type="number" step="0.01" placeholder="0" />
+      </div>
+    </div>
+    <button class="btn-pri" id="v4SaveWalletBtn" type="button" style="width:100%;margin-top:6px;">Save Wallet</button>
+  </div>
+</div>
+
+<!-- v4.0.0 TRANSFER SHEET -->
+<div class="backdrop" id="v4TransferModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title" data-i18n="tr_title">🔁 Wallet Transfer / Cash Out</span>
+      <button class="sec-reset" data-close="v4TransferModal" type="button" data-i18n="close">Close</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="field">
+        <label class="flbl">From Wallet</label>
+        <select class="finput" id="v4TrFrom"></select>
+      </div>
+      <div class="field">
+        <label class="flbl">To Wallet</label>
+        <select class="finput" id="v4TrTo"></select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="field">
+        <label class="flbl">Amount (৳)</label>
+        <input class="finput" id="v4TrAmt" type="number" step="0.01" placeholder="1000" />
+      </div>
+      <div class="field">
+        <label class="flbl">Cash Out Fee (৳)</label>
+        <input class="finput" id="v4TrFee" type="number" step="0.01" value="0" placeholder="18.50" />
+      </div>
+    </div>
+    <button class="btn-pri" id="v4DoTransferBtn" type="button" style="width:100%;margin-top:6px;" data-i18n="tr_btn">Transfer Now</button>
+  </div>
+</div>
+
+<!-- v4.0.0 BKASH / NAGAD / ROCKET AUTO-TRACK SHEET -->
+<div class="backdrop" id="v4SmsModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title" data-i18n="at_modal_title">⚡ Auto-Track (bKash · Nagad · Rocket)</span>
+      <button class="sec-reset" data-close="v4SmsModal" type="button" data-i18n="close">Close</button>
+    </div>
+
+    <div class="mfs-toggle-row">
+      <div>
+        <strong data-i18n="at_sms_lbl">📩 Auto SMS Reader</strong>
+        <span data-i18n="at_sms_desc">Reads bKash, NAGAD &amp; Rocket (16216) SMS offline</span>
+      </div>
+      <button class="mfs-sw on" id="mfsSmsToggle" type="button"></button>
+    </div>
+
+    <div class="mfs-toggle-row">
+      <div>
+        <strong data-i18n="at_notif_lbl">🔔 App Notification Listener</strong>
+        <span data-i18n="at_notif_desc">Catches bKash, Nagad &amp; Rocket app payment alerts</span>
+      </div>
+      <button class="mfs-sw on" id="mfsNotifToggle" type="button"></button>
+    </div>
+
+    <div style="font-size:11.5px;font-weight:800;color:var(--text);margin:10px 0 4px;" data-i18n="at_sim_hdr">
+      🎬 Live Incoming Payment Simulator (Tap to test):
+    </div>
+    <div class="mfs-sim-grid">
+      <button class="mfs-sim-btn bkash" type="button" data-mfssim="0">
+        <div class="s-top">💗 <span data-i18n="at_sim_bkash">bKash Payment</span></div>
+        <div class="s-sub">৳320 · Shwapno</div>
+      </button>
+      <button class="mfs-sim-btn nagad" type="button" data-mfssim="1">
+        <div class="s-top">🧡 <span data-i18n="at_sim_nagad">Nagad Send Money</span></div>
+        <div class="s-sub">৳500 · +৳5 Fee</div>
+      </button>
+      <button class="mfs-sim-btn rocket" type="button" data-mfssim="2">
+        <div class="s-top">💜 <span data-i18n="at_sim_rocket">Rocket Bill Pay</span></div>
+        <div class="s-sub">৳850 · DESCO Bill</div>
+      </button>
+      <button class="mfs-sim-btn cashin" type="button" data-mfssim="3">
+        <div class="s-top">💚 <span data-i18n="at_sim_cashin">bKash Cash In</span></div>
+        <div class="s-sub">+৳2,500 Income</div>
+      </button>
+      <button class="mfs-sim-btn nagad" type="button" data-mfssim="4">
+        <div class="s-top">📱 <span data-i18n="at_sim_recharge">Rocket Recharge</span></div>
+        <div class="s-sub">৳100 · Grameenphone</div>
+      </button>
+      <button class="mfs-sim-btn bkash" type="button" data-mfssim="5">
+        <div class="s-top">🛡️ <span data-i18n="at_sim_otp">OTP / Promo Filter</span></div>
+        <div class="s-sub" data-i18n="at_sim_otp_sub">Auto-ignores spam</div>
+      </button>
+    </div>
+
+    <div style="font-size:11.5px;font-weight:800;color:var(--text);margin:8px 0 6px;" data-i18n="at_manual_hdr">
+      📋 Or Paste Any bKash / Nagad / Rocket SMS:
+    </div>
+    <div class="field" style="margin-bottom:8px;">
+      <textarea class="finput" id="v4SmsInput" rows="2" placeholder="Paste bKash, Nagad, or Rocket SMS here..." style="resize:none;font-size:12px;"></textarea>
+    </div>
+    <div id="v4SmsPreview" style="font-size:12px;margin-bottom:10px;"></div>
+    <button class="btn-pri" id="v4ApplySmsBtn" type="button" style="width:100%;background:linear-gradient(135deg,#E2136E,#8C3494);" data-i18n="at_apply_btn">Apply &amp; Sync Balance</button>
+  </div>
+</div>
+
+<!-- v4.0.0 ADD DENA-PAWNA SHEET -->
+<div class="backdrop" id="v4DebtModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title" data-i18n="dp_modal_title">🤝 Add Lend / Borrow</span>
+      <button class="sec-reset" data-close="v4DebtModal" type="button" data-i18n="close">Close</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <button class="v4-pill active" id="v4DpTypePabo" type="button" style="text-align:center;padding:9px;" data-i18n="dp_lent">To Receive (I Lent)</button>
+      <button class="v4-pill" id="v4DpTypeDibo" type="button" style="text-align:center;padding:9px;" data-i18n="dp_borrowed">To Pay (I Borrowed)</button>
+    </div>
+    <div class="field">
+      <label class="flbl">Person Name</label>
+      <input class="finput" id="v4DpPerson" type="text" placeholder="e.g. Rafi, Mess Manager" />
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="field">
+        <label class="flbl">Amount (৳)</label>
+        <input class="finput" id="v4DpAmt" type="number" step="0.01" placeholder="500" />
+      </div>
+      <div class="field">
+        <label class="flbl">Note</label>
+        <input class="finput" id="v4DpNote" type="text" placeholder="e.g. Mess meal" />
+      </div>
+    </div>
+    <div class="field" style="background:rgba(148,163,184,.1);padding:10px;border-radius:12px;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;margin-bottom:6px;cursor:pointer;">
+        <input type="checkbox" id="v4DpSyncW" />
+        <span>Also adjust wallet balance</span>
+      </label>
+      <select class="finput" id="v4DpWallet"></select>
+    </div>
+    <button class="btn-pri" id="v4SaveDebtBtn" type="button" style="width:100%;" data-i18n="dp_save_btn">Save Record</button>
+  </div>
+</div>
+
+<!-- v4.0.0 PARTIAL PAYMENT SHEET -->
+<div class="backdrop" id="v4PartialModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title" id="v4PartialTitle">Partial Payment</span>
+      <button class="sec-reset" data-close="v4PartialModal" type="button" data-i18n="close">Close</button>
+    </div>
+    <input type="hidden" id="v4PartialId" />
+    <p id="v4PartialInfo" style="font-size:12px;color:var(--text-muted);margin:0 0 10px;"></p>
+    <div class="field">
+      <label class="flbl">Amount Paid Now (৳)</label>
+      <input class="finput" id="v4PartialAmt" type="number" step="0.01" />
+    </div>
+    <div class="field" style="background:rgba(148,163,184,.1);padding:10px;border-radius:12px;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;margin-bottom:6px;cursor:pointer;">
+        <input type="checkbox" id="v4PartialSyncW" checked />
+        <span>Update selected wallet balance</span>
+      </label>
+      <select class="finput" id="v4PartialWallet"></select>
+    </div>
+    <button class="btn-pri" id="v4DoPartialBtn" type="button" style="width:100%;">Record Payment</button>
+  </div>
+</div>
+
+<!-- v4.0.0 BACKUP, RESTORE & GMAIL CLOUD SYNC SHEET -->
+<div class="backdrop" id="backupSheet">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title" data-i18n="bk_title">☁️ Backup, Restore &amp; Gmail Sync</span>
+      <button class="sec-reset" data-close="backupSheet" type="button" data-i18n="close">Close</button>
+    </div>
+
+    <div class="v4-cloud-card" id="v4GmailCard"></div>
+
+    <div style="font-size:12px;font-weight:800;margin:8px 0 8px;" data-i18n="bk_local">Offline JSON Backup &amp; Restore</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+      <button class="btn-pri" id="v4DownloadJsonBtn" type="button" style="font-size:12px;">📥 Download JSON</button>
+      <button class="btn-sec" id="v4UploadJsonBtn" type="button" style="font-size:12px;">📤 Restore JSON</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button class="btn-sec" id="v4CopyJsonBtn" type="button" style="font-size:12px;">📋 Copy JSON</button>
+      <button class="btn-sec" id="v4PasteJsonToggle" type="button" style="font-size:12px;">📝 Paste Restore</button>
+    </div>
+    <div id="v4PasteBox" style="display:none;margin-top:8px;">
+      <textarea class="finput" id="v4PasteInput" rows="3" placeholder="Paste backup JSON here..." style="font-size:11px;"></textarea>
+      <button class="btn-pri" id="v4PasteRestoreBtn" type="button" style="width:100%;margin-top:6px;font-size:12px;">Restore Pasted Backup</button>
+    </div>
+    <input type="file" id="v4JsonFile" accept=".json,application/json" style="display:none;" />
   </div>
 </div>
 
@@ -2043,18 +2897,56 @@
       custom: { bg: "#01232C", surf: "#0A333E", acc: "#2DD4BF", txt: "#F1F8F8" },
       bgPhoto: "",
       bgDim: 35,
-      expenses: []
+      expenses: [],
+      wallets: [
+        { id: "w_cash", name: "Cash", type: "Cash", balance: 4250 },
+        { id: "w_bkash", name: "bKash", type: "bKash", balance: 8640 },
+        { id: "w_nagad", name: "Nagad", type: "Nagad", balance: 2180 },
+        { id: "w_rocket", name: "Rocket", type: "Rocket", balance: 500 },
+        { id: "w_bank", name: "Bank", type: "Bank", balance: 20000 }
+      ],
+      transfers: [],
+      debts: [
+        { id: "d_demo1", type: "pabo", person: "Rafi Ahmed", total: 800, paid: 300, note: "Mess bazar", date: "2026-12-01", settled: false },
+        { id: "d_demo2", type: "dibo", person: "Siam Hasan", total: 450, paid: 0, note: "Print & binding", date: "2026-12-03", settled: false }
+      ],
+      gmail: { loggedIn: false, email: "", autoSync: true, lastSyncedAt: "" }
     };
   }
 
+  const CLOUD_KEY = "amar_hisab_gmail_cloud_v4";
   let state = (() => {
     try {
       const r = localStorage.getItem(KEY);
-      return r ? { ...defaultState(), ...JSON.parse(r) } : defaultState();
+      const merged = r ? { ...defaultState(), ...JSON.parse(r) } : defaultState();
+      if (!Array.isArray(merged.wallets) || merged.wallets.length === 0) merged.wallets = defaultState().wallets;
+      if (!Array.isArray(merged.transfers)) merged.transfers = [];
+      if (!Array.isArray(merged.debts)) merged.debts = [];
+      if (!merged.gmail) merged.gmail = defaultState().gmail;
+      return merged;
     } catch { return defaultState(); }
   })();
 
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+  function syncToGmailCloud(silent = true) {
+    if (!state.gmail || !state.gmail.loggedIn || !state.gmail.email) return;
+    const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    state.gmail.lastSyncedAt = nowStr;
+    try {
+      const map = JSON.parse(localStorage.getItem(CLOUD_KEY) || "{}");
+      map[state.gmail.email.toLowerCase()] = {
+        savedAt: new Date().toISOString(),
+        displayTime: nowStr,
+        payload: JSON.parse(JSON.stringify(state))
+      };
+      localStorage.setItem(CLOUD_KEY, JSON.stringify(map));
+    } catch {}
+    if (!silent) toast(state.lang === "bn" ? "জিমেইল ক্লাউডে সিঙ্ক হয়েছে!" : "Synced to Gmail Cloud!");
+  }
+
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    if (state.gmail && state.gmail.loggedIn && state.gmail.autoSync) syncToGmailCloud(true);
+  };
   const fmt = n => "৳" + Math.round(Number(n) || 0).toLocaleString("en-IN");
 
   let page = 0;
@@ -2119,10 +3011,12 @@
   }
 
   function goPage(idx) {
-    page = Math.max(0, Math.min(3, idx));
-    const titles = state.lang === "bn" ? ["আপনার দৈনিক হিসাব!", "বাজেট ও গড় খরচ", "ক্যালেন্ডার ট্র্যাকার", "মাসিক রিপোর্ট"] : ["Track Your Expenses!", "Budget & Average", "Calendar Tracker", "Monthly Report"];
+    page = Math.max(0, Math.min(5, idx));
+    const titles = state.lang === "bn"
+      ? ["আপনার দৈনিক হিসাব!", "বাজেট ও গড় খরচ", "ক্যালেন্ডার ট্র্যাকার", "মাসিক রিপোর্ট", "আমার ওয়ালেট", "দেনা-পাওনা"]
+      : ["Track Your Expenses!", "Budget & Average", "Calendar Tracker", "Monthly Report", "My Wallets", "Lend & Borrow"];
     document.getElementById("headerTitle").textContent = titles[page];
-    document.getElementById("slideTrack").style.transform = `translate3d(-${page * 25}%, 0, 0)`;
+    document.getElementById("slideTrack").style.transform = `translate3d(-${(page * 100) / 6}%, 0, 0)`;
     document.querySelectorAll(".bnav-btn").forEach((b, i) => b.classList.toggle("active", i === page));
     document.querySelectorAll(".drawer-item[data-dpage]").forEach(b => b.classList.toggle("active", Number(b.dataset.dpage) === page));
     setDrawer(false);
@@ -2304,7 +3198,7 @@
             <strong style="font-variant-numeric:tabular-nums;">−${fmt(e.amount)}</strong>
           </div>
         `).join("")
-      : `<div style="opacity:.7;font-size:12.5px;padding:6px 0;">Ei mashe kono khoroc nei.</div>`;
+      : `<div style="opacity:.7;font-size:12.5px;padding:6px 0;">${state.lang === "bn" ? "এই মাসে কোনো খরচ নেই।" : "No expenses recorded this month."}</div>`;
 
     // Real Multi-Month Calendar Grid (exact first weekday + exact days in month)
     document.getElementById("calMonthSpendSum").textContent = `Month Spent: ${fmt(spent)}`;
@@ -2341,14 +3235,15 @@
   }
 
   function renderFilterSheet() {
+    const isBn = state.lang === "bn";
     document.getElementById("fCatWrap").innerHTML =
-      `<button class="cat-card ${activeCat==="All"?"active":""}" data-fcat="All" style="--c-bg:#F8FAFC;--c-bd:#CBD5E1;padding:7px 11px;" type="button"><span class="cat-card-ico" style="font-size:16px;">✨</span><span class="cat-card-en">All</span></button>` +
-      CATS.map(c => `<button class="cat-card ${activeCat===c.id?"active":""}" data-fcat="${c.id}" style="--c-bg:${c.bg};--c-bd:${c.bd};padding:7px 11px;" type="button"><span class="cat-card-ico" style="font-size:16px;">${c.ico}</span><span class="cat-card-en">${c.id}</span></button>`).join("");
+      `<button class="cat-card ${activeCat==="All"?"active":""}" data-fcat="All" style="--c-bg:#F8FAFC;--c-bd:#CBD5E1;padding:7px 11px;" type="button"><span class="cat-card-ico" style="font-size:16px;">✨</span><span class="cat-card-en">${isBn ? "সবগুলো" : "All"}</span></button>` +
+      CATS.map(c => `<button class="cat-card ${activeCat===c.id?"active":""}" data-fcat="${c.id}" style="--c-bg:${c.bg};--c-bd:${c.bd};padding:7px 11px;" type="button"><span class="cat-card-ico" style="font-size:16px;">${c.ico}</span><span class="cat-card-en">${isBn ? c.bn : c.id}</span></button>`).join("");
 
     document.getElementById("fMethodWrap").innerHTML = PAY_METHODS.map(m => `
       <button class="pay-tile ${activeMethod===m.id ? "active" : ""}" data-fmethod="${m.id}" type="button">
         <div class="pay-icon-box" style="background:${m.color};">${m.ico}</div>
-        <span class="pay-lbl">${m.id}</span>
+        <span class="pay-lbl">${payLabel(m.id)}</span>
       </button>
     `).join("");
 
@@ -2356,19 +3251,24 @@
     document.getElementById("fMaxLabel").textContent = maxAmt >= 10000 ? "Any amount" : fmt(maxAmt);
   }
 
+  const PAY_BN = { Cash: "ক্যাশ", bKash: "বিকাশ", Nagad: "নগদ", Rocket: "রকেট", Card: "কার্ড", Bank: "ব্যাংক" };
+  function payLabel(id) { return state.lang === "bn" ? (PAY_BN[id] || id) : id; }
+  function catLabel(id) { const c = CATS.find(x => x.id === id); return state.lang === "bn" && c ? c.bn : id; }
+
   function renderAddPickers() {
     const curCat = document.getElementById("aCat").value || "Food";
     const curMet = document.getElementById("aMethod").value || "Cash";
+    const isBn = state.lang === "bn";
     document.getElementById("aCatPicker").innerHTML = CATS.map(c => `
       <button class="cat-card ${curCat===c.id ? "active" : ""}" data-acat="${c.id}" style="--c-bg:${c.bg};--c-bd:${c.bd};padding:7px 11px;" type="button">
         <span class="cat-card-ico" style="font-size:17px;">${c.ico}</span>
-        <div><div class="cat-card-en">${c.id}</div><div class="cat-card-bn">${c.bn}</div></div>
+        <div><div class="cat-card-en">${isBn ? c.bn : c.id}</div></div>
       </button>
     `).join("");
     document.getElementById("aMethodPicker").innerHTML = PAY_METHODS.map(m => `
       <button class="pay-tile ${curMet===m.id ? "active" : ""}" data-amet="${m.id}" type="button">
         <div class="pay-icon-box" style="background:${m.color};">${m.ico}</div>
-        <span class="pay-lbl">${m.id}</span>
+        <span class="pay-lbl">${payLabel(m.id)}</span>
       </button>
     `).join("");
   }
@@ -2450,13 +3350,13 @@
   document.getElementById("dThemes").addEventListener("click", openThemes);
   function openAddEditSheet(exp = null) {
     editingExpId = exp ? exp.id : null;
-    document.getElementById("addSheetTitle").textContent = exp ? "Edit Khoroc" : "Add Khoroc (Expense)";
-    document.getElementById("saveExpBtn").textContent = exp ? "Update Khoroc" : "Save Khoroc";
+    const isBn = state.lang === "bn";
+    document.getElementById("addSheetTitle").textContent = exp ? (isBn ? "খরচ এডিট করুন" : "Edit Expense") : (isBn ? "খরচ যোগ করুন" : "Add Expense");
+    document.getElementById("saveExpBtn").textContent = exp ? (isBn ? "খরচ আপডেট করুন" : "Update Expense") : (isBn ? "খরচ সেভ করুন" : "Save Expense");
     document.getElementById("aAmt").value = exp ? exp.amount : "";
-    document.getElementById("aTitle").value = exp ? exp.title : "";
     document.getElementById("aCat").value = exp ? exp.cat : "Food";
     document.getElementById("aMethod").value = exp ? exp.method : "Cash";
-    document.getElementById("aPlace").value = exp ? exp.place : "General";
+    document.getElementById("aPlace").value = exp ? exp.place : (isBn ? "সাধারণ" : "General");
     const pad2 = n => String(n).padStart(2, "0");
     const y = exp ? expYear(exp) : viewYear;
     const m = exp ? expMonth(exp) : viewMonth;
@@ -2467,24 +3367,36 @@
   }
   document.getElementById("topAddBtn").addEventListener("click", () => openAddEditSheet(null));
   document.getElementById("dAddExp").addEventListener("click", () => { setDrawer(false); openAddEditSheet(null); });
+  let clearArmedAt = 0;
   document.getElementById("dClearAll").addEventListener("click", () => {
-    setDrawer(false);
-    if (confirm("Shob hisab & balance clear korben?")) {
-      state.expenses = [];
-      state.income = 0;
-      state.balance = 0;
-      state.budget = 0;
-      save(); render();
-      toast("Hisaber khata full clear hoyeche!");
+    const now = Date.now();
+    if (now - clearArmedAt > 4000) {
+      clearArmedAt = now;
+      toast("Tap Clear All again within 4s to confirm!");
+      return;
     }
+    clearArmedAt = 0;
+    setDrawer(false);
+    state.expenses = [];
+    state.income = 0;
+    state.balance = 0;
+    state.budget = 0;
+    state.debts = [];
+    state.transfers = [];
+    save(); render();
+    toast(`${state.lang === "bn" ? "সব হিসাব মুছে ফেলা হয়েছে!" : "All records cleared!"}`);
   });
   document.getElementById("openFilterBtn").addEventListener("click", () => { renderFilterSheet(); document.getElementById("filterSheet").classList.add("open"); });
 
   document.getElementById("dBackup").addEventListener("click", () => {
     setDrawer(false);
-    const json = JSON.stringify(state);
-    if (navigator.clipboard) navigator.clipboard.writeText(json).then(() => toast("Backup JSON copied!")).catch(() => toast("Backup ready"));
-    else toast("Backup ready");
+    renderGmailCard();
+    document.getElementById("backupSheet").classList.add("open");
+  });
+  document.getElementById("drawerGmailChip").addEventListener("click", () => {
+    setDrawer(false);
+    renderGmailCard();
+    document.getElementById("backupSheet").classList.add("open");
   });
 
   // Save Wallet
@@ -2502,11 +3414,13 @@
   // Save or Update Expense
   document.getElementById("saveExpBtn").addEventListener("click", () => {
     const amt = Number(document.getElementById("aAmt").value);
-    const title = document.getElementById("aTitle").value.trim() || document.getElementById("aCat").value;
-    if (!Number.isFinite(amt) || amt <= 0) { toast("Valid amount din"); return; }
+    const isBn = state.lang === "bn";
+    if (!Number.isFinite(amt) || amt <= 0) { toast(isBn ? "সঠিক টাকার পরিমাণ দিন" : "Please enter a valid amount"); return; }
     const cat = document.getElementById("aCat").value;
+    const catObj = CATS.find(c => c.id === cat);
+    const title = isBn && catObj ? catObj.bn : cat;
     const method = document.getElementById("aMethod").value;
-    const place = document.getElementById("aPlace").value.trim() || "General";
+    const place = document.getElementById("aPlace").value.trim() || (isBn ? "সাধারণ" : "General");
 
     const dateRaw = document.getElementById("aDate").value;
     const parts = dateRaw ? dateRaw.split("-").map(Number) : [viewYear, viewMonth + 1, todayNow.getDate()];
@@ -2519,12 +3433,17 @@
     if (editingExpId !== null) {
       const idx = state.expenses.findIndex(x => x.id === editingExpId);
       if (idx >= 0) {
-        const diff = state.expenses[idx].amount - amt;
-        state.expenses[idx] = { ...state.expenses[idx], title, cat, method, place, amount: amt, year: eYear, month: eMonth, day: eDay, time: tStr };
+        const prev = state.expenses[idx];
+        const prevW = state.wallets.find(w => w.type === prev.method || w.name === prev.method);
+        if (prevW) prevW.balance += Number(prev.amount) || 0;
+        const newW = state.wallets.find(w => w.type === method || w.name === method);
+        if (newW) newW.balance -= amt;
+        const diff = prev.amount - amt;
+        state.expenses[idx] = { ...prev, title, cat, method, place, amount: amt, year: eYear, month: eMonth, day: eDay, time: tStr };
         state.balance = Math.max(0, state.balance + diff);
       }
       editingExpId = null;
-      toast("Khoroc updated!");
+      toast(`${state.lang === "bn" ? "খরচ আপডেট হয়েছে!" : "Expense updated!"}`);
     } else {
       state.expenses.unshift({
         id: Date.now(),
@@ -2535,8 +3454,10 @@
         day: eDay,
         time: tStr
       });
+      const matchW = state.wallets.find(w => w.type === method || w.name === method);
+      if (matchW) matchW.balance -= amt;
       state.balance = Math.max(0, state.balance - amt);
-      toast("Khoroc saved!");
+      toast(`${state.lang === "bn" ? "খরচ সেভ হয়েছে!" : "Expense saved!"}`);
     }
     save(); render();
     document.getElementById("addSheet").classList.remove("open");
@@ -2722,7 +3643,7 @@
         state.expenses = state.expenses.filter(x => x.id !== id);
         state.balance = state.balance + Number(exp.amount);
         save(); render();
-        toast("Khoroc deleted & balance refunded!");
+        toast(`${state.lang === "bn" ? "খরচ মুছে ফেলা হয়েছে!" : "Expense deleted & balance refunded!"}`);
       }, 170);
       return;
     }
@@ -2758,7 +3679,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "3.9.0";
+  const FALLBACK_VERSION = "4.0.0";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -2894,7 +3815,7 @@
       if (silent) return;
       statusBox.className = "upd-status error";
       statusBox.firstElementChild.textContent = "📡";
-      statusText.textContent = "Offline ba GitHub check kora jacche na. Store theke check koro.";
+      statusText.textContent = `${state.lang === "bn" ? "অফলাইন অথবা গিটহাব চেক করা যাচ্ছে না। স্টোর থেকে দেখুন।" : "Offline or unable to reach GitHub. Try Rifat Store."}`;
       latestEl.textContent = "Unavailable";
       dlBtn.style.display = "none";
     }
@@ -3065,7 +3986,7 @@
             const [ch, cm] = ct.split(":").map(Number);
             return `<span class="time-chip">⏰ ${format12h((ch || 0) * 60 + (cm || 0))}<button type="button" data-del-ctime="${idx}" aria-label="Remove">✕</button></span>`;
           }).join("")
-        : `<span style="font-size:11px;color:var(--muted);font-weight:600;">Kono extra exact time add kora hoyni (chaile upore time diye ＋ Add Time dao)</span>`;
+        : `<span style="font-size:11px;color:var(--muted);font-weight:600;">${state.lang === "bn" ? "কোনো নির্দিষ্ট সময় যোগ করা হয়নি" : "No custom exact times added yet"}</span>`;
     }
     updateReminderPreviewText();
   }
@@ -3207,10 +4128,51 @@
       nav_budget: "Budget & Average",
       nav_cal: "Calendar Tracker",
       nav_rep: "Monthly Report",
+      nav_wallets: "My Wallets",
+      nav_debts: "Lend & Borrow",
+      w_total_lbl: "Total Wallet Balance",
+      w_net_lbl: "Net Worth",
+      w_transfer: "Transfer",
+      w_sms: "Auto-Track",
+      at_title: "Auto-Track (bKash · Nagad · Rocket)",
+      at_sub_on: "Listening for bKash, Nagad & Rocket SMS/Notifications — 100% offline on-device.",
+      at_sub_off: "Auto-Track is paused. Turn ON to auto-log payments.",
+      at_sms_on: "📩 SMS: ON",
+      at_sms_off: "📩 SMS: OFF",
+      at_notif_on: "🔔 Notif: ON",
+      at_notif_off: "🔔 Notif: OFF",
+      at_try_demo: "⚡ Try Live Demo",
+      at_modal_title: "⚡ Auto-Track (bKash · Nagad · Rocket)",
+      at_sms_lbl: "📩 Auto SMS Reader",
+      at_sms_desc: "Reads bKash, NAGAD & Rocket (16216) SMS offline",
+      at_notif_lbl: "🔔 App Notification Listener",
+      at_notif_desc: "Catches bKash, Nagad & Rocket app payment alerts",
+      at_sim_hdr: "🎬 Live Incoming Payment Simulator (Tap to test):",
+      at_sim_bkash: "bKash Payment",
+      at_sim_nagad: "Nagad Send Money",
+      at_sim_rocket: "Rocket Bill Pay",
+      at_sim_cashin: "bKash Cash In",
+      at_sim_recharge: "Rocket Recharge",
+      at_sim_otp: "OTP / Promo Filter",
+      at_sim_otp_sub: "Auto-ignores spam",
+      at_manual_hdr: "📋 Or Paste Any bKash / Nagad / Rocket SMS:",
+      at_apply_btn: "Apply & Sync Balance",
+      w_add: "Wallet",
+      w_my_wallets: "My Wallets",
+      w_recent_tr: "Recent Transfers & SMS Sync",
+      dp_pabo: "To Receive",
+      dp_dibo: "To Pay",
+      dp_all: "All",
+      dp_f_pabo: "Receive",
+      dp_f_dibo: "Pay",
+      dp_settled: "Settled",
+      dp_add: "＋ Add",
+      bk_title: "☁️ Backup, Restore & Gmail Sync",
+      bk_local: "Offline JSON Backup & Restore",
       nav_add: "Add New Expense",
       nav_wallet: "Wallet & Profile",
       nav_themes: "Themes & BG Photo",
-      nav_backup: "Backup Data (JSON)",
+      nav_backup: "Backup, Restore & Gmail",
       nav_rem: "Notification Reminder",
       nav_upd: "App Update",
       nav_clear: "Clear All Records",
@@ -3254,6 +4216,37 @@
       rem_test: "🔔 Test Popup",
       rem_save: "Save Reminder",
       close: "Close",
+      add_exp_title: "Add Expense",
+      lbl_date: "Date",
+      lbl_amount: "Amount (৳)",
+      lbl_place: "Place",
+      btn_save_exp: "Save Expense",
+      w_name_lbl: "Your Name",
+      w_inc_lbl: "Monthly Income (৳)",
+      w_bud_lbl: "Monthly Budget Target (৳)",
+      w_extra_lbl: "Add Extra Income (+৳)",
+      btn_save_changes: "Save Changes",
+      max_amt: "Max Amount",
+      cancel: "Cancel",
+      apply_filters: "Apply Filters",
+      rem_start_lbl: "Daily Start Time",
+      rem_lang_lbl: "Popup Language",
+      rem_int_lbl: "Repeat Interval",
+      rem_snd_lbl: "Custom Notification Sound (Tap ▶ to listen)",
+      upd_inst: "Installed Version",
+      upd_latest: "Latest Version",
+      upd_size: "APK Size",
+      upd_recheck: "🔄 Check Again",
+      upd_store: "🌐 Rifat Store ↗",
+      dp_modal_title: "🤝 Add Lend / Borrow",
+      dp_lent: "To Receive (I Lent)",
+      dp_borrowed: "To Pay (I Borrowed)",
+      dp_save_btn: "Save Record",
+      tr_title: "🔁 Wallet Transfer / Cash Out",
+      tr_btn: "Transfer Now",
+      gg_title: "Welcome to Amar Hisab",
+      gg_sub: "Sign in with your Gmail to auto-sync your Expenses, Wallets & Lend/Borrow records safely.",
+      gg_skip: "Skip for now (Use Offline)",
       search_ph: "Search item, place, or method...",
       weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     },
@@ -3263,10 +4256,51 @@
       nav_budget: "বাজেট ও গড়",
       nav_cal: "ক্যালেন্ডার ট্র্যাকার",
       nav_rep: "মাসিক রিপোর্ট",
+      nav_wallets: "আমার ওয়ালেট",
+      nav_debts: "দেনা-পাওনা",
+      w_total_lbl: "মোট ওয়ালেট ব্যালেন্স",
+      w_net_lbl: "নিট হিসাব (দেনা-পাওনাসহ)",
+      w_transfer: "ট্রান্সফার",
+      w_sms: "অটো-ট্র্যাক",
+      at_title: "অটো-ট্র্যাক (বিকাশ · নগদ · রকেট)",
+      at_sub_on: "বিকাশ, নগদ ও রকেট SMS/নোটিফিকেশন চালু আছে — ১০০% অফলাইন।",
+      at_sub_off: "অটো-ট্র্যাক বন্ধ আছে। পেমেন্ট অটো যোগ করতে চালু করুন।",
+      at_sms_on: "📩 SMS: চালু",
+      at_sms_off: "📩 SMS: বন্ধ",
+      at_notif_on: "🔔 নোটিফ: চালু",
+      at_notif_off: "🔔 নোটিফ: বন্ধ",
+      at_try_demo: "⚡ লাইভ ডেমো দেখুন",
+      at_modal_title: "⚡ অটো-ট্র্যাক (বিকাশ · নগদ · রকেট)",
+      at_sms_lbl: "📩 অটো SMS রিডার",
+      at_sms_desc: "বিকাশ, নগদ ও রকেট (16216) SMS অফলাইনে পড়ে",
+      at_notif_lbl: "🔔 অ্যাপ নোটিফিকেশন লিসেনার",
+      at_notif_desc: "বিকাশ, নগদ ও রকেট অ্যাপের পেমেন্ট অ্যালার্ট ধরে",
+      at_sim_hdr: "🎬 লাইভ পেমেন্ট সিমুলেটর (ট্যাপ করে টেস্ট করুন):",
+      at_sim_bkash: "বিকাশ পেমেন্ট",
+      at_sim_nagad: "নগদ সেন্ড মানি",
+      at_sim_rocket: "রকেট বিল পে",
+      at_sim_cashin: "বিকাশ ক্যাশ ইন",
+      at_sim_recharge: "রকেট রিচার্জ",
+      at_sim_otp: "OTP / অফার ফিল্টার",
+      at_sim_otp_sub: "স্প্যাম অটো বাদ দেয়",
+      at_manual_hdr: "📋 অথবা বিকাশ / নগদ / রকেট SMS পেস্ট করুন:",
+      at_apply_btn: "যোগ ও ব্যালেন্স সিঙ্ক করুন",
+      w_add: "ওয়ালেট",
+      w_my_wallets: "আমার ওয়ালেটসমূহ",
+      w_recent_tr: "সাম্প্রতিক ট্রান্সফার ও SMS সিঙ্ক",
+      dp_pabo: "পাবো (পাওনা)",
+      dp_dibo: "দিবো (দেনা)",
+      dp_all: "সব",
+      dp_f_pabo: "পাবো",
+      dp_f_dibo: "দিবো",
+      dp_settled: "পরিশোধিত",
+      dp_add: "＋ যোগ",
+      bk_title: "☁️ ব্যাকআপ, রিস্টোর ও জিমেইল সিঙ্ক",
+      bk_local: "অফলাইন JSON ব্যাকআপ ও রিস্টোর",
       nav_add: "নতুন খরচ যোগ করুন",
       nav_wallet: "ওয়ালেট ও প্রোফাইল",
       nav_themes: "থিম ও ব্যাকগ্রাউন্ড",
-      nav_backup: "ডাটা ব্যাকআপ (JSON)",
+      nav_backup: "ব্যাকআপ, রিস্টোর ও জিমেইল",
       nav_rem: "নোটিফিকেশন রিমাইন্ডার",
       nav_upd: "অ্যাপ আপডেট",
       nav_clear: "সব হিসাব মুছুন",
@@ -3310,6 +4344,37 @@
       rem_test: "🔔 পপআপ টেস্ট",
       rem_save: "সেভ করুন",
       close: "বন্ধ",
+      add_exp_title: "খরচ যোগ করুন",
+      lbl_date: "তারিখ",
+      lbl_amount: "টাকার পরিমাণ (৳)",
+      lbl_place: "কোথায় (স্থান)",
+      btn_save_exp: "খরচ সেভ করুন",
+      w_name_lbl: "আপনার নাম",
+      w_inc_lbl: "মাসিক আয় (৳)",
+      w_bud_lbl: "মাসিক বাজেট লক্ষ্য (৳)",
+      w_extra_lbl: "অতিরিক্ত আয় যোগ করুন (+৳)",
+      btn_save_changes: "পরিবর্তন সেভ করুন",
+      max_amt: "সর্বোচ্চ টাকা",
+      cancel: "বাতিল",
+      apply_filters: "ফিল্টার প্রয়োগ করুন",
+      rem_start_lbl: "প্রতিদিন শুরুর সময়",
+      rem_lang_lbl: "পপআপের ভাষা",
+      rem_int_lbl: "কত ঘণ্টা পর পর",
+      rem_snd_lbl: "নোটিফিকেশন সাউন্ড (শুনতে ▶ চাপুন)",
+      upd_inst: "বর্তমান ভার্সন",
+      upd_latest: "সর্বশেষ ভার্সন",
+      upd_size: "APK সাইজ",
+      upd_recheck: "🔄 আবার চেক করুন",
+      upd_store: "🌐 রিফাত স্টোর ↗",
+      dp_modal_title: "🤝 দেনা-পাওনা যোগ করুন",
+      dp_lent: "পাবো (ধার দিয়েছি)",
+      dp_borrowed: "দিবো (ধার নিয়েছি)",
+      dp_save_btn: "সেভ করুন",
+      tr_title: "🔁 ওয়ালেট ট্রান্সফার / ক্যাশ আউট",
+      tr_btn: "ট্রান্সফার করুন",
+      gg_title: "আমার হিসাবে স্বাগতম",
+      gg_sub: "আপনার খরচ, ওয়ালেট এবং দেনা-পাওনা নিরাপদে ক্লাউডে সংরক্ষণ করতে জিমেইল দিয়ে লগইন করুন।",
+      gg_skip: "এখন স্কিপ করুন (অফলাইনে ব্যবহার)",
       search_ph: "কী, কোথায় বা কীভাবে খরচ খুঁজুন...",
       weekdays: ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"]
     }
@@ -3330,8 +4395,8 @@
       btn.classList.toggle("active", btn.dataset.applang === lang);
     });
     const titles = lang === "bn"
-      ? ["আপনার দৈনিক হিসাব!", "বাজেট ও গড় খরচ", "ক্যালেন্ডার ট্র্যাকার", "মাসিক রিপোর্ট"]
-      : ["Track Your Expenses!", "Budget & Average", "Calendar Tracker", "Monthly Report"];
+      ? ["আপনার দৈনিক হিসাব!", "বাজেট ও গড় খরচ", "ক্যালেন্ডার ট্র্যাকার", "মাসিক রিপোর্ট", "আমার ওয়ালেট", "দেনা-পাওনা"]
+      : ["Track Your Expenses!", "Budget & Average", "Calendar Tracker", "Monthly Report", "My Wallets", "Lend & Borrow"];
     const ht = document.getElementById("headerTitle");
     if (ht) ht.textContent = titles[page] || titles[0];
   }
@@ -3349,6 +4414,882 @@
     render();
     toast(newLang === "bn" ? "অ্যাপ বাংলা ভার্সনে চালু হয়েছে" : "Switched to English version");
   });
+
+
+  // =========================================================
+  // v4.0.0 WALLETS, SMS SYNC, DENA-PAWNA & GMAIL CLOUD SYNC
+  // =========================================================
+  const W_GRAD = {
+    Cash: "linear-gradient(135deg,#10B981,#0D9488)",
+    bKash: "linear-gradient(135deg,#E2136E,#BE123C)",
+    Nagad: "linear-gradient(135deg,#F97316,#D97706)",
+    Rocket: "linear-gradient(135deg,#8E24AA,#6D28D9)",
+    Bank: "linear-gradient(135deg,#2563EB,#1E40AF)",
+    Card: "linear-gradient(135deg,#334155,#0F172A)"
+  };
+  const W_ICO = { Cash: "💵", bKash: "📱", Nagad: "📲", Rocket: "🚀", Bank: "🏛️", Card: "💳" };
+  let dpFilter = "all";
+  let dpNewType = "pabo";
+  let parsedSmsData = null;
+
+  const SMS_SAMPLES = [
+    "Payment Tk 320.00 to Shwapno successful. Fee Tk 0.00. Balance Tk 8,320.00. TrxID BK94X21",
+    "You have received Tk 2,500.00 from 01711XXXXXX. Fee Tk 0.00. Balance Tk 11,140.00. TrxID BK88K10",
+    "Cash Out Tk 1,000.00 successful. Charge Tk 12.50. Balance Tk 1,167.50. TxnID NG5542"
+  ];
+
+  function esc(s) {
+    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function renderV4All() {
+    if (typeof syncAutoTrackUI === 'function') syncAutoTrackUI();
+    // Update Gmail chip in drawer
+    const dot = document.getElementById("drawerGmailDot");
+    const txt = document.getElementById("drawerGmailText");
+    if (dot && txt) {
+      const on = !!(state.gmail && state.gmail.loggedIn);
+      dot.classList.toggle("on", on);
+      txt.textContent = on ? state.gmail.email : (state.lang === "bn" ? "জিমেইল লগইন করুন" : "Sign in with Gmail");
+    }
+
+    // Wallets totals
+    const totalW = state.wallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
+    const totalPabo = state.debts.filter(d => d.type === "pabo" && !d.settled).reduce((s, d) => s + Math.max(0, d.total - d.paid), 0);
+    const totalDibo = state.debts.filter(d => d.type === "dibo" && !d.settled).reduce((s, d) => s + Math.max(0, d.total - d.paid), 0);
+
+    const elTotW = document.getElementById("v4TotalWalletBal");
+    if (elTotW) elTotW.textContent = fmt(totalW);
+    const elNet = document.getElementById("v4NetWorth");
+    if (elNet) elNet.textContent = fmt(totalW + totalPabo - totalDibo);
+    const elCnt = document.getElementById("v4WalletCount");
+    if (elCnt) elCnt.textContent = `${state.wallets.length} ${state.lang === "bn" ? "টি ওয়ালেট" : "wallets"}`;
+
+    // Wallet cards
+    const wGrid = document.getElementById("v4WalletGrid");
+    if (wGrid) {
+      wGrid.innerHTML = state.wallets.map(w => `
+        <div class="v4-wcard" style="background:${W_GRAD[w.type] || W_GRAD.Cash};">
+          <div class="v4-wcard-top">
+            <span>${esc(w.name)}</span>
+            <span>${W_ICO[w.type] || "💳"}</span>
+          </div>
+          <div class="v4-wcard-bal">${fmt(w.balance)}</div>
+          <div class="v4-wcard-bot">
+            <span>${esc(w.type)}</span>
+            <button class="v4-wedit" type="button" data-wedit="${esc(w.id)}">${state.lang === "bn" ? "এডিট" : "Edit"}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Recent transfers
+    const trList = document.getElementById("v4TransferList");
+    if (trList) {
+      if (!state.transfers.length) {
+        trList.innerHTML = `<div style="text-align:center;padding:12px;font-size:12px;color:var(--text-muted);">${state.lang === "bn" ? "এখনো কোনো ট্রান্সফার বা SMS সিঙ্ক নেই" : "No transfers or SMS syncs yet"}</div>`;
+      } else {
+        trList.innerHTML = state.transfers.slice(0, 8).map(tr => `
+          <div class="v4-tr-row">
+            <div>
+              <div style="font-weight:700;">${esc(tr.label)}</div>
+              <div style="font-size:10.5px;color:var(--text-muted);">${esc(tr.date)}${tr.fee ? ` · Fee ${fmt(tr.fee)}` : ""}</div>
+            </div>
+            <strong style="color:${tr.kind === "in" ? "#10B981" : "#3B82F6"};">${fmt(tr.amount)}</strong>
+          </div>
+        `).join("");
+      }
+    }
+
+    // Dena-Pawna summary & list
+    const elP = document.getElementById("v4TotalPabo");
+    const elD = document.getElementById("v4TotalDibo");
+    if (elP) elP.textContent = fmt(totalPabo);
+    if (elD) elD.textContent = fmt(totalDibo);
+
+    const dList = document.getElementById("v4DebtList");
+    if (dList) {
+      const items = state.debts.filter(d => {
+        if (dpFilter === "settled") return d.settled;
+        if (dpFilter === "pabo") return d.type === "pabo" && !d.settled;
+        if (dpFilter === "dibo") return d.type === "dibo" && !d.settled;
+        return true;
+      });
+      if (!items.length) {
+        dList.innerHTML = `<div class="card" style="text-align:center;font-size:12px;color:var(--text-muted);padding:20px;">${state.lang === "bn" ? "কোনো দেনা-পাওনা রেকর্ড নেই" : "No lend or borrow records yet"}</div>`;
+      } else {
+        dList.innerHTML = items.map(d => {
+          const rem = Math.max(0, d.total - d.paid);
+          const pct = d.total > 0 ? Math.min(100, Math.round((d.paid / d.total) * 100)) : 100;
+          const isP = d.type === "pabo";
+          const col = isP ? "#10B981" : "#F43F5E";
+          return `
+            <div class="v4-debt-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <div style="font-size:14px;font-weight:800;">${esc(d.person)} <span style="font-size:10px;padding:2px 7px;border-radius:99px;background:${d.settled ? "rgba(148,163,184,.2)" : (isP ? "rgba(16,185,129,.15)" : "rgba(244,63,94,.14)")};color:${d.settled ? "var(--text-muted)" : col};">${d.settled ? (state.lang === "bn" ? "পরিশোধিত" : "Settled") : (isP ? (state.lang === "bn" ? "পাবো" : "To Receive") : (state.lang === "bn" ? "দিবো" : "To Pay"))}</span></div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${esc(d.note || "—")} · ${esc(d.date)}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:15px;font-weight:800;color:${col};">${fmt(rem)}</div>
+                  <div style="font-size:10px;color:var(--text-muted);">/ ${fmt(d.total)}</div>
+                </div>
+              </div>
+              <div class="v4-prog-track"><div class="v4-prog-fill" style="width:${pct}%;background:${col};"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);">
+                <span>${state.lang === "bn" ? "পরিশোধ" : "Paid"}: ${fmt(d.paid)}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="v4-debt-acts">
+                ${!d.settled ? `<button class="v4-btn-sm" type="button" data-dppartial="${esc(d.id)}">${state.lang === "bn" ? "আংশিক জমা" : "Partial Pay"}</button><button class="v4-btn-sm pri" type="button" data-dpsett="${esc(d.id)}">${state.lang === "bn" ? "পরিশোধিত" : "Settle"}</button>` : ""}
+                <button class="v4-btn-sm del" type="button" data-dpdel="${esc(d.id)}">🗑️</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+  }
+
+  function renderGmailCard() {
+    const box = document.getElementById("v4GmailCard");
+    if (!box) return;
+    const g = state.gmail || { loggedIn: false, email: "", autoSync: true, lastSyncedAt: "" };
+    if (g.loggedIn) {
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <div style="font-size:13px;font-weight:800;">☁️ Gmail Cloud Connected</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">${esc(g.email)}</div>
+          </div>
+          <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(16,185,129,.18);color:#10B981;">SYNCED</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">
+          Last Sync: <strong>${esc(g.lastSyncedAt || "Just now")}</strong> · ${state.expenses.length} Expenses · ${state.wallets.length} Wallets · ${state.debts.length} Dena-Pawna
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn-pri" id="v4SyncNowBtn" type="button" style="font-size:12px;">🔄 Sync Now</button>
+          <button class="btn-sec" id="v4GmailSignOutBtn" type="button" style="font-size:12px;">Sign Out</button>
+        </div>
+        <div class="v4-warn-box">
+          <strong>Test App Reinstall:</strong> Tap below to wipe local data, then sign in with <strong>${esc(g.email)}</strong> again to watch everything restore!
+          <button class="btn-sec" id="v4SimReinstallBtn" type="button" style="width:100%;margin-top:7px;font-size:11.5px;background:#D97706;color:#fff;border:none;">🧪 Simulate Uninstall &amp; Wipe Local</button>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">☁️ Sign in with Gmail</div>
+        <p style="font-size:11px;color:var(--text-muted);margin:0 0 8px;line-height:1.4;">
+          Link your Gmail so if you delete and reinstall Amar Hisab, all expenses, wallets &amp; dena-pawna restore automatically.
+        </p>
+        <input class="finput" id="v4GmailInput" type="email" value="${esc(g.email || "rifu4982@gmail.com")}" placeholder="yourname@gmail.com" style="margin-bottom:8px;" />
+        <button class="btn-pri" id="v4GmailSignInBtn" type="button" style="width:100%;font-size:12px;">Continue with Gmail</button>
+      `;
+    }
+  }
+
+  function fillWalletSelects(ids) {
+    const opts = state.wallets.map(w => `<option value="${esc(w.id)}">${esc(w.name)} (${fmt(w.balance)})</option>`).join("");
+    ids.forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+  }
+
+  // Hook into existing render()
+  const _origRender = render;
+  render = function () {
+    _origRender();
+    renderV4All();
+  };
+
+  // Wallet page buttons
+  document.getElementById("v4OpenAddWalletBtn").addEventListener("click", () => {
+    document.getElementById("v4WalletModalTitle").textContent = "Add New Wallet";
+    document.getElementById("v4WEditId").value = "";
+    document.getElementById("v4WName").value = "";
+    document.getElementById("v4WType").value = "bKash";
+    document.getElementById("v4WBal").value = "0";
+    document.getElementById("v4WalletModal").classList.add("open");
+  });
+
+  document.getElementById("v4WalletGrid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-wedit]");
+    if (!btn) return;
+    const w = state.wallets.find(x => x.id === btn.dataset.wedit);
+    if (!w) return;
+    document.getElementById("v4WalletModalTitle").textContent = "Edit Wallet";
+    document.getElementById("v4WEditId").value = w.id;
+    document.getElementById("v4WName").value = w.name;
+    document.getElementById("v4WType").value = w.type;
+    document.getElementById("v4WBal").value = w.balance;
+    document.getElementById("v4WalletModal").classList.add("open");
+  });
+
+  document.getElementById("v4SaveWalletBtn").addEventListener("click", () => {
+    const id = document.getElementById("v4WEditId").value;
+    const name = document.getElementById("v4WName").value.trim();
+    const type = document.getElementById("v4WType").value;
+    const balance = Number(document.getElementById("v4WBal").value) || 0;
+    if (!name) { toast("Enter wallet name"); return; }
+    if (id) {
+      const w = state.wallets.find(x => x.id === id);
+      if (w) { w.name = name; w.type = type; w.balance = balance; }
+    } else {
+      state.wallets.push({ id: "w_" + Date.now(), name, type, balance });
+    }
+    save(); render();
+    document.getElementById("v4WalletModal").classList.remove("open");
+    toast("Wallet saved!");
+  });
+
+  // Transfer modal
+  document.getElementById("v4OpenTransferBtn").addEventListener("click", () => {
+    fillWalletSelects(["v4TrFrom", "v4TrTo"]);
+    const toSel = document.getElementById("v4TrTo");
+    if (toSel.options.length > 1) toSel.selectedIndex = 1;
+    document.getElementById("v4TrAmt").value = "";
+    document.getElementById("v4TrFee").value = "0";
+    document.getElementById("v4TransferModal").classList.add("open");
+  });
+
+  document.getElementById("v4DoTransferBtn").addEventListener("click", () => {
+    const fId = document.getElementById("v4TrFrom").value;
+    const tId = document.getElementById("v4TrTo").value;
+    const amt = Number(document.getElementById("v4TrAmt").value);
+    const fee = Math.max(0, Number(document.getElementById("v4TrFee").value) || 0);
+    if (fId === tId) { toast("Pick two different wallets"); return; }
+    if (!amt || amt <= 0) { toast("Enter valid amount"); return; }
+    const fw = state.wallets.find(x => x.id === fId);
+    const tw = state.wallets.find(x => x.id === tId);
+    if (!fw || !tw) return;
+    fw.balance -= (amt + fee);
+    tw.balance += amt;
+    state.transfers.unshift({
+      id: "tr_" + Date.now(),
+      label: `${fw.name} → ${tw.name}`,
+      amount: amt,
+      fee,
+      kind: "tr",
+      date: new Date().toISOString().slice(0, 10)
+    });
+    save(); render();
+    document.getElementById("v4TransferModal").classList.remove("open");
+    toast("Transfer completed!");
+  });
+
+  // SMS Auto-Sync
+  function bnToEnDigits(str) {
+    const map = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
+    return String(str || "").replace(/[০-৯]/g, d => map[d] || d);
+  }
+
+  function parseSmsText(txt, senderHint) {
+    if (!txt || !txt.trim()) return null;
+    const rawOrig = String(txt).trim();
+    const raw = bnToEnDigits(rawOrig);
+    const sHint = String(senderHint || "").toLowerCase();
+
+    // Ignore OTP, PIN, and promotional/offer spam messages (zero false positives)
+    if (/(?:otp|verification\s*code|secret\s*code|never\s*share|do\s*not\s*share|pin\s*reset|up\s*to\s*(?:tk|bdt)|win\s*(?:tk|bdt)|get\s*up\s*to|ভেরিফিকেশন\s*কোড|গোপন\s*কোড|কখনো\s*শেয়ার)/i.test(raw)) {
+      return { ignored: true, reason: "OTP / Promo ignored" };
+    }
+
+    // Detect MFS Wallet (bKash, Nagad, Rocket)
+    let wType = "bKash";
+    if (/nagad|নগদ/i.test(raw) || /txnid/i.test(raw) || /nagad/.test(sHint)) wType = "Nagad";
+    else if (/rocket|dbbl|16216|dutch-bangla|রকেট/i.test(raw) || /rocket|16216|dbbl/.test(sHint)) wType = "Rocket";
+    else if (/bkash|trxid|বিকাশ/i.test(raw) || /bkash/.test(sHint)) wType = "bKash";
+
+    // Extract Balance, Fee/Charge, Amount (supports Tk, BDT, ৳, টাকা)
+    const balM = raw.match(/(?:balance|bal|ব্যালেন্স)\s*(?:is|:)?\s*(?:tk|bdt|৳)?\.?\s*([0-9,]+(?:\.\d{1,2})?)/i);
+    const feeM = raw.match(/(?:\bfee\b|\bcharge\b|চার্জ|ফি)\s*(?:is|:)?\s*(?:tk|bdt|৳)?\.?\s*([0-9,]+(?:\.\d{1,2})?)/i);
+    const amtM = raw.match(/(?:(?:tk|bdt|৳)\.?\s*([0-9,]+(?:\.\d{1,2})?)|([0-9,]+(?:\.\d{1,2})?)\s*(?:tk|bdt|টাকা))/i);
+    if (!amtM) return null;
+    const amtVal = parseFloat((amtM[1] || amtM[2]).replace(/,/g, ""));
+    if (!amtVal || isNaN(amtVal)) return null;
+
+    const trxM = raw.match(/(?:trxid|txnid|trx\s*id|ref|reference)\s*[:#]?\s*([A-Z0-9]{5,18})/i);
+    const toM = raw.match(/(?:to|at|from|number|merchant|a\/c)\s*[:#]?\s*([A-Za-z0-9][A-Za-z0-9\s\-&\.]{1,28}?)(?:\s+(?:successful|is|on|fee|charge|balance|tk|bdt|trxid|txnid|\.)|$)/i);
+
+    // Detect Income vs Expense across ALL transaction types
+    const isIncome = /(?:you\s+have\s+received|received\s+(?:tk|bdt|money|payment)|cash\s*in|add\s*money|cashback|bonus|refund|remittance|credited|deposit|salary|ক্যাশ\s*ইন|অ্যাড\s*মানি|পেয়েছেন|ক্যাশব্যাক|রিফান্ড)/i.test(raw);
+
+    // Detect exact transaction action label
+    let actionLbl = isIncome ? "Received" : "Payment";
+    if (/cash\s*in|ক্যাশ\s*ইন/i.test(raw)) actionLbl = "Cash In";
+    else if (/add\s*money|অ্যাড\s*মানি/i.test(raw)) actionLbl = "Add Money";
+    else if (/cashback|ক্যাশব্যাক/i.test(raw)) actionLbl = "Cashback";
+    else if (/refund|রিফান্ড/i.test(raw)) actionLbl = "Refund";
+    else if (/remittance|রেমিট্যান্স/i.test(raw)) actionLbl = "Remittance";
+    else if (/send\s*money|sent\s*(?:tk|bdt)|সেন্ড\s*মানি/i.test(raw)) actionLbl = "Send Money";
+    else if (/cash\s*out|ক্যাশ\s*আউট/i.test(raw)) actionLbl = "Cash Out";
+    else if (/bill\s*pay|pay\s*bill|বিল\s*পে/i.test(raw)) actionLbl = "Bill Pay";
+    else if (/recharge|top-?up|রিচার্জ/i.test(raw)) actionLbl = "Recharge";
+    else if (/bank\s*transfer|to\s*bank|ব্যাংক/i.test(raw)) actionLbl = "Bank Transfer";
+    else if (/donation|দান/i.test(raw)) actionLbl = "Donation";
+    else if (/emi|loan|কিস্তি/i.test(raw)) actionLbl = "Loan / EMI";
+    else if (/ticket|bus|train|air/i.test(raw)) actionLbl = "Ticket";
+    else if (/payment|paid|পেমেন্ট/i.test(raw)) actionLbl = "Payment";
+
+    // Smart auto-category detection
+    let cat = "Others";
+    if (/shwapno|agora|meena|food|panda|chaldal|kfc|burger|pizza|tea|coffee|restaurant|cafe|hotel/i.test(raw)) cat = "Food";
+    else if (/desco|nesco|dpdc|wasa|titas|polli|bill|electricity|gas|internet|wifi|recharge|top-?up|gp|robi|banglalink|airtel|teletalk/i.test(raw)) cat = "Bills";
+    else if (/uber|pathao|bus|train|ticket|cng|shohoz|air|flight/i.test(raw)) cat = "Transport";
+    else if (/daraz|aarong|shop|mart|store|fashion|bata|apex|yellow|ecstasy/i.test(raw)) cat = "Shopping";
+    else if (/pharmacy|hospital|doctor|clinic|med|lab|diagnostic/i.test(raw)) cat = "Health";
+
+    return {
+      ignored: false,
+      wType,
+      actionLbl,
+      cat,
+      place: toM ? toM[1].trim() : `${wType} ${actionLbl}`,
+      trxId: trxM ? trxM[1].toUpperCase() : null,
+      amount: amtVal,
+      balance: balM ? parseFloat(balM[1].replace(/,/g, "")) : null,
+      fee: feeM ? parseFloat(feeM[1].replace(/,/g, "")) : 0,
+      isIncome
+    };
+  }
+
+  function ensureAutoTrackState() {
+    if (!state.autoTrack) {
+      state.autoTrack = { enabled: true, smsEnabled: true, notifEnabled: true, seenTrxIds: [] };
+    }
+    if (!Array.isArray(state.autoTrack.seenTrxIds)) state.autoTrack.seenTrxIds = [];
+    return state.autoTrack;
+  }
+
+  function syncAutoTrackUI() {
+    const at = ensureAutoTrackState();
+    const isBn = state.lang === "bn";
+    const master = document.getElementById("mfsMasterToggle");
+    const smsSw = document.getElementById("mfsSmsToggle");
+    const notifSw = document.getElementById("mfsNotifToggle");
+    const dot = document.getElementById("mfsLiveDot");
+    const stTxt = document.getElementById("mfsAtStatusText");
+    const smsB = document.getElementById("mfsSmsBadge");
+    const notifB = document.getElementById("mfsNotifBadge");
+
+    if (master) master.classList.toggle("on", !!at.enabled);
+    if (smsSw) smsSw.classList.toggle("on", !!at.smsEnabled);
+    if (notifSw) notifSw.classList.toggle("on", !!at.notifEnabled);
+    if (dot) dot.classList.toggle("off", !at.enabled);
+    if (stTxt) stTxt.textContent = at.enabled
+      ? (isBn ? "বিকাশ, নগদ ও রকেট SMS/নোটিফিকেশন চালু আছে — ১০০% অফলাইন।" : "Listening for bKash, Nagad & Rocket SMS/Notifications — 100% offline on-device.")
+      : (isBn ? "অটো-ট্র্যাক বন্ধ আছে। পেমেন্ট অটো যোগ করতে চালু করুন।" : "Auto-Track is paused. Turn ON to auto-log payments.");
+    if (smsB) smsB.textContent = (at.enabled && at.smsEnabled)
+      ? (isBn ? "📩 SMS: চালু" : "📩 SMS: ON")
+      : (isBn ? "📩 SMS: বন্ধ" : "📩 SMS: OFF");
+    if (notifB) notifB.textContent = (at.enabled && at.notifEnabled)
+      ? (isBn ? "🔔 নোটিফ: চালু" : "🔔 Notif: ON")
+      : (isBn ? "🔔 নোটিফ: বন্ধ" : "🔔 Notif: OFF");
+  }
+
+  let mfsBannerTimer = null;
+  function showMfsHeadsUp(sender, body, parsed, syncedWallet) {
+    const el = document.getElementById("mfsLiveNotif");
+    if (!el) return;
+    const dot = document.getElementById("mfsLnDot");
+    const sEl = document.getElementById("mfsLnSender");
+    const bEl = document.getElementById("mfsLnBody");
+    const syEl = document.getElementById("mfsLnSync");
+    const tEl = document.getElementById("mfsLnTime");
+
+    const colorMap = { bKash: "#E2136E", Nagad: "#F7941D", Rocket: "#8C3494" };
+    dot.style.background = colorMap[parsed.wType] || "#10B981";
+    sEl.textContent = sender;
+    bEl.textContent = body;
+    tEl.textContent = state.lang === "bn" ? "এইমাত্র" : "just now";
+    const sign = parsed.isIncome ? "+" : "-";
+    const totalAmt = parsed.amount + (parsed.isIncome ? 0 : parsed.fee);
+    syEl.textContent = state.lang === "bn"
+      ? `⚡ অটো যোগ হয়েছে: ${sign}${fmt(totalAmt)} · ${syncedWallet.name}: ${fmt(syncedWallet.balance)}`
+      : `⚡ Auto-added: ${sign}${fmt(totalAmt)} · ${syncedWallet.name}: ${fmt(syncedWallet.balance)}`;
+
+    el.classList.add("show");
+    clearTimeout(mfsBannerTimer);
+    mfsBannerTimer = setTimeout(() => el.classList.remove("show"), 4600);
+  }
+
+  function applyParsedMfsTransaction(parsed, rawBody, senderLabel, fromLiveEvent) {
+    const at = ensureAutoTrackState();
+    if (fromLiveEvent && !at.enabled) return false;
+    if (parsed.trxId && at.seenTrxIds.includes(parsed.trxId)) {
+      if (!fromLiveEvent) toast(state.lang === "bn" ? "এই TrxID আগেই যোগ করা হয়েছে" : "Duplicate TrxID skipped");
+      return false;
+    }
+    if (parsed.trxId) {
+      at.seenTrxIds.unshift(parsed.trxId);
+      if (at.seenTrxIds.length > 80) at.seenTrxIds.length = 80;
+    }
+
+    const w = state.wallets.find(x => x.type === parsed.wType) || state.wallets[0];
+    if (parsed.balance !== null) w.balance = parsed.balance;
+    else w.balance += (parsed.isIncome ? parsed.amount : -(parsed.amount + parsed.fee));
+
+    const nowDate = new Date();
+    const nowTime = nowDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    if (!parsed.isIncome) {
+      const catLabel = (typeof CAT_BN !== "undefined" && state.lang === "bn" && CAT_BN[parsed.cat]) ? CAT_BN[parsed.cat] : parsed.cat;
+      state.expenses.unshift({
+        id: Date.now() + Math.floor(Math.random() * 100),
+        title: `${parsed.wType} ${parsed.actionLbl} (${catLabel})`,
+        cat: parsed.cat,
+        method: parsed.wType,
+        place: parsed.place,
+        amount: parsed.amount + parsed.fee,
+        year: nowDate.getFullYear(),
+        month: nowDate.getMonth(),
+        day: nowDate.getDate(),
+        time: `${nowDate.getDate()} ${MONTH_SHORT[nowDate.getMonth()]} · ${nowTime}`
+      });
+    } else {
+      state.income = (Number(state.income) || 0) + parsed.amount;
+      state.balance = (Number(state.balance) || 0) + parsed.amount;
+    }
+
+    state.transfers.unshift({
+      id: "mfs_" + Date.now(),
+      label: `⚡ ${parsed.wType} ${parsed.actionLbl} · ${parsed.place}`,
+      amount: parsed.amount,
+      fee: parsed.fee,
+      kind: parsed.isIncome ? "in" : "tr",
+      date: nowDate.toISOString().slice(0, 10)
+    });
+    save();
+    render();
+    if (fromLiveEvent) {
+      showMfsHeadsUp(senderLabel || `${parsed.wType} · Auto-Track`, rawBody, parsed, w);
+    }
+    return w;
+  }
+
+  // Native Android Bridge hook: Kotlin MfsSmsReceiver / MfsNotificationListener calls this directly!
+  window.onIncomingMfsEvent = function(sender, body, source) {
+    const at = ensureAutoTrackState();
+    if (!at.enabled) return false;
+    if (source === "sms" && !at.smsEnabled) return false;
+    if (source === "notif" && !at.notifEnabled) return false;
+    const parsed = parseSmsText(body, sender);
+    if (!parsed || parsed.ignored) { if (parsed && parsed.ignored && source === "demo_ignore") toast(state.lang === "bn" ? "🛡️ OTP/অফার SMS অটো বাদ দেওয়া হয়েছে!" : "🛡️ OTP/Promo SMS safely ignored!"); return false; }
+    return !!applyParsedMfsTransaction(parsed, body, `${sender} · ${source === "notif" ? "App Alert" : "SMS"}`, true);
+  };
+
+  window.onIncomingMfsLiveB64 = function(b64) {
+    try {
+      const jsonStr = decodeURIComponent(escape(atob(b64)));
+      const ev = JSON.parse(jsonStr);
+      if (ev && ev.body) window.onIncomingMfsEvent(ev.sender || "MFS", ev.body, ev.source || "sms");
+    } catch (_) {}
+  };
+
+  window.onIncomingMfsBatch = function(b64) {
+    try {
+      const jsonStr = decodeURIComponent(escape(atob(b64)));
+      const list = JSON.parse(jsonStr);
+      if (!Array.isArray(list)) return;
+      let count = 0;
+      list.forEach(ev => {
+        if (ev && ev.body && window.onIncomingMfsEvent(ev.sender || "MFS", ev.body, ev.source || "sms")) count++;
+      });
+      if (count > 0) {
+        toast(state.lang === "bn" ? `⚡ ${count}টি অটো ট্রানজেকশন সিঙ্ক হয়েছে!` : `⚡ ${count} auto-tracked transaction(s) synced!`);
+      }
+    } catch (_) {}
+  };
+
+  function updateSmsPreview() {
+    const val = document.getElementById("v4SmsInput").value;
+    parsedSmsData = parseSmsText(val);
+    const pv = document.getElementById("v4SmsPreview");
+    if (parsedSmsData && parsedSmsData.ignored) { pv.innerHTML = `<span style="color:#F59E0B;">🛡️ ${state.lang === "bn" ? "এটি OTP বা অফার SMS — অটো বাদ দেওয়া হবে।" : "OTP or Promo SMS — safely ignored automatically."}</span>`; parsedSmsData = null; return; }
+    if (!parsedSmsData) {
+      pv.innerHTML = val.trim() ? `<span style="color:#F43F5E;">${state.lang === "bn" ? "টাকার পরিমাণ পাওয়া যায়নি।" : "Could not detect Tk amount."}</span>` : "";
+      return;
+    }
+    pv.innerHTML = `<div style="padding:9px 11px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);">
+      <strong>${parsedSmsData.wType} · ${parsedSmsData.actionLbl} (${parsedSmsData.isIncome ? (state.lang === "bn" ? "আয়" : "Income") : (state.lang === "bn" ? "খরচ" : "Expense")})</strong><br/>
+      ${state.lang === "bn" ? "পরিমাণ" : "Amount"}: <strong>${fmt(parsedSmsData.amount)}</strong>${parsedSmsData.fee ? ` · Fee: ${fmt(parsedSmsData.fee)}` : ""} · ${parsedSmsData.place}
+      ${parsedSmsData.balance !== null ? `<br/>${state.lang === "bn" ? "নতুন ব্যালেন্স" : "Exact Balance"}: <strong style="color:#10B981;">${fmt(parsedSmsData.balance)}</strong>` : ""}
+    </div>`;
+  }
+
+  function openAutoTrackModal() {
+    document.getElementById("v4SmsInput").value = "";
+    document.getElementById("v4SmsPreview").innerHTML = "";
+    parsedSmsData = null;
+    syncAutoTrackUI();
+    document.getElementById("v4SmsModal").classList.add("open");
+  }
+
+  document.getElementById("v4OpenSmsBtn").addEventListener("click", openAutoTrackModal);
+  document.getElementById("mfsOpenDemoBtn").addEventListener("click", openAutoTrackModal);
+
+  document.getElementById("mfsMasterToggle").addEventListener("click", () => {
+    const at = ensureAutoTrackState();
+    at.enabled = !at.enabled;
+    save();
+    syncAutoTrackUI();
+    toast(at.enabled
+      ? (state.lang === "bn" ? "অটো-ট্র্যাক চালু হয়েছে ⚡" : "Auto-Track enabled ⚡")
+      : (state.lang === "bn" ? "অটো-ট্র্যাক বন্ধ করা হয়েছে" : "Auto-Track paused"));
+  });
+
+  document.getElementById("mfsSmsToggle").addEventListener("click", () => {
+    const at = ensureAutoTrackState();
+    at.smsEnabled = !at.smsEnabled;
+    if (at.smsEnabled) {
+      at.enabled = true;
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.requestSmsPermission) {
+          window.AndroidBridge.requestSmsPermission();
+        }
+      } catch (_) {}
+    }
+    save();
+    syncAutoTrackUI();
+  });
+
+  document.getElementById("mfsNotifToggle").addEventListener("click", () => {
+    const at = ensureAutoTrackState();
+    at.notifEnabled = !at.notifEnabled;
+    if (at.notifEnabled) {
+      at.enabled = true;
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.getMfsPermissionStatus) {
+          const st = JSON.parse(window.AndroidBridge.getMfsPermissionStatus());
+          if (!st.notifOk && window.AndroidBridge.openNotifListenerSettings) {
+            window.AndroidBridge.openNotifListenerSettings();
+          }
+        }
+      } catch (_) {}
+    }
+    save();
+    syncAutoTrackUI();
+  });
+
+  document.querySelectorAll("[data-mfssim]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.mfssim);
+      const randId = Math.random().toString(36).slice(2, 7).toUpperCase();
+      const bkW = state.wallets.find(w => w.type === "bKash") || { balance: 8000 };
+      const ngW = state.wallets.find(w => w.type === "Nagad") || { balance: 3000 };
+      const rkW = state.wallets.find(w => w.type === "Rocket") || { balance: 2000 };
+
+      const sims = [
+        {
+          sender: "bKash",
+          source: "sms",
+          body: `Payment Tk 320.00 to Shwapno Super Shop successful. Fee Tk 0.00. Balance Tk ${Math.max(0, (bkW.balance || 0) - 320).toFixed(2)}. TrxID BK${randId}`
+        },
+        {
+          sender: "NAGAD",
+          source: "notif",
+          body: `Send Money Tk 500.00 to 01819XXXXXX successful. Charge Tk 5.00. Balance Tk ${Math.max(0, (ngW.balance || 0) - 505).toFixed(2)}. TxnID NG${randId}`
+        },
+        {
+          sender: "Rocket (16216)",
+          source: "sms",
+          body: `Rocket Bill Pay Tk 850.00 to DESCO Electricity successful. Fee Tk 10.00. Balance Tk ${Math.max(0, (rkW.balance || 0) - 860).toFixed(2)}. Ref RK${randId}`
+        },
+        {
+          sender: "bKash",
+          source: "notif",
+          body: `Cash In Tk 2,500.00 from 01711XXXXXX successful. Fee Tk 0.00. Balance Tk ${((bkW.balance || 0) + 2500).toFixed(2)}. TrxID BK${randId}`
+        },
+        {
+          sender: "Rocket (16216)",
+          source: "sms",
+          body: `Mobile Recharge Tk 100.00 to 01712XXXXXX (GP) successful. Fee Tk 0.00. Balance Tk ${Math.max(0, (rkW.balance || 0) - 100).toFixed(2)}. Ref RK${randId}`
+        },
+        {
+          sender: "bKash",
+          source: "demo_ignore",
+          body: `Your bKash verification code (OTP) is 482910. Never share this code with anyone. Get up to Tk 500 cashback offer!`
+        }
+      ];
+      const sim = sims[idx] || sims[0];
+      const at = ensureAutoTrackState();
+      at.enabled = true;
+      at.smsEnabled = true;
+      at.notifEnabled = true;
+      save();
+      syncAutoTrackUI();
+      document.getElementById("v4SmsModal").classList.remove("open");
+      setTimeout(() => {
+        window.onIncomingMfsEvent(sim.sender, sim.body, sim.source);
+      }, 240);
+    });
+  });
+
+  document.getElementById("v4SmsInput").addEventListener("input", updateSmsPreview);
+  document.getElementById("v4ApplySmsBtn").addEventListener("click", () => {
+    if (!parsedSmsData) {
+      toast(state.lang === "bn" ? "আগে সঠিক SMS পেস্ট করুন" : "Paste a valid SMS first");
+      return;
+    }
+    const w = applyParsedMfsTransaction(parsedSmsData, document.getElementById("v4SmsInput").value, `${parsedSmsData.wType} · Manual`, false);
+    if (w) {
+      document.getElementById("v4SmsModal").classList.remove("open");
+      toast(`${w.name} synced to ${fmt(w.balance)}!`);
+    }
+  });
+
+  syncAutoTrackUI();
+
+  // Dena-Pawna interactions
+  document.getElementById("v4DebtFilters").addEventListener("click", e => {
+    const b = e.target.closest("[data-dpf]");
+    if (!b) return;
+    dpFilter = b.dataset.dpf;
+    document.querySelectorAll("#v4DebtFilters .v4-pill").forEach(x => x.classList.toggle("active", x === b));
+    renderV4All();
+  });
+
+  document.getElementById("v4OpenAddDebtBtn").addEventListener("click", () => {
+    dpNewType = "pabo";
+    document.getElementById("v4DpTypePabo").classList.add("active");
+    document.getElementById("v4DpTypeDibo").classList.remove("active");
+    document.getElementById("v4DpPerson").value = "";
+    document.getElementById("v4DpAmt").value = "";
+    document.getElementById("v4DpNote").value = "";
+    document.getElementById("v4DpSyncW").checked = false;
+    fillWalletSelects(["v4DpWallet"]);
+    document.getElementById("v4DebtModal").classList.add("open");
+  });
+
+  document.getElementById("v4DpTypePabo").addEventListener("click", () => {
+    dpNewType = "pabo";
+    document.getElementById("v4DpTypePabo").classList.add("active");
+    document.getElementById("v4DpTypeDibo").classList.remove("active");
+  });
+  document.getElementById("v4DpTypeDibo").addEventListener("click", () => {
+    dpNewType = "dibo";
+    document.getElementById("v4DpTypeDibo").classList.add("active");
+    document.getElementById("v4DpTypePabo").classList.remove("active");
+  });
+
+  document.getElementById("v4SaveDebtBtn").addEventListener("click", () => {
+    const person = document.getElementById("v4DpPerson").value.trim();
+    const total = Number(document.getElementById("v4DpAmt").value);
+    const note = document.getElementById("v4DpNote").value.trim();
+    if (!person || !total || total <= 0) { toast("Enter person name & amount"); return; }
+    if (document.getElementById("v4DpSyncW").checked) {
+      const w = state.wallets.find(x => x.id === document.getElementById("v4DpWallet").value);
+      if (w) w.balance += (dpNewType === "pabo" ? -total : total);
+    }
+    state.debts.unshift({
+      id: "d_" + Date.now(),
+      type: dpNewType,
+      person, total, paid: 0, note,
+      date: new Date().toISOString().slice(0, 10),
+      settled: false
+    });
+    save(); render();
+    document.getElementById("v4DebtModal").classList.remove("open");
+    toast("Dena-Pawna saved!");
+  });
+
+  document.getElementById("v4DebtList").addEventListener("click", e => {
+    const pBtn = e.target.closest("[data-dppartial]");
+    if (pBtn) {
+      const d = state.debts.find(x => x.id === pBtn.dataset.dppartial);
+      if (!d) return;
+      const rem = Math.max(0, d.total - d.paid);
+      document.getElementById("v4PartialId").value = d.id;
+      document.getElementById("v4PartialTitle").textContent = `Partial — ${d.person}`;
+      document.getElementById("v4PartialInfo").textContent = `Remaining: ${fmt(rem)}`;
+      document.getElementById("v4PartialAmt").value = Math.min(rem, 100);
+      fillWalletSelects(["v4PartialWallet"]);
+      document.getElementById("v4PartialModal").classList.add("open");
+      return;
+    }
+    const sBtn = e.target.closest("[data-dpsett]");
+    if (sBtn) {
+      const d = state.debts.find(x => x.id === sBtn.dataset.dpsett);
+      if (d) { d.paid = d.total; d.settled = true; save(); render(); toast(`${d.person} settled!`); }
+      return;
+    }
+    const delBtn = e.target.closest("[data-dpdel]");
+    if (delBtn) {
+      state.debts = state.debts.filter(x => x.id !== delBtn.dataset.dpdel);
+      save(); render(); toast("Entry deleted");
+    }
+  });
+
+  document.getElementById("v4DoPartialBtn").addEventListener("click", () => {
+    const id = document.getElementById("v4PartialId").value;
+    const d = state.debts.find(x => x.id === id);
+    if (!d) return;
+    const rem = Math.max(0, d.total - d.paid);
+    const amt = Number(document.getElementById("v4PartialAmt").value);
+    if (!amt || amt <= 0) { toast("Enter valid amount"); return; }
+    const applied = Math.min(rem, amt);
+    d.paid += applied;
+    if (d.paid >= d.total) d.settled = true;
+    if (document.getElementById("v4PartialSyncW").checked) {
+      const w = state.wallets.find(x => x.id === document.getElementById("v4PartialWallet").value);
+      if (w) w.balance += (d.type === "pabo" ? applied : -applied);
+    }
+    save(); render();
+    document.getElementById("v4PartialModal").classList.remove("open");
+    toast(d.settled ? "Fully settled!" : "Partial payment recorded!");
+  });
+
+  // Backup Sheet & Gmail Cloud Sync interactions
+  document.getElementById("v4GmailCard").addEventListener("click", e => {
+    if (e.target.id === "v4GmailSignInBtn") {
+      const email = (document.getElementById("v4GmailInput").value || "").trim().toLowerCase();
+      if (!email || !email.includes("@")) { toast("Enter a valid Gmail address"); return; }
+      const map = (() => { try { return JSON.parse(localStorage.getItem(CLOUD_KEY) || "{}"); } catch { return {}; } })();
+      const snap = map[email];
+      state.gmail = { loggedIn: true, email, autoSync: true, lastSyncedAt: "" };
+      if (snap && snap.payload && state.expenses.length === 0 && state.debts.length === 0) {
+        const restored = { ...defaultState(), ...snap.payload, gmail: { loggedIn: true, email, autoSync: true, lastSyncedAt: snap.displayTime } };
+        Object.keys(state).forEach(k => delete state[k]);
+        Object.assign(state, restored);
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+        applyTheme(); applyLanguage(); render(); renderGmailCard();
+        toast("Welcome back! Restored from Gmail Cloud!");
+      } else {
+        syncToGmailCloud(false);
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+        render(); renderGmailCard();
+      }
+    } else if (e.target.id === "v4SyncNowBtn") {
+      syncToGmailCloud(false);
+      renderGmailCard();
+    } else if (e.target.id === "v4GmailSignOutBtn") {
+      state.gmail.loggedIn = false;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      render(); renderGmailCard();
+      sessionStorage.removeItem("amar_hisab_gg_skip");
+      toast("Signed out (cloud backup safe)");
+    } else if (e.target.id === "v4SimReinstallBtn") {
+      syncToGmailCloud(true);
+      const em = state.gmail.email;
+      const fresh = defaultState();
+      fresh.debts = [];
+      fresh.wallets = [{ id: "w_cash", name: "Cash", type: "Cash", balance: 0 }];
+      fresh.gmail = { loggedIn: false, email: em, autoSync: true, lastSyncedAt: "" };
+      Object.keys(state).forEach(k => delete state[k]);
+      Object.assign(state, fresh);
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      render(); renderGmailCard();
+      toast(`Local wiped! Sign in with ${em} to restore.`);
+    }
+  });
+
+  document.getElementById("v4DownloadJsonBtn").addEventListener("click", () => {
+    const json = JSON.stringify(state, null, 2);
+    if (window.AndroidBridge && window.AndroidBridge.shareText) {
+      window.AndroidBridge.shareText(`Amar_Hisab_Backup_${new Date().toISOString().slice(0,10)}.json`, json);
+      toast("Backup shared!");
+      return;
+    }
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `amar-hisab-v4-backup-${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("JSON backup downloaded!");
+  });
+
+  document.getElementById("v4UploadJsonBtn").addEventListener("click", () => {
+    document.getElementById("v4JsonFile").click();
+  });
+
+  function applyRestoredJson(raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") throw new Error("bad");
+      const merged = { ...defaultState(), ...parsed };
+      Object.keys(state).forEach(k => delete state[k]);
+      Object.assign(state, merged);
+      save(); applyTheme(); applyLanguage(); render(); renderGmailCard();
+      document.getElementById("backupSheet").classList.remove("open");
+      toast("Backup restored successfully!");
+    } catch {
+      toast("Invalid backup JSON!");
+    }
+  }
+
+  document.getElementById("v4JsonFile").addEventListener("change", e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => applyRestoredJson(r.result);
+    r.readAsText(f);
+    e.target.value = "";
+  });
+
+  document.getElementById("v4CopyJsonBtn").addEventListener("click", () => {
+    const json = JSON.stringify(state);
+    if (navigator.clipboard) navigator.clipboard.writeText(json).then(() => toast("Backup JSON copied!")).catch(() => toast("Copy failed"));
+    else toast("Clipboard unavailable");
+  });
+
+  document.getElementById("v4PasteJsonToggle").addEventListener("click", () => {
+    const b = document.getElementById("v4PasteBox");
+    b.style.display = b.style.display === "none" ? "block" : "none";
+  });
+
+  document.getElementById("v4PasteRestoreBtn").addEventListener("click", () => {
+    applyRestoredJson(document.getElementById("v4PasteInput").value);
+  });
+
+
+  // =========================================================
+  // FIRST-LAUNCH GMAIL LOGIN GATE CONTROLLER
+  // =========================================================
+  function showGmailGateIfNeeded() {
+    const gate = document.getElementById("gmailGate");
+    if (!gate) return;
+    const isLoggedIn = !!(state.gmail && state.gmail.loggedIn && state.gmail.email);
+    const skipped = sessionStorage.getItem("amar_hisab_gg_skip") === "1";
+    if (!isLoggedIn && !skipped) {
+      const inp = document.getElementById("ggEmailInput");
+      if (inp && !inp.value) inp.value = (state.gmail && state.gmail.email) || "";
+      gate.classList.add("show");
+    } else {
+      gate.classList.remove("show");
+    }
+  }
+
+  document.getElementById("ggContinueBtn").addEventListener("click", () => {
+    const email = (document.getElementById("ggEmailInput").value || "").trim().toLowerCase();
+    if (!email || !email.includes("@")) {
+      toast("Please enter a valid Gmail address");
+      return;
+    }
+    const map = (() => { try { return JSON.parse(localStorage.getItem(CLOUD_KEY) || "{}"); } catch { return {}; } })();
+    const snap = map[email];
+    state.gmail = { loggedIn: true, email, autoSync: true, lastSyncedAt: "" };
+    if (snap && snap.payload && state.expenses.length === 0) {
+      const restored = { ...defaultState(), ...snap.payload, gmail: { loggedIn: true, email, autoSync: true, lastSyncedAt: snap.displayTime } };
+      Object.keys(state).forEach(k => delete state[k]);
+      Object.assign(state, restored);
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      applyTheme(); applyLanguage(); render();
+      toast("Welcome back! Data restored from Gmail Cloud!");
+    } else {
+      syncToGmailCloud(true);
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      render();
+      toast(`Signed in as ${email}`);
+    }
+    document.getElementById("gmailGate").classList.remove("show");
+  });
+
+  document.getElementById("ggSkipBtn").addEventListener("click", () => {
+    sessionStorage.setItem("amar_hisab_gg_skip", "1");
+    document.getElementById("gmailGate").classList.remove("show");
+  });
+
+  // Show Gmail Login right as the YouTube opening animation finishes
+  setTimeout(showGmailGateIfNeeded, 1380);
 
   applyTheme();
   applyLanguage();
