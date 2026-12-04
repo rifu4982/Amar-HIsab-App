@@ -218,12 +218,35 @@ class MainActivity : Activity() {
             }
         }
 
+
+        @JavascriptInterface
+        fun postWelcomeWebhook(urlStr: String, jsonBody: String) {
+            Thread {
+                var conn: HttpURLConnection? = null
+                try {
+                    val url = URL(urlStr)
+                    conn = (url.openConnection() as HttpURLConnection).apply {
+                        requestMethod = "POST"
+                        connectTimeout = 10000
+                        readTimeout = 10000
+                        doOutput = true
+                        setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                    }
+                    conn.outputStream.use { it.write(jsonBody.toByteArray(Charsets.UTF_8)) }
+                    conn.responseCode
+                } catch (_: Exception) {
+                } finally {
+                    conn?.disconnect()
+                }
+            }.start()
+        }
+
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.1"
+                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.2"
             } catch (e: Exception) {
-                "4.0.1"
+                "4.0.2"
             }
         }
 

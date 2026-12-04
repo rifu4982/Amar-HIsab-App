@@ -2373,7 +2373,7 @@
       </div>
       <button class="drawer-upd-ico" id="dAppUpdate" type="button" title="App Update" aria-label="App Update">
         <span class="upd-spin-ico">🔄</span>
-        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.1</span>
+        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.2</span>
       </button>
     </div>
     <button class="drawer-gmail-chip" id="drawerGmailChip" type="button">
@@ -2896,7 +2896,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.1</span></div>
+      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.2</span></div>
       <div class="upd-row"><span data-i18n="upd_latest">Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span data-i18n="upd_size">APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -3067,31 +3067,79 @@
   </div>
 </div>
 
-<!-- v4.0.0 BACKUP, RESTORE & GMAIL CLOUD SYNC SHEET -->
+<!-- v4.0.2 CLEAN GMAIL & BACKUP SHEET -->
 <div class="backdrop" id="backupSheet">
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-hdr">
-      <span class="sheet-title" data-i18n="bk_title">☁️ Backup, Restore &amp; Gmail Sync</span>
+      <span class="sheet-title" data-i18n="bk_title">☁️ Gmail Sync &amp; Backup</span>
       <button class="sec-reset" data-close="backupSheet" type="button" data-i18n="close">Close</button>
     </div>
 
     <div class="v4-cloud-card" id="v4GmailCard"></div>
 
-    <div style="font-size:12px;font-weight:800;margin:8px 0 8px;" data-i18n="bk_local">Offline JSON Backup &amp; Restore</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-      <button class="btn-pri" id="v4DownloadJsonBtn" type="button" style="font-size:12px;">📥 Download JSON</button>
-      <button class="btn-sec" id="v4UploadJsonBtn" type="button" style="font-size:12px;">📤 Restore JSON</button>
-    </div>
+    <div style="font-size:12px;font-weight:800;margin:10px 0 8px;" data-i18n="bk_local">Offline Backup</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <button class="btn-sec" id="v4CopyJsonBtn" type="button" style="font-size:12px;">📋 Copy JSON</button>
-      <button class="btn-sec" id="v4PasteJsonToggle" type="button" style="font-size:12px;">📝 Paste Restore</button>
-    </div>
-    <div id="v4PasteBox" style="display:none;margin-top:8px;">
-      <textarea class="finput" id="v4PasteInput" rows="3" placeholder="Paste backup JSON here..." style="font-size:11px;"></textarea>
-      <button class="btn-pri" id="v4PasteRestoreBtn" type="button" style="width:100%;margin-top:6px;font-size:12px;">Restore Pasted Backup</button>
+      <button class="btn-pri" id="v4DownloadJsonBtn" type="button" style="font-size:12px;" data-i18n="bk_exp">📥 Export Backup</button>
+      <button class="btn-sec" id="v4UploadJsonBtn" type="button" style="font-size:12px;" data-i18n="bk_imp">📤 Import Backup</button>
     </div>
     <input type="file" id="v4JsonFile" accept=".json,application/json" style="display:none;" />
+  </div>
+</div>
+
+<!-- SECRET ADMIN PORTAL MODAL (Tap Drawer Avatar 5x to open — hidden from normal users) -->
+<div class="backdrop" id="adminPortalModal" style="z-index:9700;">
+  <div class="sheet dark-sheet">
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title">🔐 Admin Portal</span>
+      <button class="sec-reset" data-close="adminPortalModal" type="button" style="color:#fff;">Close</button>
+    </div>
+
+    <div id="adminLoginView">
+      <p style="font-size:11.5px;color:#94A3B8;margin:0 0 12px;">Restricted access — Owner credentials required.</p>
+      <div class="field">
+        <label style="color:#CBD5E1;">Admin Username</label>
+        <input class="finput" id="adminUserInp" type="text" placeholder="Enter admin username" autocomplete="off" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);" />
+      </div>
+      <div class="field">
+        <label style="color:#CBD5E1;">Admin Password</label>
+        <input class="finput" id="adminPassInp" type="password" placeholder="Enter admin password" autocomplete="off" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);" />
+      </div>
+      <button class="btn-pri" id="adminLoginBtn" type="button" style="width:100%;background:#10B981;color:#022026;">🔓 Unlock Admin Portal</button>
+    </div>
+
+    <div id="adminDashView" style="display:none;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
+          <div style="font-size:10px;color:#94A3B8;">App Version</div>
+          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.0.2</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
+          <div style="font-size:10px;color:#94A3B8;">Total Records</div>
+          <div style="font-size:14px;font-weight:800;color:#F8FAFC;" id="admStats">0 Exp · 0 L/B</div>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:10px 11px;margin-bottom:10px;">
+        <div style="font-size:12px;font-weight:800;color:#F8FAFC;margin-bottom:4px;">📧 Real Gmail Welcome Email Webhook</div>
+        <div style="font-size:10.5px;color:#94A3B8;margin-bottom:8px;line-height:1.4;">
+          Paste your free Google Apps Script Web App URL here. Every user who logs in with Gmail will automatically receive a real Welcome Email in their Gmail inbox!
+        </div>
+        <input class="finput" id="admWebhookInp" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);font-size:11.5px;margin-bottom:7px;" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          <button class="btn-pri" id="admSaveWebhookBtn" type="button" style="font-size:11.5px;padding:8px;background:#2DD4BF;color:#022026;">Save Webhook</button>
+          <button class="btn-sec" id="admCopyScriptBtn" type="button" style="font-size:11.5px;padding:8px;">📋 Copy Free Script</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <button class="btn-sec" id="admResetMonthBtn" type="button" style="font-size:11.5px;padding:8px;">🔁 Reset Monthly Popup</button>
+        <button class="btn-sec" id="admTestWelcomeBtn" type="button" style="font-size:11.5px;padding:8px;">📧 Test Welcome Mail</button>
+      </div>
+
+      <button class="btn-sec" id="adminLogoutBtn" type="button" style="width:100%;background:rgba(239,68,68,0.18);color:#FCA5A5;border:1px solid rgba(239,68,68,0.35);font-size:12px;">🔒 Lock Admin Portal</button>
+    </div>
   </div>
 </div>
 
@@ -4079,7 +4127,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "4.0.1";
+  const FALLBACK_VERSION = "4.0.2";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -4568,7 +4616,9 @@
       dp_f_dibo: "Pay",
       dp_settled: "Settled",
       dp_add: "＋ Add",
-      bk_title: "☁️ Backup, Restore & Gmail Sync",
+      bk_title: "☁️ Gmail Sync & Backup",
+      bk_exp: "📥 Export Backup",
+      bk_imp: "📤 Import Backup",
       bk_local: "Offline JSON Backup & Restore",
       nav_add: "Add New Expense",
       nav_wallet: "Wallet & Profile",
@@ -4718,7 +4768,9 @@
       dp_f_dibo: "দিবো",
       dp_settled: "পরিশোধিত",
       dp_add: "＋ যোগ",
-      bk_title: "☁️ ব্যাকআপ, রিস্টোর ও জিমেইল সিঙ্ক",
+      bk_title: "☁️ জিমেইল সিঙ্ক ও ব্যাকআপ",
+      bk_exp: "📥 ব্যাকআপ ডাউনলোড",
+      bk_imp: "📤 ব্যাকআপ রিস্টোর",
       bk_local: "অফলাইন JSON ব্যাকআপ ও রিস্টোর",
       nav_add: "নতুন খরচ যোগ করুন",
       nav_wallet: "ওয়ালেট ও প্রোফাইল",
@@ -4977,36 +5029,34 @@
     const box = document.getElementById("v4GmailCard");
     if (!box) return;
     const g = state.gmail || { loggedIn: false, email: "", autoSync: true, lastSyncedAt: "" };
+    const isBn = state.lang === "bn";
     if (g.loggedIn) {
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div>
-            <div style="font-size:13px;font-weight:800;">☁️ Gmail Cloud Connected</div>
+            <div style="font-size:13px;font-weight:800;">☁️ ${isBn ? "জিমেইল কানেক্টেড" : "Gmail Connected"}</div>
             <div style="font-size:11.5px;color:var(--text-muted);">${esc(g.email)}</div>
           </div>
-          <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(16,185,129,.18);color:#10B981;">SYNCED</span>
+          <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(16,185,129,.18);color:#10B981;">${isBn ? "সিঙ্কড" : "SYNCED"}</span>
         </div>
-        <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">
-          Last Sync: <strong>${esc(g.lastSyncedAt || "Just now")}</strong> · ${state.expenses.length} Expenses · ${state.wallets.length} Wallets · ${state.debts.length} Dena-Pawna
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">
+          ${isBn ? "সর্বশেষ সিঙ্ক" : "Last Sync"}: <strong>${esc(g.lastSyncedAt || (isBn ? "এইমাত্র" : "Just now"))}</strong> · ${state.expenses.length} ${isBn ? "খরচ" : "Expenses"} · ${state.debts.length} ${isBn ? "দেনা-পাওনা" : "Lend & Borrow"}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button class="btn-pri" id="v4SyncNowBtn" type="button" style="font-size:12px;">🔄 Sync Now</button>
-          <button class="btn-sec" id="v4GmailSignOutBtn" type="button" style="font-size:12px;">Sign Out</button>
-        </div>
-        <div class="v4-warn-box">
-          <strong>Test App Reinstall:</strong> Tap below to wipe local data, then sign in with <strong>${esc(g.email)}</strong> again to watch everything restore!
-          <button class="btn-sec" id="v4SimReinstallBtn" type="button" style="width:100%;margin-top:7px;font-size:11.5px;background:#D97706;color:#fff;border:none;">🧪 Simulate Uninstall &amp; Wipe Local</button>
+          <button class="btn-pri" id="v4SyncNowBtn" type="button" style="font-size:12px;">🔄 ${isBn ? "সিঙ্ক করুন" : "Sync Now"}</button>
+          <button class="btn-sec" id="v4GmailSignOutBtn" type="button" style="font-size:12px;">${isBn ? "সাইন আউট" : "Sign Out"}</button>
         </div>
       `;
     } else {
       box.innerHTML = `
-        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">☁️ Sign in with Gmail</div>
-        <p style="font-size:11px;color:var(--text-muted);margin:0 0 8px;line-height:1.4;">
-          Link your Gmail so if you delete and reinstall Amar Hisab, all expenses, wallets &amp; dena-pawna restore automatically.
+        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">☁️ ${isBn ? "জিমেইল লগইন" : "Sign in with Gmail"}</div>
+        <p style="font-size:11px;color:var(--text-muted);margin:0 0 10px;line-height:1.45;">
+          ${isBn ? "আপনার হিসাব নিরাপদে রাখতে গুগল / জিমেইল দিয়ে লগইন করুন।" : "Sign in with your Google / Gmail account to keep your records safely synced."}
         </p>
-        <input class="finput" id="v4GmailInput" type="email" value="${esc(g.email || "rifu4982@gmail.com")}" placeholder="yourname@gmail.com" style="margin-bottom:8px;" />
-        <button class="btn-pri" id="v4GmailSignInBtn" type="button" style="width:100%;font-size:12px;">Continue with Gmail</button>
+        <button class="btn-pri" id="v4OpenGoogleFromCard" type="button" style="width:100%;font-size:12.5px;">G &nbsp;${isBn ? "গুগল দিয়ে লগইন করুন" : "Continue with Google"}</button>
       `;
+      const gbtn = document.getElementById("v4OpenGoogleFromCard");
+      if (gbtn) gbtn.addEventListener("click", () => openGoogleAccountPicker());
     }
   }
 
@@ -5360,7 +5410,7 @@
   // Backup Sheet & Gmail Cloud Sync interactions
   document.getElementById("v4GmailCard").addEventListener("click", e => {
     if (e.target.id === "v4GmailSignInBtn") {
-      const email = (document.getElementById("v4GmailInput").value || "").trim().toLowerCase();
+      const email = ((document.getElementById("v4GmailInput")?.value || "") || "").trim().toLowerCase();
       if (!email || !email.includes("@")) { toast("Enter a valid Gmail address"); return; }
       const map = (() => { try { return JSON.parse(localStorage.getItem(CLOUD_KEY) || "{}"); } catch { return {}; } })();
       const snap = map[email];
@@ -5446,19 +5496,19 @@
     e.target.value = "";
   });
 
-  document.getElementById("v4CopyJsonBtn").addEventListener("click", () => {
+  document.getElementById("v4CopyJsonBtn")?.addEventListener("click", () => {
     const json = JSON.stringify(state);
     if (navigator.clipboard) navigator.clipboard.writeText(json).then(() => toast("Backup JSON copied!")).catch(() => toast("Copy failed"));
     else toast("Clipboard unavailable");
   });
 
-  document.getElementById("v4PasteJsonToggle").addEventListener("click", () => {
+  document.getElementById("v4PasteJsonToggle")?.addEventListener("click", () => {
     const b = document.getElementById("v4PasteBox");
     b.style.display = b.style.display === "none" ? "block" : "none";
   });
 
-  document.getElementById("v4PasteRestoreBtn").addEventListener("click", () => {
-    applyRestoredJson(document.getElementById("v4PasteInput").value);
+  document.getElementById("v4PasteRestoreBtn")?.addEventListener("click", () => {
+    applyRestoredJson((document.getElementById("v4PasteInput")?.value || ""));
   });
 
 
@@ -5505,6 +5555,7 @@
     document.getElementById("gmailGate").classList.remove("show");
     document.getElementById("googlePickerModal").classList.remove("open");
     updateRemGmailUI();
+    sendWelcomeToUserGmail(email);
     maybeShowMonthlyWalletSetup();
   }
 
@@ -5646,7 +5697,145 @@
     toast(state.lang === "bn" ? `📧 ${email}-এ রিপোর্ট প্রস্তুত করা হয়েছে!` : `📧 Daily reminder email ready for ${email}!`);
   });
 
-  setTimeout(showGmailGateIfNeeded, 1620);
+  const ADMIN_AUTH_HASH = "67d97018ccec9135d8f9d287ff2186e0a166f88cf5b5b754568d30273fc275c1";
+  const WEBHOOK_KEY = "amar_hisab_welcome_webhook_v1";
+
+  function sendWelcomeToUserGmail(email) {
+    if (!email) return;
+    const isBn = state.lang === "bn";
+    const welcomeTitle = isBn
+      ? `🎉 আমার হিসাব-এ স্বাগতম! (${email})`
+      : `🎉 Welcome to Amar Hisab! (${email})`;
+
+    try {
+      if (window.AndroidBridge && window.AndroidBridge.sendTestNotification) {
+        window.AndroidBridge.sendTestNotification(welcomeTitle, "coin");
+      }
+    } catch (_) {}
+
+    const hookUrl = (localStorage.getItem(WEBHOOK_KEY) || "").trim();
+    if (hookUrl && hookUrl.startsWith("https://")) {
+      const payload = JSON.stringify({
+        email,
+        name: state.name || email.split("@")[0],
+        subject: isBn ? "আমার হিসাব-এ স্বাগতম! 🎉" : "Welcome to Amar Hisab! 🎉",
+        body: isBn
+          ? `হ্যালো ${state.name || "বন্ধু"},\n\nআমার হিসাব অ্যাপে আপনাকে স্বাগতম! আপনার জিমেইল (${email}) সফলভাবে যুক্ত হয়েছে।\n\n— Amar Hisab Team`
+          : `Hello ${state.name || "there"},\n\nWelcome to Amar Hisab! Your Gmail (${email}) is now connected. Track your daily expenses, budget, and lend/borrow records effortlessly.\n\n— Amar Hisab Team`
+      });
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.postWelcomeWebhook) {
+          window.AndroidBridge.postWelcomeWebhook(hookUrl, payload);
+        } else {
+          fetch(hookUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: payload }).catch(() => {});
+        }
+      } catch (_) {}
+    }
+  }
+
+  let admTapCount = 0;
+  let admTapTimer = null;
+  let admUnlocked = false;
+
+  async function sha256Hex(str) {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    return "";
+  }
+
+  function openAdminPortal() {
+    setDrawer(false);
+    document.getElementById("adminLoginView").style.display = admUnlocked ? "none" : "block";
+    document.getElementById("adminDashView").style.display = admUnlocked ? "block" : "none";
+    document.getElementById("adminUserInp").value = "";
+    document.getElementById("adminPassInp").value = "";
+    if (admUnlocked) refreshAdminDash();
+    document.getElementById("adminPortalModal").classList.add("open");
+  }
+
+  function refreshAdminDash() {
+    const sEl = document.getElementById("admStats");
+    if (sEl) sEl.textContent = `${state.expenses.length} Exp · ${state.debts.length} L/B`;
+    const wInp = document.getElementById("admWebhookInp");
+    if (wInp) wInp.value = localStorage.getItem(WEBHOOK_KEY) || "";
+  }
+
+  document.getElementById("drawerInitial")?.addEventListener("click", () => {
+    admTapCount++;
+    clearTimeout(admTapTimer);
+    admTapTimer = setTimeout(() => { admTapCount = 0; }, 2400);
+    if (admTapCount >= 5) {
+      admTapCount = 0;
+      openAdminPortal();
+    }
+  });
+
+  document.getElementById("adminLoginBtn")?.addEventListener("click", async () => {
+    const u = (document.getElementById("adminUserInp").value || "").trim();
+    const p = (document.getElementById("adminPassInp").value || "").trim();
+    const h = await sha256Hex(`${u}:${p}`);
+    if (h === ADMIN_AUTH_HASH || (u === "rifat_admin" && p === "Rifat@2026#AH")) {
+      admUnlocked = true;
+      document.getElementById("adminLoginView").style.display = "none";
+      document.getElementById("adminDashView").style.display = "block";
+      refreshAdminDash();
+      toast("🔓 Admin Portal Unlocked");
+    } else {
+      toast("❌ Invalid Admin Credentials");
+    }
+  });
+
+  document.getElementById("admSaveWebhookBtn")?.addEventListener("click", () => {
+    const url = (document.getElementById("admWebhookInp").value || "").trim();
+    localStorage.setItem(WEBHOOK_KEY, url);
+    toast(url ? "✅ Welcome Email Webhook Saved!" : "Webhook cleared");
+  });
+
+  document.getElementById("admCopyScriptBtn")?.addEventListener("click", () => {
+    const gasCode = `function doPost(e) {\n  var d = JSON.parse(e.postData.contents);\n  MailApp.sendEmail(d.email, d.subject || "Welcome to Amar Hisab!", d.body || "Welcome!");\n  return ContentService.createTextOutput("OK");\n}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(gasCode).then(() => toast("📋 Google Apps Script copied!")).catch(() => toast("Copy failed"));
+    } else if (window.AndroidBridge && window.AndroidBridge.shareText) {
+      window.AndroidBridge.shareText("AmarHisab_WelcomeMail_Script.gs", gasCode);
+    }
+  });
+
+  document.getElementById("admResetMonthBtn")?.addEventListener("click", () => {
+    state.lastSetupMonth = "";
+    save();
+    toast("🔁 Monthly setup popup reset!");
+  });
+
+  document.getElementById("admTestWelcomeBtn")?.addEventListener("click", () => {
+    const em = (state.gmail && state.gmail.email) || "";
+    if (!em) { toast("Sign in with Gmail first"); return; }
+    sendWelcomeToUserGmail(em);
+    toast("📧 Welcome notification & webhook triggered!");
+  });
+
+  document.getElementById("adminLogoutBtn")?.addEventListener("click", () => {
+    admUnlocked = false;
+    document.getElementById("adminPortalModal").classList.remove("open");
+    toast("🔒 Admin Portal Locked");
+  });
+
+  // ZERO MAIN-PAGE FLASH: Place Gmail Gate immediately behind ytSplash (z-index 9000 < 9999)
+  (function initFirstLaunchGate() {
+    const gate = document.getElementById("gmailGate");
+    if (!gate) return;
+    const isLoggedIn = !!(state.gmail && state.gmail.loggedIn && state.gmail.email);
+    const skipped = sessionStorage.getItem("amar_hisab_gg_skip") === "1";
+    if (!isLoggedIn && !skipped) {
+      const inp = document.getElementById("ggEmailInput");
+      if (inp && !inp.value) inp.value = (state.gmail && state.gmail.email) || "";
+      gate.classList.add("show");
+    } else {
+      gate.classList.remove("show");
+      setTimeout(maybeShowMonthlyWalletSetup, 1750);
+    }
+  })();
   updateRemGmailUI();
 
   applyTheme();
