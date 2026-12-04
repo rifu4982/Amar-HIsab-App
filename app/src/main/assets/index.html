@@ -702,9 +702,264 @@
     transition: opacity 0.2s ease, transform 0.22s var(--spring);
   }
   .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
+
+  /* =========================================================
+     YOUTUBE-STYLE OPENING SPLASH ANIMATION (Pure GPU, Zero Glitch)
+     ========================================================= */
+  .yt-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    opacity: 1;
+    transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .yt-splash.done {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale3d(1.06, 1.06, 1);
+    pointer-events: none;
+  }
+  .yt-splash.hidden {
+    display: none;
+  }
+  .yt-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .yt-ring {
+    position: absolute;
+    top: -12px;
+    width: 112px;
+    height: 84px;
+    border-radius: 26px;
+    border: 3px solid rgba(16, 185, 129, 0.42);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .yt-splash.playing .yt-ring {
+    animation: ytRingBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+  }
+  .yt-badge {
+    width: 88px;
+    height: 62px;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #059669 0%, #10B981 55%, #14B8A6 100%);
+    box-shadow: 0 14px 32px rgba(5, 150, 105, 0.30);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transform: scale3d(0.35, 0.35, 1);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .yt-splash.playing .yt-badge {
+    animation: ytBadgePop 0.56s cubic-bezier(0.22, 1.32, 0.36, 1) 0.04s forwards;
+  }
+  .yt-badge-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.42) 50%, transparent 80%);
+    transform: translate3d(-120%, 0, 0);
+    will-change: transform;
+  }
+  .yt-splash.playing .yt-badge-shine {
+    animation: ytShine 0.55s ease-out 0.34s forwards;
+  }
+  .yt-glyph {
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transform: scale3d(0.2, 0.2, 1);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .yt-splash.playing .yt-glyph {
+    animation: ytGlyphPop 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) 0.20s forwards;
+  }
+  .yt-wordmark {
+    margin-top: 16px;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.6px;
+    color: #0F172A;
+    transform: translate3d(0, 14px, 0);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .yt-wordmark span {
+    color: #059669;
+  }
+  .yt-splash.playing .yt-wordmark {
+    animation: ytSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+  }
+  .yt-tagline {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #64748B;
+    transform: translate3d(0, 10px, 0);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .yt-splash.playing .yt-tagline {
+    animation: ytSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.54s forwards;
+  }
+  .yt-bar-track {
+    margin-top: 22px;
+    width: 120px;
+    height: 3.5px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+    opacity: 0;
+  }
+  .yt-splash.playing .yt-bar-track {
+    animation: ytFadeIn 0.2s ease 0.42s forwards;
+  }
+  .yt-bar-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #059669, #10B981, #EF4444);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+  .yt-splash.playing .yt-bar-fill {
+    animation: ytBarSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
+  }
+
+  @keyframes ytBadgePop {
+    0% { opacity: 0; transform: scale3d(0.35, 0.35, 1); }
+    65% { opacity: 1; transform: scale3d(1.08, 1.08, 1); }
+    100% { opacity: 1; transform: scale3d(1, 1, 1); }
+  }
+  @keyframes ytGlyphPop {
+    0% { opacity: 0; transform: scale3d(0.2, 0.2, 1); }
+    70% { opacity: 1; transform: scale3d(1.14, 1.14, 1); }
+    100% { opacity: 1; transform: scale3d(1, 1, 1); }
+  }
+  @keyframes ytRingBurst {
+    0% { opacity: 0.75; transform: scale3d(0.85, 0.85, 1); }
+    100% { opacity: 0; transform: scale3d(1.58, 1.58, 1); }
+  }
+  @keyframes ytShine {
+    0% { transform: translate3d(-120%, 0, 0); }
+    100% { transform: translate3d(140%, 0, 0); }
+  }
+  @keyframes ytSlideUp {
+    0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes ytFadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes ytBarSweep {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+  }
+
+  /* Drawer Update Badge & Update Sheet */
+  .drawer-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #CBD5E1;
+    letter-spacing: 0.2px;
+  }
+  .drawer-badge.has-update {
+    background: #EF4444;
+    color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.24);
+  }
+  .upd-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .upd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 0;
+  }
+  .upd-row span:first-child { color: var(--muted); font-weight: 600; }
+  .upd-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 12px;
+  }
+  .upd-status.checking { background: #F1F5F9; color: #334155; }
+  .upd-status.latest { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .upd-status.available { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+  .upd-status.error { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+  .upd-notes {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    max-height: 110px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+
 </style>
 </head>
 <body data-theme="classic-light">
+<!-- YOUTUBE-STYLE ZERO-GLITCH OPENING ANIMATION -->
+<div class="yt-splash playing" id="ytSplash" aria-hidden="true">
+  <div class="yt-stage">
+    <div class="yt-ring"></div>
+    <div class="yt-badge">
+      <div class="yt-badge-shine"></div>
+      <div class="yt-glyph">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M11 8.5L27.5 18L11 27.5V8.5Z" fill="rgba(255,255,255,0.22)"/>
+          <text x="18" y="25" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="900" font-family="system-ui, -apple-system, sans-serif">৳</text>
+        </svg>
+      </div>
+    </div>
+    <div class="yt-wordmark">Amar <span>Hisab</span></div>
+    <div class="yt-tagline">Daily Khoroc Tracker</div>
+    <div class="yt-bar-track"><div class="yt-bar-fill"></div></div>
+  </div>
+</div>
+
 
 <div class="root-stage" id="rootStage">
 
@@ -729,6 +984,8 @@
     <button class="drawer-item" id="dWallet" type="button">👛 <span>Wallet &amp; Profile</span></button>
     <button class="drawer-item" id="dThemes" type="button">🎨 <span>Themes &amp; BG Photo</span></button>
     <button class="drawer-item" id="dBackup" type="button">💾 <span>Backup Data (JSON)</span></button>
+    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span>App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.6.0</span></button>
+    <button class="drawer-item" id="dReplayIntro" type="button">🎬 <span>Intro Animation</span></button>
     <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span>Clear All Hisab</span></button>
   </aside>
 
@@ -1070,6 +1327,38 @@
       <div class="color-row"><span>Wallet / Accent</span><input type="color" id="cAcc" value="#2DD4BF" /></div>
       <div class="color-row"><span>Text Color</span><input type="color" id="cTxt" value="#F1F8F8" /></div>
       <button class="btn-pri" id="saveCustomColorBtn" type="button" style="width:100%;background:#2DD4BF;color:#022026;margin-top:6px;">Save Custom Solid Theme</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- IN-BUILT APP UPDATE SHEET -->
+<div class="backdrop" id="updateModal">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <div class="sheet-title">🔄 App Update</div>
+      <button class="close-x" data-close="updateModal" type="button">✕</button>
+    </div>
+
+    <div class="upd-status checking" id="updStatusBox">
+      <span>⏳</span>
+      <span id="updStatusText">Checking GitHub for latest version...</span>
+    </div>
+
+    <div class="upd-card">
+      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.6.0</span></div>
+      <div class="upd-row"><span>Latest Version</span><span id="updLatestVer">Checking...</span></div>
+      <div class="upd-row"><span>APK Size</span><span id="updApkSize">—</span></div>
+    </div>
+
+    <div class="upd-notes" id="updNotes" style="display:none;"></div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn-pri" id="updDownloadBtn" type="button" style="width:100%;display:none;">⬇️ Download Update APK</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-sec" id="updRecheckBtn" type="button">🔄 Check Again</button>
+        <button class="btn-sec" id="updOpenStoreBtn" type="button">🌐 Rifat Store ↗</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1816,6 +2105,167 @@
     if (cb) document.getElementById(cb.dataset.close).classList.remove("open");
     else if (e.target.classList.contains("backdrop")) e.target.classList.remove("open");
   });
+
+
+  // =========================================================
+  // YOUTUBE-STYLE OPENING ANIMATION CONTROLLER
+  // =========================================================
+  let splashTimer1 = null, splashTimer2 = null;
+  function playIntroAnimation() {
+    const el = document.getElementById("ytSplash");
+    if (!el) return;
+    clearTimeout(splashTimer1);
+    clearTimeout(splashTimer2);
+    el.classList.remove("hidden", "done", "playing");
+    void el.offsetWidth; // trigger clean GPU animation restart
+    el.classList.add("playing");
+    splashTimer1 = setTimeout(() => {
+      el.classList.add("done");
+    }, 1340);
+    splashTimer2 = setTimeout(() => {
+      el.classList.add("hidden");
+    }, 1720);
+  }
+  playIntroAnimation();
+
+  document.getElementById("dReplayIntro").addEventListener("click", () => {
+    setDrawer(false);
+    setTimeout(() => playIntroAnimation(), 180);
+  });
+
+  // =========================================================
+  // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
+  // =========================================================
+  const FALLBACK_VERSION = "3.6.0";
+  const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
+  const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
+  const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
+
+  function getInstalledVersion() {
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge.getAppVersion === "function") {
+        const v = String(window.AndroidBridge.getAppVersion() || "").trim();
+        if (v) return v.replace(/^v/i, "");
+      }
+    } catch (_) {}
+    return FALLBACK_VERSION;
+  }
+
+  function compareSemver(a, b) {
+    const pa = String(a || "0").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+    const pb = String(b || "0").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const da = pa[i] || 0, db = pb[i] || 0;
+      if (da > db) return 1;
+      if (da < db) return -1;
+    }
+    return 0;
+  }
+
+  function openExternal(url) {
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge.openExternalUrl === "function") {
+        window.AndroidBridge.openExternalUrl(url);
+        return;
+      }
+    } catch (_) {}
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  let latestUpdateInfo = null;
+  const INSTALLED_VER = getInstalledVersion();
+  const drawerBadgeEl = document.getElementById("drawerUpdateBadge");
+  if (drawerBadgeEl) drawerBadgeEl.textContent = "v" + INSTALLED_VER;
+
+  async function checkForAppUpdate(silent = false) {
+    const statusBox = document.getElementById("updStatusBox");
+    const statusText = document.getElementById("updStatusText");
+    const currEl = document.getElementById("updCurrVer");
+    const latestEl = document.getElementById("updLatestVer");
+    const sizeEl = document.getElementById("updApkSize");
+    const notesEl = document.getElementById("updNotes");
+    const dlBtn = document.getElementById("updDownloadBtn");
+
+    if (currEl) currEl.textContent = "v" + INSTALLED_VER;
+    if (!silent) {
+      statusBox.className = "upd-status checking";
+      statusBox.firstElementChild.textContent = "⏳";
+      statusText.textContent = "Checking GitHub for updates...";
+      latestEl.textContent = "Checking...";
+      sizeEl.textContent = "—";
+      notesEl.style.display = "none";
+      dlBtn.style.display = "none";
+    }
+
+    try {
+      const res = await fetch(GITHUB_LATEST_API, { headers: { "Accept": "application/vnd.github+json" } });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const tag = String(data.tag_name || "").replace(/^v/i, "");
+      const assets = Array.isArray(data.assets) ? data.assets : [];
+      const apk = assets.find(a => /\.apk$/i.test(a.name || "")) || null;
+      const dlUrl = apk ? apk.browser_download_url : (data.html_url || RELEASES_PAGE_URL);
+      const sizeKb = apk && apk.size ? (apk.size >= 1048576 ? (apk.size / 1048576).toFixed(2) + " MB" : (apk.size / 1024).toFixed(1) + " KB") : "—";
+      const isNewer = tag && compareSemver(tag, INSTALLED_VER) > 0;
+
+      latestUpdateInfo = { tag, dlUrl, releaseUrl: data.html_url || RELEASES_PAGE_URL, sizeKb, body: data.body || "", isNewer };
+
+      if (isNewer && drawerBadgeEl) {
+        drawerBadgeEl.textContent = "NEW v" + tag;
+        drawerBadgeEl.classList.add("has-update");
+      } else if (drawerBadgeEl) {
+        drawerBadgeEl.textContent = "v" + INSTALLED_VER;
+        drawerBadgeEl.classList.remove("has-update");
+      }
+
+      if (silent) {
+        if (isNewer) toast("New update v" + tag + " available! (Menu → App Update)");
+        return;
+      }
+
+      latestEl.textContent = tag ? ("v" + tag) : "Unknown";
+      sizeEl.textContent = sizeKb;
+      if (latestUpdateInfo.body.trim()) {
+        notesEl.textContent = latestUpdateInfo.body.trim();
+        notesEl.style.display = "block";
+      }
+
+      if (isNewer) {
+        statusBox.className = "upd-status available";
+        statusBox.firstElementChild.textContent = "🚀";
+        statusText.textContent = "New Update Available: v" + tag;
+        dlBtn.textContent = "⬇️ Download v" + tag + " APK";
+        dlBtn.style.display = "block";
+      } else {
+        statusBox.className = "upd-status latest";
+        statusBox.firstElementChild.textContent = "✅";
+        statusText.textContent = "You're on the latest version (v" + INSTALLED_VER + ")";
+        dlBtn.style.display = "none";
+      }
+    } catch (err) {
+      if (silent) return;
+      statusBox.className = "upd-status error";
+      statusBox.firstElementChild.textContent = "📡";
+      statusText.textContent = "Offline ba GitHub check kora jacche na. Store theke check koro.";
+      latestEl.textContent = "Unavailable";
+      dlBtn.style.display = "none";
+    }
+  }
+
+  document.getElementById("dAppUpdate").addEventListener("click", () => {
+    setDrawer(false);
+    document.getElementById("updateModal").classList.add("open");
+    checkForAppUpdate(false);
+  });
+  document.getElementById("updRecheckBtn").addEventListener("click", () => checkForAppUpdate(false));
+  document.getElementById("updDownloadBtn").addEventListener("click", () => {
+    const url = (latestUpdateInfo && latestUpdateInfo.dlUrl) || RELEASES_PAGE_URL;
+    openExternal(url);
+  });
+  document.getElementById("updOpenStoreBtn").addEventListener("click", () => openExternal(STORE_PAGE_URL));
+
+  // Silent non-blocking background check after opening animation finishes
+  setTimeout(() => checkForAppUpdate(true), 2300);
 
   applyTheme();
   render();

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.AmarHisab" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#01232C</item>
-        <item name="android:navigationBarColor">#01232C</item>
-        <item name="android:windowBackground">#01232C</item>
+    <style name="Theme.AmarHisab" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>
