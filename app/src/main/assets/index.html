@@ -938,6 +938,191 @@
     white-space: pre-wrap;
   }
 
+
+  /* =========================================================
+     ANDROID HEADS-UP NOTIFICATION POPUP DEMO BANNER
+     ========================================================= */
+  .notif-banner {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    width: calc(100% - 24px);
+    max-width: 400px;
+    z-index: 9500;
+    background: #FFFFFF;
+    color: #0F172A;
+    border-radius: 20px;
+    padding: 13px 15px;
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transform: translate3d(-50%, -140%, 0);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transition: transform 0.36s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.24s ease;
+  }
+  .notif-banner.show {
+    transform: translate3d(-50%, 0, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .notif-app-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #059669, #10B981);
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);
+  }
+  .notif-body { min-width: 0; flex: 1; }
+  .notif-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 2px;
+  }
+  .notif-meta b { color: #059669; }
+  .notif-msg {
+    font-size: 14px;
+    font-weight: 850;
+    color: #0F172A;
+    line-height: 1.25;
+  }
+  .notif-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748B;
+    margin-top: 2px;
+  }
+  .notif-pill-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .notif-pill {
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 8px 4px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .notif-pill:active { transform: scale(0.95); }
+  .notif-pill.active {
+    background: #ECFDF5;
+    border-color: #059669;
+    color: #047857;
+  }
+  .sound-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 6px;
+  }
+  .sound-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .sound-item.active {
+    border-color: #059669;
+    background: #ECFDF5;
+  }
+  .sound-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--text);
+  }
+  .sound-play {
+    border: none;
+    background: rgba(5, 150, 105, 0.12);
+    color: #047857;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .toggle-title { font-size: 13px; font-weight: 800; color: var(--text); }
+  .toggle-sub { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .sw {
+    position: relative;
+    width: 44px;
+    height: 25px;
+    flex-shrink: 0;
+  }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .sw-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #CBD5E1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .sw-track::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sw input:checked + .sw-track { background: #059669; }
+  .sw input:checked + .sw-track::after { transform: translate3d(19px, 0, 0); }
+  .rem-schedule-preview {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #047857;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
 </style>
 </head>
 <body data-theme="classic-light">
@@ -959,6 +1144,16 @@
     <div class="yt-bar-track"><div class="yt-bar-fill"></div></div>
   </div>
 </div>
+<!-- LIVE MOBILE HEADS-UP NOTIFICATION BANNER PREVIEW -->
+<div class="notif-banner" id="notifBanner" role="alert">
+  <div class="notif-app-ico">৳</div>
+  <div class="notif-body">
+    <div class="notif-meta"><b>Amar Hisab</b><span>•</span><span>now</span><span style="margin-left:auto;font-size:10px;color:#059669;" id="notifSoundTag">🪙 Coin Chime</span></div>
+    <div class="notif-msg" id="notifBannerTitle">Ajker hishab lekha hoyeche to ??</div>
+    <div class="notif-sub" id="notifBannerSub">Tap kore ajker khoroc add koro • Next in 5h</div>
+  </div>
+</div>
+
 
 
 <div class="root-stage" id="rootStage">
@@ -984,7 +1179,8 @@
     <button class="drawer-item" id="dWallet" type="button">👛 <span>Wallet &amp; Profile</span></button>
     <button class="drawer-item" id="dThemes" type="button">🎨 <span>Themes &amp; BG Photo</span></button>
     <button class="drawer-item" id="dBackup" type="button">💾 <span>Backup Data (JSON)</span></button>
-    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span>App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.6.1</span></button>
+    <button class="drawer-item" id="dReminder" type="button">🔔 <span>Notification Reminder</span><span class="drawer-badge" id="drawerRemBadge">5h ON</span></button>
+    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span>App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.7.0</span></button>
     <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span>Clear All Hisab</span></button>
   </aside>
 
@@ -1324,6 +1520,78 @@
 </div>
 
 
+
+<!-- NOTIFICATION REMINDER SHEET -->
+<div class="backdrop" id="reminderModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title">🔔 Notification Reminder</span>
+      <button class="sec-reset" data-close="reminderModal" type="button">Close</button>
+    </div>
+
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-title">Daily Mobile Reminder</div>
+        <div class="toggle-sub">Protidin nirdishto shomoy theke remind korbe</div>
+      </div>
+      <label class="sw">
+        <input type="checkbox" id="remEnabled" checked />
+        <span class="sw-track"></span>
+      </label>
+    </div>
+
+    <div class="rem-schedule-preview" id="remScheduleText">
+      ⏰ Daily start 10:00 AM • Repeats every 5 hours (10:00 AM, 3:00 PM, 8:00 PM)
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div class="field" style="margin-bottom:0;">
+        <label>Daily Start Time</label>
+        <input type="time" id="remStartTime" value="10:00" />
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>Popup Language</label>
+        <select id="remLang">
+          <option value="en">Ajker hishab lekha hoyeche to ??</option>
+          <option value="bn">আজকের হিসাব লেখা হয়েছে তো ??</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:10px;">
+      <label>Repeat Interval</label>
+      <div class="notif-pill-row" id="remIntervalRow">
+        <button class="notif-pill" data-hours="3" type="button">Every 3h</button>
+        <button class="notif-pill active" data-hours="5" type="button">Every 5h</button>
+        <button class="notif-pill" data-hours="6" type="button">Every 6h</button>
+        <button class="notif-pill" data-hours="24" type="button">1x Daily</button>
+      </div>
+    </div>
+
+    <div class="toggle-row" style="margin-bottom:10px;">
+      <div>
+        <div class="toggle-title">Quiet Night (11 PM – 8 AM)</div>
+        <div class="toggle-sub">Raat-e ghum-er shomoy notification dibe na</div>
+      </div>
+      <label class="sw">
+        <input type="checkbox" id="remQuietNight" checked />
+        <span class="sw-track"></span>
+      </label>
+    </div>
+
+    <div class="field" style="margin-bottom:12px;">
+      <label>Custom Notification Sound (Tap ▶ to listen)</label>
+      <div class="sound-list" id="remSoundList"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button class="btn-sec" id="remTestBtn" type="button">🔔 Test Popup</button>
+      <button class="btn-pri" id="remSaveBtn" type="button">Save Reminder</button>
+    </div>
+  </div>
+</div>
+
 <!-- IN-BUILT APP UPDATE SHEET -->
 <div class="backdrop" id="updateModal">
   <div class="sheet">
@@ -1339,7 +1607,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.6.1</span></div>
+      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.7.0</span></div>
       <div class="upd-row"><span>Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span>APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -1772,10 +2040,7 @@
       setDrawer(true);
       return;
     }
-    if (!isOpen) {
-      if (dx < -60 && page < 3) goPage(page + 1);
-      else if (dx > 60 && page > 0) goPage(page - 1);
-    }
+    // Page switching is strictly via the Left Menu (swipe-to-switch disabled)
   }, { passive: true });
 
   // Android Hardware Back Button hook: close sheet or drawer first before exiting
@@ -2122,7 +2387,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "3.6.1";
+  const FALLBACK_VERSION = "3.7.0";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -2275,6 +2540,223 @@
     openExternal(url);
   });
   document.getElementById("updOpenStoreBtn").addEventListener("click", () => openExternal(STORE_PAGE_URL));
+
+
+  // =========================================================
+  // NOTIFICATION REMINDER + CUSTOM SOUNDS + HEADS-UP DEMO
+  // =========================================================
+  const REM_SOUNDS = [
+    { id: "tone_coin", label: "🪙 Coin Chime (Amar Hisab)", short: "🪙 Coin Chime" },
+    { id: "tone_soft_bell", label: "🔔 Soft Crystal Bell", short: "🔔 Soft Bell" },
+    { id: "tone_pop_marimba", label: "🎵 Pop Marimba", short: "🎵 Pop Marimba" },
+    { id: "tone_zen_drop", label: "💧 Zen Water Drop", short: "💧 Zen Drop" },
+    { id: "system_default", label: "📱 Phone Default Tone", short: "📱 Default" }
+  ];
+  const REM_KEY = "amar_hisab_reminder_v1";
+  let remCfg = (() => {
+    try {
+      const r = localStorage.getItem(REM_KEY);
+      return r ? { enabled: true, startTime: "10:00", intervalHours: 5, quietNight: true, lang: "en", sound: "tone_coin", ...JSON.parse(r) }
+               : { enabled: true, startTime: "10:00", intervalHours: 5, quietNight: true, lang: "en", sound: "tone_coin" };
+    } catch {
+      return { enabled: true, startTime: "10:00", intervalHours: 5, quietNight: true, lang: "en", sound: "tone_coin" };
+    }
+  })();
+
+  let audioCtx = null;
+  function playCustomSound(soundId) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      const beep = (freq, start, dur, type = "sine", vol = 0.22) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      };
+
+      if (soundId === "tone_coin") {
+        beep(987.77, 0.00, 0.14, "sine", 0.22);
+        beep(1318.51, 0.10, 0.34, "sine", 0.24);
+      } else if (soundId === "tone_soft_bell") {
+        beep(659.25, 0.00, 0.45, "triangle", 0.22);
+        beep(1318.51, 0.00, 0.30, "sine", 0.10);
+      } else if (soundId === "tone_pop_marimba") {
+        beep(523.25, 0.00, 0.12, "triangle", 0.24);
+        beep(659.25, 0.09, 0.12, "triangle", 0.24);
+        beep(783.99, 0.18, 0.22, "triangle", 0.24);
+      } else if (soundId === "tone_zen_drop") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(1040, now + 0.18);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.3);
+      } else {
+        beep(880, 0.00, 0.18, "sine", 0.18);
+        beep(880, 0.22, 0.18, "sine", 0.18);
+      }
+    } catch (_) {}
+  }
+
+  function format12h(totalMins) {
+    const m = ((totalMins % 1440) + 1440) % 1440;
+    const h24 = Math.floor(m / 60);
+    const min = m % 60;
+    const ampm = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 || 12;
+    return `${h12}:${String(min).padStart(2, "0")} ${ampm}`;
+  }
+
+  function updateReminderPreviewText() {
+    const el = document.getElementById("remScheduleText");
+    const badge = document.getElementById("drawerRemBadge");
+    if (!remCfg.enabled) {
+      if (el) el.textContent = "🔕 Notification Reminder is currently OFF";
+      if (badge) { badge.textContent = "OFF"; badge.classList.remove("has-update"); }
+      return;
+    }
+    const [hh, mm] = (remCfg.startTime || "10:00").split(":").map(Number);
+    const startM = (hh || 10) * 60 + (mm || 0);
+    const step = (remCfg.intervalHours || 5) * 60;
+    const slots = [];
+    for (let t = startM; t < startM + 1440 && slots.length < 5; t += step) {
+      const mDay = t % 1440;
+      const hDay = Math.floor(mDay / 60);
+      if (remCfg.quietNight && (hDay >= 23 || hDay < 8)) continue;
+      slots.push(format12h(mDay));
+      if (remCfg.intervalHours >= 24) break;
+    }
+    if (el) {
+      el.textContent = `⏰ Daily from ${format12h(startM)} • Every ${remCfg.intervalHours}h → ${slots.join(", ")}`;
+    }
+    if (badge) {
+      badge.textContent = remCfg.intervalHours >= 24 ? "Daily ON" : `${remCfg.intervalHours}h ON`;
+    }
+  }
+
+  function renderReminderSheet() {
+    document.getElementById("remEnabled").checked = !!remCfg.enabled;
+    document.getElementById("remStartTime").value = remCfg.startTime || "10:00";
+    document.getElementById("remLang").value = remCfg.lang || "en";
+    document.getElementById("remQuietNight").checked = !!remCfg.quietNight;
+
+    document.querySelectorAll("#remIntervalRow .notif-pill").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.hours) === Number(remCfg.intervalHours));
+    });
+
+    const listEl = document.getElementById("remSoundList");
+    listEl.innerHTML = REM_SOUNDS.map(s => `
+      <div class="sound-item ${remCfg.sound === s.id ? "active" : ""}" data-sound="${s.id}">
+        <div class="sound-left"><span>${s.label}</span></div>
+        <button class="sound-play" data-play-sound="${s.id}" type="button">▶ Test</button>
+      </div>
+    `).join("");
+
+    updateReminderPreviewText();
+  }
+
+  let bannerTimer = null;
+  function showNotifPopupDemo() {
+    const banner = document.getElementById("notifBanner");
+    const msgEl = document.getElementById("notifBannerTitle");
+    const subEl = document.getElementById("notifBannerSub");
+    const sndEl = document.getElementById("notifSoundTag");
+    const sObj = REM_SOUNDS.find(s => s.id === remCfg.sound) || REM_SOUNDS[0];
+    msgEl.textContent = remCfg.lang === "bn" ? "আজকের হিসাব লেখা হয়েছে তো ??" : "Ajker hishab lekha hoyeche to ??";
+    subEl.textContent = `Tap kore ajker khoroc add koro • Next in ${remCfg.intervalHours}h`;
+    sndEl.textContent = sObj.short;
+
+    playCustomSound(remCfg.sound);
+    if (window.AndroidBridge && typeof window.AndroidBridge.sendTestNotification === "function") {
+      window.AndroidBridge.sendTestNotification(msgEl.textContent, remCfg.sound);
+    }
+
+    clearTimeout(bannerTimer);
+    banner.classList.add("show");
+    bannerTimer = setTimeout(() => banner.classList.remove("show"), 4200);
+  }
+
+  document.getElementById("notifBanner").addEventListener("click", () => {
+    document.getElementById("notifBanner").classList.remove("show");
+    document.getElementById("reminderModal").classList.remove("open");
+    openAddEditSheet(null);
+  });
+
+  document.getElementById("dReminder").addEventListener("click", () => {
+    setDrawer(false);
+    renderReminderSheet();
+    document.getElementById("reminderModal").classList.add("open");
+  });
+
+  document.getElementById("remEnabled").addEventListener("change", e => {
+    remCfg.enabled = e.target.checked;
+    updateReminderPreviewText();
+  });
+  document.getElementById("remStartTime").addEventListener("change", e => {
+    remCfg.startTime = e.target.value || "10:00";
+    updateReminderPreviewText();
+  });
+  document.getElementById("remLang").addEventListener("change", e => {
+    remCfg.lang = e.target.value;
+  });
+  document.getElementById("remQuietNight").addEventListener("change", e => {
+    remCfg.quietNight = e.target.checked;
+    updateReminderPreviewText();
+  });
+  document.getElementById("remIntervalRow").addEventListener("click", e => {
+    const btn = e.target.closest(".notif-pill");
+    if (!btn) return;
+    remCfg.intervalHours = Number(btn.dataset.hours) || 5;
+    document.querySelectorAll("#remIntervalRow .notif-pill").forEach(b => b.classList.toggle("active", b === btn));
+    updateReminderPreviewText();
+  });
+  document.getElementById("remSoundList").addEventListener("click", e => {
+    const playBtn = e.target.closest("[data-play-sound]");
+    const item = e.target.closest("[data-sound]");
+    if (playBtn) {
+      e.stopPropagation();
+      const sid = playBtn.dataset.playSound;
+      remCfg.sound = sid;
+      renderReminderSheet();
+      playCustomSound(sid);
+      return;
+    }
+    if (item) {
+      remCfg.sound = item.dataset.sound;
+      renderReminderSheet();
+      playCustomSound(remCfg.sound);
+    }
+  });
+
+  document.getElementById("remTestBtn").addEventListener("click", showNotifPopupDemo);
+  document.getElementById("remSaveBtn").addEventListener("click", () => {
+    localStorage.setItem(REM_KEY, JSON.stringify(remCfg));
+    const msg = remCfg.lang === "bn" ? "আজকের হিসাব লেখা হয়েছে তো ??" : "Ajker hishab lekha hoyeche to ??";
+    if (window.AndroidBridge && typeof window.AndroidBridge.scheduleReminder === "function") {
+      window.AndroidBridge.scheduleReminder(!!remCfg.enabled, remCfg.startTime, Number(remCfg.intervalHours), !!remCfg.quietNight, msg, remCfg.sound);
+    }
+    updateReminderPreviewText();
+    document.getElementById("reminderModal").classList.remove("open");
+    toast(remCfg.enabled ? `Reminder set! Every ${remCfg.intervalHours}h 🔔` : "Reminder turned off");
+  });
+
+  updateReminderPreviewText();
 
   // Silent non-blocking background check after opening animation finishes
   setTimeout(() => checkForAppUpdate(true), 2300);

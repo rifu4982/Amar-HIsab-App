@@ -1,10 +1,13 @@
 package com.rifat.amarhisab
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Base64
 import android.view.View
@@ -24,10 +27,14 @@ class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private val FILE_CHOOSER_REQ = 1001
+    private val NOTIF_PERM_REQ = 1002
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        requestNotificationPermissionIfNeeded()
+        ReminderReceiver.ensureDefaultScheduled(this)
 
         webView = WebView(this).apply {
             // Matches Theme.AmarHisab windowBackground (#FFFFFF) for zero startup flash/glitch
@@ -81,6 +88,14 @@ class MainActivity : Activity() {
         setContentView(webView)
     }
 
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTIF_PERM_REQ)
+            }
+        }
+    }
+
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == FILE_CHOOSER_REQ) {
@@ -132,9 +147,9 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                packageManager.getPackageInfo(packageName, 0).versionName ?: "3.6.1"
+                packageManager.getPackageInfo(packageName, 0).versionName ?: "3.7.0"
             } catch (e: Exception) {
-                "3.6.1"
+                "3.7.0"
             }
         }
 
@@ -148,6 +163,37 @@ class MainActivity : Activity() {
                     startActivity(intent)
                 } catch (_: Exception) {
                 }
+            }
+        }
+
+        @JavascriptInterface
+        fun scheduleReminder(
+            enabled: Boolean,
+            startTime: String,
+            intervalHours: Int,
+            quietNight: Boolean,
+            message: String,
+            soundId: String
+        ) {
+            runOnUiThread {
+                if (enabled) requestNotificationPermissionIfNeeded()
+                ReminderReceiver.saveConfigAndSchedule(
+                    context = this@MainActivity,
+                    enabled = enabled,
+                    startTime = startTime,
+                    intervalHours = intervalHours,
+                    quietNight = quietNight,
+                    message = message,
+                    soundId = soundId
+                )
+            }
+        }
+
+        @JavascriptInterface
+        fun sendTestNotification(message: String, soundId: String) {
+            runOnUiThread {
+                requestNotificationPermissionIfNeeded()
+                ReminderReceiver.showNotification(this@MainActivity, message, soundId)
             }
         }
 
