@@ -1228,6 +1228,251 @@
     box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
   }
 
+
+  /* =========================================================
+     SHINING + MICRO-ANIMATIONS (100% Pure GPU transform/opacity)
+     ========================================================= */
+  .top-right { display: flex; align-items: center; gap: 7px; }
+  .bell-quick-btn { position: relative; }
+  .bell-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 2px var(--surface);
+    animation: dotPulse 2.2s ease-in-out infinite;
+  }
+  .bell-dot.off { display: none; }
+
+  /* Bell gentle periodic ring */
+  #quickRemBtn {
+    animation: bellSwing 5.2s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  #quickThemeBtn {
+    animation: iconFloat 4.2s ease-in-out infinite;
+  }
+
+  /* Hero Balance Card & Report Hero Shining Sweep */
+  .summary-hero, .report-hero {
+    position: relative;
+    overflow: hidden;
+    animation: heroPopIn 0.55s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+  }
+  .summary-hero::after, .report-hero::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 48%;
+    height: 150%;
+    background: linear-gradient(112deg, transparent 15%, rgba(255, 255, 255, 0.42) 50%, transparent 85%);
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    pointer-events: none;
+    will-change: transform;
+    animation: glassShine 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .report-hero::after {
+    background: linear-gradient(112deg, transparent 15%, rgba(255, 255, 255, 0.22) 50%, transparent 85%);
+  }
+
+  /* Cute Calico Cat gentle breathing float */
+  .cat-mascot-btn {
+    animation: catBob 3.1s ease-in-out infinite;
+    will-change: transform;
+  }
+  .cat-mascot-btn:active {
+    transform: scale3d(0.88, 0.88, 1) rotate(-6deg);
+  }
+
+  /* Net Balance Pill subtle glint */
+  .net-pill {
+    position: relative;
+    overflow: hidden;
+  }
+  .net-pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(108deg, transparent 25%, rgba(255, 255, 255, 0.65) 50%, transparent 75%);
+    transform: translate3d(-130%, 0, 0);
+    pointer-events: none;
+    animation: pillShine 5.2s ease-in-out 1.4s infinite;
+  }
+
+  /* Floating "+ Add Expense" Shining Pill + Soft Breathing */
+  .fab-khoroc {
+    overflow: hidden;
+    animation: fabFloat 3.4s ease-in-out infinite;
+    will-change: transform;
+  }
+  .fab-khoroc::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.45) 50%, transparent 90%);
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+    pointer-events: none;
+    will-change: transform;
+    animation: fabShine 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Category Cards Glossy Shine & Pop */
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.22, 1.3, 0.36, 1), border-color 0.2s ease;
+  }
+  .cat-card:active {
+    transform: scale3d(0.92, 0.92, 1);
+  }
+  .cat-card.active {
+    transform: translate3d(0, -2px, 0);
+  }
+  .cat-card.active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+    transform: translate3d(-130%, 0, 0);
+    pointer-events: none;
+    animation: pillShine 3.4s ease-in-out infinite;
+  }
+  .cat-card.active .cat-card-ico {
+    display: inline-block;
+    animation: icoPop 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
+  }
+
+  /* Expense Cards Smooth Staggered Rise + Subtle Shine Accent */
+  #txList .card, #calDayList .card, #repItemizedList .card {
+    position: relative;
+    overflow: hidden;
+    animation: cardRise 0.34s cubic-bezier(0.22, 1.12, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+  #txList .card:nth-child(1) { animation-delay: 0.02s; }
+  #txList .card:nth-child(2) { animation-delay: 0.06s; }
+  #txList .card:nth-child(3) { animation-delay: 0.10s; }
+  #txList .card:nth-child(4) { animation-delay: 0.14s; }
+  #txList .card:nth-child(5) { animation-delay: 0.18s; }
+
+  /* Primary Buttons Shine Sweep */
+  .btn-pri {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-pri::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(112deg, transparent 15%, rgba(255, 255, 255, 0.35) 50%, transparent 85%);
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
+    pointer-events: none;
+    animation: fabShine 4.2s ease-in-out infinite;
+  }
+
+  /* Drawer Items Stagger Slide on Open */
+  .root-stage.drawer-open .drawer-item {
+    animation: drawerSlide 0.30s cubic-bezier(0.22, 1.1, 0.36, 1) both;
+  }
+  .root-stage.drawer-open .drawer-item:nth-of-type(1) { animation-delay: 0.03s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(2) { animation-delay: 0.06s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(3) { animation-delay: 0.09s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(4) { animation-delay: 0.12s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(5) { animation-delay: 0.15s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(6) { animation-delay: 0.18s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(7) { animation-delay: 0.21s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(8) { animation-delay: 0.24s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(9) { animation-delay: 0.27s; }
+  .root-stage.drawer-open .drawer-item:nth-of-type(10) { animation-delay: 0.30s; }
+
+  /* Active Language Pill Shine */
+  .dlang-btn.active {
+    position: relative;
+    overflow: hidden;
+  }
+  .dlang-btn.active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+    transform: translate3d(-130%, 0, 0);
+    pointer-events: none;
+    animation: pillShine 3.8s ease-in-out infinite;
+  }
+
+  /* Bar Chart Smooth Grow */
+  .bar-col-fill {
+    transform-origin: bottom center;
+    animation: barGrow 0.55s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+  }
+
+  @keyframes glassShine {
+    0%, 62% { transform: translate3d(-120%, 0, 0) skewX(-18deg); }
+    100% { transform: translate3d(420%, 0, 0) skewX(-18deg); }
+  }
+  @keyframes fabShine {
+    0%, 58% { transform: translate3d(-140%, 0, 0) skewX(-20deg); }
+    100% { transform: translate3d(440%, 0, 0) skewX(-20deg); }
+  }
+  @keyframes pillShine {
+    0%, 65% { transform: translate3d(-130%, 0, 0); }
+    100% { transform: translate3d(180%, 0, 0); }
+  }
+  @keyframes catBob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(0, -3.5px, 0) rotate(-2deg); }
+  }
+  @keyframes fabFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -3px, 0); }
+  }
+  @keyframes iconFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -2px, 0); }
+  }
+  @keyframes bellSwing {
+    0%, 82%, 100% { transform: rotate(0deg); }
+    86% { transform: rotate(13deg); }
+    90% { transform: rotate(-11deg); }
+    94% { transform: rotate(7deg); }
+    97% { transform: rotate(-4deg); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale3d(1, 1, 1); opacity: 1; }
+    50% { transform: scale3d(1.35, 1.35, 1); opacity: 0.72; }
+  }
+  @keyframes heroPopIn {
+    0% { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.97, 0.97, 1); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+  }
+  @keyframes cardRise {
+    0% { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.98, 0.98, 1); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+  }
+  @keyframes drawerSlide {
+    0% { opacity: 0; transform: translate3d(-14px, 0, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes icoPop {
+    0% { transform: scale3d(0.65, 0.65, 1); }
+    65% { transform: scale3d(1.22, 1.22, 1); }
+    100% { transform: scale3d(1, 1, 1); }
+  }
+  @keyframes barGrow {
+    0% { transform: scaleY(0.15); opacity: 0.4; }
+    100% { transform: scaleY(1); opacity: 1; }
+  }
+
 </style>
 </head>
 <body data-theme="classic-light">
@@ -1289,7 +1534,7 @@
     <button class="drawer-item" id="dThemes" type="button">🎨 <span data-i18n="nav_themes">Themes &amp; BG Photo</span></button>
     <button class="drawer-item" id="dBackup" type="button">💾 <span data-i18n="nav_backup">Backup Data (JSON)</span></button>
     <button class="drawer-item" id="dReminder" type="button">🔔 <span data-i18n="nav_rem">Notification Reminder</span><span class="drawer-badge" id="drawerRemBadge">5h ON</span></button>
-    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span data-i18n="nav_upd">App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.8.0</span></button>
+    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span data-i18n="nav_upd">App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.9.0</span></button>
     <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span data-i18n="nav_clear">Clear All Records</span></button>
   </aside>
 
@@ -1307,7 +1552,8 @@
         </div>
       </div>
       <div class="top-right">
-        <button class="menu-btn" id="quickThemeBtn" type="button" title="Themes & Background">🎨</button>
+        <button class="menu-btn bell-quick-btn" id="quickRemBtn" type="button" title="Notification Reminder" aria-label="Notification Reminder">🔔<span class="bell-dot" id="topRemDot"></span></button>
+        <button class="menu-btn" id="quickThemeBtn" type="button" title="Themes & Background" aria-label="Themes">🎨</button>
       </div>
     </header>
 
@@ -1730,7 +1976,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.8.0</span></div>
+      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.9.0</span></div>
       <div class="upd-row"><span>Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span>APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -2512,7 +2758,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "3.8.0";
+  const FALLBACK_VERSION = "3.9.0";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -2756,6 +3002,7 @@
     if (!remCfg.enabled) {
       if (el) el.textContent = "🔕 Notification Reminder is currently OFF";
       if (badge) { badge.textContent = "OFF"; badge.classList.remove("has-update"); }
+      const td = document.getElementById("topRemDot"); if (td) td.classList.add("off");
       return;
     }
     const [hh, mm] = (remCfg.startTime || "10:00").split(":").map(Number);
@@ -2788,6 +3035,7 @@
     }
     if (badge) {
       badge.textContent = customFmt.length ? `${remCfg.intervalHours}h+${customFmt.length}` : (remCfg.intervalHours >= 24 ? "Daily ON" : `${remCfg.intervalHours}h ON`);
+      const tdOn = document.getElementById("topRemDot"); if (tdOn) tdOn.classList.remove("off");
     }
   }
 
@@ -2849,11 +3097,13 @@
     openAddEditSheet(null);
   });
 
-  document.getElementById("dReminder").addEventListener("click", () => {
+  function openReminderModal() {
     setDrawer(false);
     renderReminderSheet();
     document.getElementById("reminderModal").classList.add("open");
-  });
+  }
+  document.getElementById("dReminder").addEventListener("click", openReminderModal);
+  document.getElementById("quickRemBtn").addEventListener("click", openReminderModal);
 
   document.getElementById("remEnabled").addEventListener("change", e => {
     remCfg.enabled = e.target.checked;
