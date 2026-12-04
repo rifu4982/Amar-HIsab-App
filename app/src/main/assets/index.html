@@ -362,21 +362,21 @@
   /* Floating "+ Add Khoroc" Pill placed cleanly above the Report tab */
   .fab-khoroc {
     position: absolute;
-    right: 14px;
-    bottom: 68px;
+    right: 16px;
+    bottom: 20px;
     z-index: 22;
     border: none;
     border-radius: 999px;
     background: var(--accent);
     color: var(--on-accent);
-    padding: 11px 17px;
-    font-size: 13px;
+    padding: 13px 22px;
+    font-size: 14.5px;
     font-weight: 850;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
     transition: transform 0.15s var(--bounce), background-color 0.2s ease;
   }
   .fab-khoroc:active { transform: scale(0.92); }
@@ -984,8 +984,7 @@
     <button class="drawer-item" id="dWallet" type="button">👛 <span>Wallet &amp; Profile</span></button>
     <button class="drawer-item" id="dThemes" type="button">🎨 <span>Themes &amp; BG Photo</span></button>
     <button class="drawer-item" id="dBackup" type="button">💾 <span>Backup Data (JSON)</span></button>
-    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span>App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.6.0</span></button>
-    <button class="drawer-item" id="dReplayIntro" type="button">🎬 <span>Intro Animation</span></button>
+    <button class="drawer-item" id="dAppUpdate" type="button">🔄 <span>App Update</span><span class="drawer-badge" id="drawerUpdateBadge">v3.6.1</span></button>
     <button class="drawer-item" id="dClearAll" type="button" style="color:#FDA4AF;">🗑️ <span>Clear All Hisab</span></button>
   </aside>
 
@@ -1181,13 +1180,6 @@
     </div>
 
     <button class="fab-khoroc" id="topAddBtn" type="button">＋ Add Khoroc</button>
-
-    <nav class="bottom-nav" id="bottomNav">
-      <button class="bnav-btn active" data-page="0" type="button"><span class="bnav-ico">🏠</span>Home</button>
-      <button class="bnav-btn" data-page="1" type="button"><span class="bnav-ico">📊</span>Budget</button>
-      <button class="bnav-btn" data-page="2" type="button"><span class="bnav-ico">📅</span>Calendar</button>
-      <button class="bnav-btn" data-page="3" type="button"><span class="bnav-ico">📄</span>Report</button>
-    </nav>
   </div>
 </div>
 
@@ -1335,9 +1327,10 @@
 <!-- IN-BUILT APP UPDATE SHEET -->
 <div class="backdrop" id="updateModal">
   <div class="sheet">
-    <div class="sheet-hd">
-      <div class="sheet-title">🔄 App Update</div>
-      <button class="close-x" data-close="updateModal" type="button">✕</button>
+    <div class="handle"></div>
+    <div class="sheet-hdr">
+      <span class="sheet-title">🔄 App Update</span>
+      <button class="sec-reset" data-close="updateModal" type="button">Close</button>
     </div>
 
     <div class="upd-status checking" id="updStatusBox">
@@ -1346,7 +1339,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.6.0</span></div>
+      <div class="upd-row"><span>Installed Version</span><span id="updCurrVer">v3.6.1</span></div>
       <div class="upd-row"><span>Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span>APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -1759,10 +1752,6 @@
   document.querySelectorAll(".drawer-item[data-dpage]").forEach(b => {
     b.addEventListener("click", () => goPage(Number(b.dataset.dpage)));
   });
-  document.getElementById("bottomNav").addEventListener("click", e => {
-    const b = e.target.closest("[data-page]");
-    if (b) goPage(Number(b.dataset.page));
-  });
 
   // Universal smooth swipe gestures (edge-swipe drawer + tab swipe)
   let sx = 0, sy = 0;
@@ -2128,15 +2117,12 @@
   }
   playIntroAnimation();
 
-  document.getElementById("dReplayIntro").addEventListener("click", () => {
-    setDrawer(false);
-    setTimeout(() => playIntroAnimation(), 180);
-  });
+
 
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "3.6.0";
+  const FALLBACK_VERSION = "3.6.1";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -2198,9 +2184,35 @@
     }
 
     try {
-      const res = await fetch(GITHUB_LATEST_API, { headers: { "Accept": "application/vnd.github+json" } });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
+      let data = null;
+      if (window.AndroidBridge && typeof window.AndroidBridge.fetchLatestRelease === "function") {
+        data = await new Promise((resolve, reject) => {
+          const cbName = "__ghUpdCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+          const timer = setTimeout(() => {
+            delete window[cbName];
+            reject(new Error("timeout"));
+          }, 12000);
+          window[cbName] = (ok, b64) => {
+            clearTimeout(timer);
+            delete window[cbName];
+            try {
+              const bin = atob(b64);
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              const txt = new TextDecoder("utf-8").decode(bytes);
+              if (!ok) return reject(new Error(txt || "http_error"));
+              resolve(JSON.parse(txt));
+            } catch (e) {
+              reject(e);
+            }
+          };
+          window.AndroidBridge.fetchLatestRelease(cbName);
+        });
+      } else {
+        const res = await fetch(GITHUB_LATEST_API);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        data = await res.json();
+      }
       const tag = String(data.tag_name || "").replace(/^v/i, "");
       const assets = Array.isArray(data.assets) ? data.assets : [];
       const apk = assets.find(a => /\.apk$/i.test(a.name || "")) || null;

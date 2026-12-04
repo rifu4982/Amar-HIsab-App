@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.util.Base64
 import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
@@ -13,6 +14,10 @@ import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import java.io.BufferedReader
+import java.io.InputStreamReader
+import java.net.HttpURLConnection
+import java.net.URL
 
 class MainActivity : Activity() {
 
@@ -127,9 +132,9 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                packageManager.getPackageInfo(packageName, 0).versionName ?: "3.6.0"
+                packageManager.getPackageInfo(packageName, 0).versionName ?: "3.6.1"
             } catch (e: Exception) {
-                "3.6.0"
+                "3.6.1"
             }
         }
 
@@ -144,6 +149,42 @@ class MainActivity : Activity() {
                 } catch (_: Exception) {
                 }
             }
+        }
+
+        @JavascriptInterface
+        fun fetchLatestRelease(callbackName: String) {
+            Thread {
+                var conn: HttpURLConnection? = null
+                try {
+                    val url = URL("https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest")
+                    conn = (url.openConnection() as HttpURLConnection).apply {
+                        requestMethod = "GET"
+                        connectTimeout = 10000
+                        readTimeout = 10000
+                        setRequestProperty("User-Agent", "AmarHisab-Android")
+                        setRequestProperty("Accept", "application/vnd.github+json")
+                    }
+                    val code = conn.responseCode
+                    val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+                    val body = BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).use { it.readText() }
+                    val b64 = Base64.encodeToString(body.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+                    val ok = code in 200..299
+                    runOnUiThread {
+                        if (this@MainActivity::webView.isInitialized) {
+                            webView.evaluateJavascript("window['$callbackName'] && window['$callbackName']($ok, '$b64')", null)
+                        }
+                    }
+                } catch (e: Exception) {
+                    val errB64 = Base64.encodeToString((e.message ?: "network_error").toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+                    runOnUiThread {
+                        if (this@MainActivity::webView.isInitialized) {
+                            webView.evaluateJavascript("window['$callbackName'] && window['$callbackName'](false, '$errB64')", null)
+                        }
+                    }
+                } finally {
+                    conn?.disconnect()
+                }
+            }.start()
         }
     }
 }

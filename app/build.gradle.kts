@@ -11,8 +11,8 @@ android {
         applicationId = "com.rifat.amarhisab"
         minSdk = 23
         targetSdk = 34
-        versionCode = 9
-        versionName = "3.6.0"
+        versionCode = 10
+        versionName = "3.6.1"
     }
 
     signingConfigs {
