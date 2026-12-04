@@ -1,10 +1,12 @@
 package com.rifat.amarhisab
 
 import android.Manifest
+import android.accounts.AccountManager
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlarmManager
 import android.app.NotificationManager
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,6 +14,8 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.provider.Settings
 import android.util.Base64
 import android.view.View
@@ -21,37 +25,24 @@ import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import org.json.JSONObject
 import java.io.BufferedReader
+import java.io.File
+import java.io.FileOutputStream
 import java.io.InputStreamReader
-import java.lang.ref.WeakReference
 import java.net.HttpURLConnection
 import java.net.URL
 
 class MainActivity : Activity() {
 
-    companion object {
-        @Volatile
-        private var activeRef: WeakReference<MainActivity>? = null
-
-        fun deliverLiveMfsEvent(sender: String, body: String, source: String): Boolean {
-            val act = activeRef?.get() ?: return false
-            if (act.isFinishing || act.isDestroyed) return false
-            return act.pushLiveMfsToWebView(sender, body, source)
-        }
-    }
-
     private lateinit var webView: WebView
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
-    private var pageReady = false
     private val FILE_CHOOSER_REQ = 1001
     private val NOTIF_PERM_REQ = 1002
-    private val SMS_PERM_REQ = 1003
+    private val GOOGLE_ACCT_REQ = 1004
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        activeRef = WeakReference(this)
 
         requestNotificationPermissionIfNeeded()
         ReminderReceiver.ensureDefaultScheduled(this)
@@ -77,14 +68,7 @@ class MainActivity : Activity() {
                 loadWithOverviewMode = true
             }
 
-            webViewClient = object : WebViewClient() {
-                override fun onPageFinished(view: WebView?, url: String?) {
-                    super.onPageFinished(view, url)
-                    pageReady = true
-                    flushPendingMfsEvents()
-                }
-            }
-
+            webViewClient = WebViewClient()
             webChromeClient = object : WebChromeClient() {
                 override fun onShowFileChooser(
                     webView: WebView?,
@@ -114,64 +98,12 @@ class MainActivity : Activity() {
         setContentView(webView)
     }
 
-    override fun onResume() {
-        super.onResume()
-        activeRef = WeakReference(this)
-        if (pageReady) {
-            flushPendingMfsEvents()
-        }
-    }
-
-    private fun pushLiveMfsToWebView(sender: String, body: String, source: String): Boolean {
-        if (!pageReady || !this::webView.isInitialized) return false
-        return try {
-            val payload = JSONObject().apply {
-                put("sender", sender)
-                put("body", body)
-                put("source", source)
-            }.toString()
-            val b64 = Base64.encodeToString(payload.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
-            runOnUiThread {
-                if (this::webView.isInitialized) {
-                    webView.evaluateJavascript("window.onIncomingMfsLiveB64 && window.onIncomingMfsLiveB64('$b64')", null)
-                }
-            }
-            true
-        } catch (_: Exception) {
-            false
-        }
-    }
-
-    private fun flushPendingMfsEvents() {
-        val b64 = MfsEventStore.drainPendingBase64(this) ?: return
-        runOnUiThread {
-            if (this::webView.isInitialized) {
-                webView.evaluateJavascript("window.onIncomingMfsBatch && window.onIncomingMfsBatch('$b64')", null)
-            }
-        }
-    }
-
     private fun requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT >= 33) {
             if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTIF_PERM_REQ)
             }
         }
-    }
-
-    private fun isNotificationListenerEnabled(): Boolean {
-        return try {
-            val flat = Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: ""
-            flat.contains(packageName)
-        } catch (_: Exception) {
-            false
-        }
-    }
-
-    private fun hasSmsPermission(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            checkSelfPermission(Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
-        } else true
     }
 
     @Deprecated("Deprecated in Java")
@@ -184,6 +116,16 @@ class MainActivity : Activity() {
             }
             filePathCallback?.onReceiveValue(result)
             filePathCallback = null
+            return
+        }
+        if (requestCode == GOOGLE_ACCT_REQ && resultCode == RESULT_OK && data != null) {
+            val email = data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME)
+            if (!email.isNullOrBlank() && this::webView.isInitialized) {
+                val safe = email.replace("'", "\\'")
+                runOnUiThread {
+                    webView.evaluateJavascript("window.onGoogleAccountPicked && window.onGoogleAccountPicked('$safe')", null)
+                }
+            }
             return
         }
         super.onActivityResult(requestCode, resultCode, data)
@@ -203,7 +145,6 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
-        activeRef = null
         if (this::webView.isInitialized) {
             webView.destroy()
         }
@@ -224,11 +165,65 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
+        fun pickGoogleAccount() {
+            runOnUiThread {
+                try {
+                    val intent = AccountManager.newChooseAccountIntent(
+                        null, null, arrayOf("com.google"), null, null, null, null
+                    )
+                    startActivityForResult(intent, GOOGLE_ACCT_REQ)
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun sendGmailEmail(email: String, subject: String, body: String) {
+            runOnUiThread {
+                try {
+                    val uri = Uri.parse(
+                        "mailto:${Uri.encode(email)}?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}"
+                    )
+                    val intent = Intent(Intent.ACTION_SENDTO, uri)
+                    startActivity(Intent.createChooser(intent, "Send via Gmail"))
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun saveExcelReport(fileName: String, htmlContent: String): Boolean {
+            return try {
+                val bytes = ("\uFEFF" + htmlContent).toByteArray(Charsets.UTF_8)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val values = ContentValues().apply {
+                        put(MediaStore.Downloads.DISPLAY_NAME, fileName)
+                        put(MediaStore.Downloads.MIME_TYPE, "application/vnd.ms-excel")
+                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                    }
+                    val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                    if (uri != null) {
+                        contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                        return true
+                    }
+                } else {
+                    val dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: filesDir
+                    val out = File(dir, fileName)
+                    FileOutputStream(out).use { it.write(bytes) }
+                    return true
+                }
+                false
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.0"
+                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.1"
             } catch (e: Exception) {
-                "4.0.0"
+                "4.0.1"
             }
         }
 
@@ -240,49 +235,6 @@ class MainActivity : Activity() {
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     }
                     startActivity(intent)
-                } catch (_: Exception) {
-                }
-            }
-        }
-
-        @JavascriptInterface
-        fun getMfsPermissionStatus(): String {
-            val smsOk = hasSmsPermission()
-            val notifOk = isNotificationListenerEnabled()
-            return "{\"smsOk\":$smsOk,\"notifOk\":$notifOk}"
-        }
-
-        @JavascriptInterface
-        fun requestSmsPermission() {
-            runOnUiThread {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !hasSmsPermission()) {
-                    requestPermissions(
-                        arrayOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_SMS),
-                        SMS_PERM_REQ
-                    )
-                }
-            }
-        }
-
-        @JavascriptInterface
-        fun openNotifListenerSettings() {
-            runOnUiThread {
-                try {
-                    startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-                } catch (_: Exception) {
-                    try {
-                        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-                    } catch (_: Exception) {
-                    }
-                }
-            }
-        }
-
-        @JavascriptInterface
-        fun openAppDetailsSettings() {
-            runOnUiThread {
-                try {
-                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
                 } catch (_: Exception) {
                 }
             }
