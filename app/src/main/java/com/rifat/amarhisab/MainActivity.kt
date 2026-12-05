@@ -247,9 +247,9 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.5"
+                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.6"
             } catch (e: Exception) {
-                "4.0.5"
+                "4.0.6"
             }
         }
 

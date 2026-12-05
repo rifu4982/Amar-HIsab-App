@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Amar Hisab v4.0.5 — Track Your Hisab!</title>
+<title>Amar Hisab v4.0.6 — Track Your Hisab!</title>
 <style>
   :root {
     --bg: #F3F6F5;
@@ -2949,6 +2949,132 @@
       transform: scale3d(0.95, 0.95, 1) !important;
     }
 
+  
+    /* === VIDEO-VERIFIED ZERO-GLITCH, ZERO-FLASH, PURE GPU SLIDE ENGINE === */
+    /* Keep redundant off-screen & pill layers off */
+    .cat-pill::after,
+    .dlang-btn.active::after,
+    .sum-card::after,
+    .rep-hero::after {
+      display: none !important;
+      animation: none !important;
+    }
+    .slide-track > .page:not(.active-page) * {
+      animation-play-state: paused !important;
+    }
+
+    /* 1. PURE GPU SLIDE-OVER APP SHELL (NO border-radius transition repaint stutter!) */
+    .app-shell {
+      position: relative !important;
+      z-index: 2 !important;
+      border-radius: 0px !important;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1) !important;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .root-stage.drawer-open .app-shell {
+      transform: translate3d(72%, 0, 0) scale3d(0.86, 0.86, 1) !important;
+      border-radius: 24px !important;
+      outline: 1px solid rgba(255, 255, 255, 0.16) !important;
+    }
+    .drawer-catch {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 40 !important;
+      background: transparent !important;
+      display: none !important;
+    }
+    .root-stage.drawer-open .drawer-catch {
+      display: block !important;
+      pointer-events: auto !important;
+    }
+
+    /* 2. COHESIVE SIDE DRAWER (All 7 buttons stay 100% solid — NEVER vanish into a blank hole on close!) */
+    .side-drawer {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 74% !important;
+      max-width: none !important;
+      z-index: 1 !important;
+      opacity: 0 !important;
+      transform: translate3d(-22px, 0, 0) !important;
+      transition:
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 300ms ease !important;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      pointer-events: none !important;
+    }
+    .root-stage.drawer-open .side-drawer {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 0) !important;
+      pointer-events: auto !important;
+    }
+    .side-drawer .drawer-lang-bar,
+    .side-drawer .drawer-profile,
+    .side-drawer .drawer-gmail-chip,
+    .side-drawer .drawer-item,
+    .root-stage.drawer-open .side-drawer .drawer-lang-bar,
+    .root-stage.drawer-open .side-drawer .drawer-profile,
+    .root-stage.drawer-open .side-drawer .drawer-gmail-chip,
+    .root-stage.drawer-open .side-drawer .drawer-item {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: background-color 140ms ease, transform 100ms ease !important;
+      transition-delay: 0ms !important;
+      will-change: auto !important;
+    }
+    .root-stage.drawer-open .side-drawer .drawer-item:active {
+      transform: scale3d(0.97, 0.97, 1) !important;
+    }
+
+    /* 3. ZERO BLANK RED FLASH ON PAGE SWITCH */
+    .slide-track > .page {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translate3d(0, 0, 0) !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    .slide-track > .page.active-page {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translate3d(0, 0, 0) !important;
+      z-index: 2 !important;
+    }
+    /* Smooth directional glide ONLY when switching directly on-screen (starts at 0.45 opacity = ZERO blank red flash!) */
+    .slide-track > .page.active-page.slide-from-right {
+      animation: cleanGlideRight 290ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    .slide-track > .page.active-page.slide-from-left {
+      animation: cleanGlideLeft 290ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    @keyframes cleanGlideRight {
+      0%   { opacity: 0.45; transform: translate3d(18px, 0, 0); }
+      100% { opacity: 1;    transform: translate3d(0, 0, 0); }
+    }
+    @keyframes cleanGlideLeft {
+      0%   { opacity: 0.45; transform: translate3d(-18px, 0, 0); }
+      100% { opacity: 1;    transform: translate3d(0, 0, 0); }
+    }
+
+    /* 4. SILKY BOTTOM SHEETS & TACTILE TAP FEEDBACK */
+    .backdrop {
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .sheet {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .swatch, .lux-bg-card, .cat-pill, .btn-pri, .btn-sec, .rem-chip, .tone-row, .menu-btn, .cal-quick-fab, .fab {
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease !important;
+    }
+    .swatch:active, .lux-bg-card:active, .cat-pill:active, .btn-pri:active, .btn-sec:active, .rem-chip:active, .menu-btn:active, .cal-quick-fab:active, .fab:active {
+      transform: scale3d(0.96, 0.96, 1) !important;
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3050,7 +3176,7 @@
       </div>
       <button class="drawer-upd-ico" id="dAppUpdate" type="button" title="App Update" aria-label="App Update">
         <span class="upd-spin-ico">🔄</span>
-        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.5</span>
+        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.6</span>
       </button>
     </div>
     <button class="drawer-gmail-chip" id="drawerGmailChip" type="button">
@@ -3583,7 +3709,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.5</span></div>
+      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.6</span></div>
       <div class="upd-row"><span data-i18n="upd_latest">Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span data-i18n="upd_size">APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -3754,7 +3880,7 @@
   </div>
 </div>
 
-<!-- v4.0.5 CLEAN GMAIL & BACKUP SHEET -->
+<!-- v4.0.6 CLEAN GMAIL & BACKUP SHEET -->
 <div class="backdrop" id="backupSheet">
   <div class="sheet">
     <div class="handle"></div>
@@ -3800,7 +3926,7 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
         <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
           <div style="font-size:10px;color:#94A3B8;">App Version</div>
-          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.0.5</div>
+          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.0.6</div>
         </div>
         <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
           <div style="font-size:10px;color:#94A3B8;">Total Records</div>
@@ -4088,26 +4214,23 @@
     document.querySelectorAll(".drawer-item[data-dpage]").forEach(b => b.classList.toggle("active", Number(b.dataset.dpage) === page));
 
     const wasDrawerOpen = document.getElementById("rootStage").classList.contains("drawer-open");
-    const doSwap = () => {
-      const pages = document.querySelectorAll("#slideTrack > .page");
-      pages.forEach((p, i) => {
-        p.classList.remove("slide-from-right", "slide-from-left", "slide-out-left", "slide-out-right");
-        if (i === page) {
-          if (prev !== page) p.classList.add(dir > 0 ? "slide-from-right" : "slide-from-left");
-          p.classList.add("active-page");
-          if (p.scrollTop > 0) p.scrollTop = 0;
-        } else {
-          if (i === prev && prev !== page) p.classList.add(dir > 0 ? "slide-out-left" : "slide-out-right");
-          p.classList.remove("active-page");
+    const pages = document.querySelectorAll("#slideTrack > .page");
+    pages.forEach((p, i) => {
+      p.classList.remove("slide-from-right", "slide-from-left", "slide-out-left", "slide-out-right");
+      if (i === page) {
+        p.classList.add("active-page");
+        if (!wasDrawerOpen && prev !== page) {
+          void p.offsetWidth;
+          p.classList.add(dir > 0 ? "slide-from-right" : "slide-from-left");
         }
-      });
-    };
+        if (p.scrollTop > 0) p.scrollTop = 0;
+      } else {
+        p.classList.remove("active-page");
+      }
+    });
 
     if (wasDrawerOpen) {
       setDrawer(false);
-      requestAnimationFrame(() => requestAnimationFrame(doSwap));
-    } else {
-      doSwap();
     }
   }
 
@@ -4919,7 +5042,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "4.0.5";
+  const FALLBACK_VERSION = "4.0.6";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
