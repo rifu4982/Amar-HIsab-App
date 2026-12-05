@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Amar Hisab v4.0.6 — Track Your Hisab!</title>
+<title>Amar Hisab v4.1.0 — Track Your Hisab!</title>
 <style>
   :root {
     --bg: #F3F6F5;
@@ -3075,6 +3075,621 @@
     .swatch:active, .lux-bg-card:active, .cat-pill:active, .btn-pri:active, .btn-sec:active, .rem-chip:active, .menu-btn:active, .cal-quick-fab:active, .fab:active {
       transform: scale3d(0.96, 0.96, 1) !important;
     }
+  
+    /* === MODERN PROFILE HEADER & FLOATING PILL DOCK (USER DESIGN) === */
+    .top-bar.m3-header {
+      padding: max(14px, env(safe-area-inset-top)) 16px 10px !important;
+      align-items: center !important;
+      gap: 10px !important;
+    }
+    .m3-profile-tap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .m3-profile-tap:active {
+      opacity: 0.82;
+    }
+    .m3-avatar-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #22C55E, #10B981);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+    .m3-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1E293B, #0F172A);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .m3-user-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.25px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m3-user-sub {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.28;
+      opacity: 0.9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m3-user-meta {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.55px;
+      line-height: 1.25;
+      opacity: 0.78;
+      text-transform: uppercase;
+    }
+    .m3-top-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .m3-ico-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--text);
+      padding: 0;
+      transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease !important;
+    }
+    body.has-dark-bg .m3-ico-btn,
+    body[data-theme="taupe-amoled"] .m3-ico-btn,
+    body[data-theme="midnight-teal"] .m3-ico-btn,
+    body[data-theme="deep-pine"] .m3-ico-btn,
+    body[data-theme="ocean-grain"] .m3-ico-btn,
+    body[data-theme="slate-grain"] .m3-ico-btn,
+    body[data-theme="dusty-rose"] .m3-ico-btn {
+      color: #F8FAFC !important;
+    }
+    .m3-ico-btn:active {
+      transform: scale3d(0.88, 0.88, 1) !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+    .m3-ico-btn .bell-dot {
+      top: 6px !important;
+      right: 7px !important;
+    }
+
+    /* Floating Pill Bottom Navigation Bar (Matches 1000154504.jpg) */
+    .pill-dock {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 25;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(246, 249, 245, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.10);
+      will-change: transform;
+    }
+    .pd-btn {
+      border: none;
+      background: transparent;
+      color: #374151;
+      border-radius: 999px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 160ms ease, transform 120ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .pd-btn:active {
+      transform: scale3d(0.92, 0.92, 1) !important;
+    }
+    .pd-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+    }
+    .pd-btn.active {
+      background: #B9F6B4 !important;
+      color: #052E16 !important;
+    }
+    .pd-btn.active .pd-lbl {
+      font-weight: 800;
+      color: #052E16 !important;
+    }
+    .pd-btn.active .pd-ico {
+      stroke-width: 2.4;
+    }
+
+    /* Lift FAB cleanly above the Floating Pill Dock + ensure pages scroll past it */
+    .fab-khoroc {
+      bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px) !important;
+      right: 16px !important;
+      z-index: 24 !important;
+    }
+    .slide-track > .page {
+      padding-bottom: 158px !important;
+    }
+
+  
+    /* === HIDE SEARCH ROW & TRANSPARENT DESIGNER PILL DOCK === */
+    /* 1. Hide Home search + orange calendar row for a super clean, spacious top layout */
+    #pageHome .search-row {
+      display: none !important;
+    }
+
+    /* 2. Sleek Translucent Designer Floating Pill Dock (Zero-Lag Glass Look, Theme-Matched!) */
+    .pill-dock {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 248, 245, 0.68) 100%) !important;
+      border: 1.2px solid rgba(255, 255, 255, 0.65) !important;
+      box-shadow:
+        0 10px 28px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+      padding: 6px 7px !important;
+    }
+    .pill-dock .pd-btn {
+      color: #334155 !important;
+      position: relative;
+    }
+    .pill-dock .pd-btn.active {
+      background: linear-gradient(135deg, rgba(187, 247, 208, 0.92), rgba(134, 239, 172, 0.86)) !important;
+      color: #052E16 !important;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+    }
+
+    /* Translucent Luxury Smoked-Glass Pill Dock on Crimson Velvet & Dark Themes */
+    body.has-dark-bg .pill-dock,
+    body[data-theme="taupe-amoled"] .pill-dock,
+    body[data-theme="midnight-teal"] .pill-dock,
+    body[data-theme="deep-pine"] .pill-dock,
+    body[data-theme="ocean-grain"] .pill-dock,
+    body[data-theme="slate-grain"] .pill-dock,
+    body[data-theme="dusty-rose"] .pill-dock {
+      background: linear-gradient(180deg, rgba(32, 18, 20, 0.62) 0%, rgba(16, 10, 12, 0.72) 100%) !important;
+      border: 1.2px solid rgba(255, 235, 210, 0.24) !important;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 240, 220, 0.22),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.28) !important;
+    }
+    body.has-dark-bg .pill-dock .pd-btn,
+    body[data-theme="taupe-amoled"] .pill-dock .pd-btn,
+    body[data-theme="midnight-teal"] .pill-dock .pd-btn,
+    body[data-theme="deep-pine"] .pill-dock .pd-btn,
+    body[data-theme="ocean-grain"] .pill-dock .pd-btn,
+    body[data-theme="slate-grain"] .pill-dock .pd-btn,
+    body[data-theme="dusty-rose"] .pill-dock .pd-btn {
+      color: rgba(248, 240, 232, 0.80) !important;
+    }
+    body.has-dark-bg .pill-dock .pd-btn.active,
+    body[data-theme="taupe-amoled"] .pill-dock .pd-btn.active,
+    body[data-theme="midnight-teal"] .pill-dock .pd-btn.active,
+    body[data-theme="deep-pine"] .pill-dock .pd-btn.active,
+    body[data-theme="ocean-grain"] .pill-dock .pd-btn.active,
+    body[data-theme="slate-grain"] .pill-dock .pd-btn.active,
+    body[data-theme="dusty-rose"] .pill-dock .pd-btn.active {
+      background: linear-gradient(135deg, rgba(235, 218, 192, 0.94) 0%, rgba(212, 188, 154, 0.88) 100%) !important;
+      color: #1D1811 !important;
+      box-shadow:
+        0 4px 14px rgba(217, 197, 169, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+    }
+    body.has-dark-bg .pill-dock .pd-btn.active .pd-lbl,
+    body[data-theme="taupe-amoled"] .pill-dock .pd-btn.active .pd-lbl,
+    body[data-theme="midnight-teal"] .pill-dock .pd-btn.active .pd-lbl,
+    body[data-theme="deep-pine"] .pill-dock .pd-btn.active .pd-lbl,
+    body[data-theme="ocean-grain"] .pill-dock .pd-btn.active .pd-lbl,
+    body[data-theme="slate-grain"] .pill-dock .pd-btn.active .pd-lbl,
+    body[data-theme="dusty-rose"] .pill-dock .pd-btn.active .pd-lbl {
+      color: #1D1811 !important;
+      font-weight: 800 !important;
+    }
+
+  
+    /* === ANIMATED PASTEL DOCK & PAGE-MATCHED SIDE DRAWER === */
+    /* 1. Side Drawer background matches the EXACT page background (photo or solid color!) */
+    .root-stage {
+      background-color: var(--bg) !important;
+    }
+    .side-drawer,
+    body[data-theme="taupe-amoled"] .side-drawer,
+    body[data-theme="midnight-teal"] .side-drawer,
+    body[data-theme="deep-pine"] .side-drawer {
+      background-color: var(--bg) !important;
+      background-size: cover !important;
+      background-position: center !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+    /* Subtle readability veil inside drawer when a dark bg photo is active */
+    body.has-dark-bg .side-drawer::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.24);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body.has-dark-bg .side-drawer > * {
+      position: relative;
+      z-index: 1;
+    }
+    /* Fix dark-theme inactive বাংলা language button contrast in drawer */
+    body.has-dark-bg .dlang-btn:not(.active),
+    body[data-theme="taupe-amoled"] .dlang-btn:not(.active),
+    body[data-theme="midnight-teal"] .dlang-btn:not(.active),
+    body[data-theme="deep-pine"] .dlang-btn:not(.active) {
+      color: rgba(248, 250, 252, 0.85) !important;
+    }
+    /* Fix Lend & Borrow summary card label contrast on dark bg */
+    body.has-dark-bg .v4-card,
+    body.has-dark-bg .v4-sum-lbl,
+    body.has-dark-bg #pageDebts .v4-muted {
+      color: rgba(248, 250, 252, 0.88) !important;
+    }
+
+    /* 2. Animated Pastel-Pill Style Bottom Dock (Home, Budget, Report, Lend, Menu) matching Categories pills! */
+    .pill-dock .pd-btn {
+      overflow: hidden;
+      border: 1.5px solid transparent;
+      transition:
+        transform 220ms cubic-bezier(0.22, 1.35, 0.36, 1),
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 180ms ease !important;
+    }
+    .pill-dock .pd-btn.active {
+      animation: pdPillPop 320ms cubic-bezier(0.22, 1.35, 0.36, 1) both !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+    }
+    .pill-dock .pd-btn.active .pd-ico {
+      animation: pdIconBounce 360ms cubic-bezier(0.22, 1.45, 0.36, 1) both !important;
+    }
+    /* Individual crisp pastel pill tints (just like Categories: All / Lend & Borrow / Food / Drink!) */
+    .pill-dock .pd-btn[data-bpage="0"].active {
+      background: linear-gradient(135deg, #FFFFFF 0%, #DCFCE7 100%) !important;
+      border-color: #10B981 !important;
+      color: #064E3B !important;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28) !important;
+    }
+    .pill-dock .pd-btn[data-bpage="1"].active {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%) !important;
+      border-color: #F59E0B !important;
+      color: #78350F !important;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28) !important;
+    }
+    .pill-dock .pd-btn[data-bpage="3"].active {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%) !important;
+      border-color: #3B82F6 !important;
+      color: #1E3A8A !important;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.28) !important;
+    }
+    .pill-dock .pd-btn[data-bpage="4"].active {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%) !important;
+      border-color: #F43F5E !important;
+      color: #881337 !important;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28) !important;
+    }
+    .pill-dock .pd-btn#menuBtn.active,
+    .root-stage.drawer-open .pill-dock .pd-btn#menuBtn {
+      background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%) !important;
+      border-color: #8B5CF6 !important;
+      color: #4C1D95 !important;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.28) !important;
+    }
+    .pill-dock .pd-btn.active .pd-lbl,
+    .root-stage.drawer-open .pill-dock .pd-btn#menuBtn .pd-lbl {
+      color: inherit !important;
+      font-weight: 800 !important;
+    }
+    /* Subtle glossy shimmer sweep across the active dock pill */
+    .pill-dock .pd-btn.active::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.65) 50%, transparent 85%);
+      transform: translate3d(-120%, 0, 0) skewX(-18deg);
+      pointer-events: none;
+      animation: pdGlossSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes pdPillPop {
+      0%   { transform: scale3d(0.88, 0.88, 1); }
+      65%  { transform: scale3d(1.05, 1.05, 1); }
+      100% { transform: scale3d(1, 1, 1); }
+    }
+    @keyframes pdIconBounce {
+      0%   { transform: translate3d(0, 2px, 0) scale3d(0.85, 0.85, 1); }
+      60%  { transform: translate3d(0, -3px, 0) scale3d(1.14, 1.14, 1); }
+      100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+    }
+    @keyframes pdGlossSweep {
+      0%, 68% { transform: translate3d(-120%, 0, 0) skewX(-18deg); }
+      100%    { transform: translate3d(380%, 0, 0) skewX(-18deg); }
+    }
+
+  
+    /* === RICH PASTEL EMOJI & FIERY MENU FLOATING DOCK (1000154505 STYLE) === */
+    .pill-dock.rich-dock {
+      left: 12px !important;
+      right: 12px !important;
+      padding: 6px 6px !important;
+      gap: 5px !important;
+      border-radius: 26px !important;
+    }
+    .pill-dock.rich-dock .pd-btn {
+      padding: 6px 2px 5px !important;
+      border-radius: 19px !important;
+      gap: 3px !important;
+      border: 1.4px solid transparent !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .pd-ico-badge {
+      width: 28px;
+      height: 26px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 240ms cubic-bezier(0.22, 1.4, 0.36, 1) !important;
+    }
+    .pill-dock.rich-dock .pd-lbl {
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.1px;
+    }
+
+    /* Soft Pastel Tints ALWAYS visible (inspired by 1000154505.jpg menu cards!) */
+    .pill-dock.rich-dock .pd-btn.pd-home {
+      background: rgba(230, 247, 241, 0.88) !important;
+      border-color: rgba(16, 185, 129, 0.28) !important;
+      color: #064E3B !important;
+    }
+    .pill-dock.rich-dock .pd-btn.pd-budget {
+      background: rgba(254, 243, 199, 0.88) !important;
+      border-color: rgba(245, 158, 11, 0.28) !important;
+      color: #78350F !important;
+    }
+    .pill-dock.rich-dock .pd-btn.pd-report {
+      background: rgba(243, 232, 255, 0.88) !important;
+      border-color: rgba(139, 92, 246, 0.28) !important;
+      color: #4C1D95 !important;
+    }
+    .pill-dock.rich-dock .pd-btn.pd-lend {
+      background: rgba(255, 228, 230, 0.88) !important;
+      border-color: rgba(244, 63, 94, 0.28) !important;
+      color: #881337 !important;
+    }
+    .pill-dock.rich-dock .pd-btn.pd-menu {
+      background: rgba(255, 237, 213, 0.90) !important;
+      border-color: rgba(234, 88, 12, 0.32) !important;
+      color: #7C2D12 !important;
+    }
+    /* Signature glowing fiery ☰ badge inside Menu tab (matches 1000154505.jpg!) */
+    .pd-fire-badge {
+      background: linear-gradient(180deg, #991B1B 0%, #EA580C 58%, #FBBF24 100%) !important;
+      color: #FFFFFF !important;
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+      border: 1px solid #FDBA74 !important;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45) !important;
+    }
+
+    /* Active Tab Pop: Rich Accent Highlight + Elevated Border + Crisp Contrast */
+    .pill-dock.rich-dock .pd-btn.active {
+      transform: translate3d(0, -2px, 0) scale3d(1.03, 1.03, 1) !important;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+    }
+    .pill-dock.rich-dock .pd-btn.pd-home.active {
+      background: linear-gradient(135deg, #065F46 0%, #059669 100%) !important;
+      border-color: #6EE7B7 !important;
+      color: #FFFFFF !important;
+    }
+    .pill-dock.rich-dock .pd-btn.pd-budget.active {
+      background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%) !important;
+      border-color: #FDE68A !important;
+      color: #FFFFFF !important;
+    }
+    .pill-dock.rich-dock .pd-btn.pd-report.active {
+      background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 100%) !important;
+      border-color: #DDD6FE !important;
+      color: #FFFFFF !important;
+    }
+    .pill-dock.rich-dock .pd-btn.pd-lend.active {
+      background: linear-gradient(135deg, #BE123C 0%, #F43F5E 100%) !important;
+      border-color: #FECDD3 !important;
+      color: #FFFFFF !important;
+    }
+    .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu {
+      background: linear-gradient(135deg, #991B1B 0%, #EA580C 100%) !important;
+      border-color: #FDBA74 !important;
+      color: #FFFFFF !important;
+      transform: translate3d(0, -2px, 0) scale3d(1.03, 1.03, 1) !important;
+    }
+    .pill-dock.rich-dock .pd-btn.active .pd-lbl,
+    .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu .pd-lbl {
+      color: #FFFFFF !important;
+      font-weight: 800 !important;
+    }
+    .pill-dock.rich-dock .pd-btn.active .pd-ico-badge {
+      animation: pdIconBounce 360ms cubic-bezier(0.22, 1.45, 0.36, 1) both !important;
+    }
+
+  
+    /* === TRANSPARENT 4-TAB DOCK WITH SHINING EFFECT === */
+    .pill-dock.rich-dock {
+      grid-template-columns: repeat(4, 1fr) !important;
+      left: 16px !important;
+      right: 16px !important;
+      padding: 6px 8px !important;
+      gap: 6px !important;
+      border-radius: 999px !important;
+    }
+    /* Remove ALL colored backgrounds from individual dock buttons */
+    .pill-dock.rich-dock .pd-btn,
+    .pill-dock.rich-dock .pd-btn.pd-home,
+    .pill-dock.rich-dock .pd-btn.pd-budget,
+    .pill-dock.rich-dock .pd-btn.pd-report,
+    .pill-dock.rich-dock .pd-btn.pd-menu {
+      background: transparent !important;
+      border: 1.2px solid transparent !important;
+      box-shadow: none !important;
+      color: #334155 !important;
+      border-radius: 999px !important;
+      padding: 6px 4px 5px !important;
+    }
+    body.has-dark-bg .pill-dock.rich-dock .pd-btn,
+    body[data-theme="taupe-amoled"] .pill-dock.rich-dock .pd-btn,
+    body[data-theme="midnight-teal"] .pill-dock.rich-dock .pd-btn,
+    body[data-theme="deep-pine"] .pill-dock.rich-dock .pd-btn,
+    body[data-theme="ocean-grain"] .pill-dock.rich-dock .pd-btn,
+    body[data-theme="slate-grain"] .pill-dock.rich-dock .pd-btn,
+    body[data-theme="dusty-rose"] .pill-dock.rich-dock .pd-btn {
+      color: rgba(248, 250, 252, 0.80) !important;
+    }
+
+    /* Active tab: transparent glass outline + shining sweep effect (NO colored fill!) */
+    .pill-dock.rich-dock .pd-btn.active,
+    .pill-dock.rich-dock .pd-btn.pd-home.active,
+    .pill-dock.rich-dock .pd-btn.pd-budget.active,
+    .pill-dock.rich-dock .pd-btn.pd-report.active,
+    .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border: 1.2px solid rgba(255, 255, 255, 0.42) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+      color: #0F172A !important;
+      transform: translate3d(0, -1px, 0) !important;
+    }
+    body.has-dark-bg .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="taupe-amoled"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="midnight-teal"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="deep-pine"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="ocean-grain"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="slate-grain"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="dusty-rose"] .pill-dock.rich-dock .pd-btn.active,
+    body.has-dark-bg .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu,
+    body[data-theme="taupe-amoled"] .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border: 1.2px solid rgba(255, 240, 220, 0.36) !important;
+      color: #FFFFFF !important;
+    }
+    .pill-dock.rich-dock .pd-btn.active .pd-lbl,
+    .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu .pd-lbl {
+      color: inherit !important;
+      font-weight: 800 !important;
+    }
+    /* Keep shining sweep effect crisp on active tab */
+    .pill-dock.rich-dock .pd-btn.active::after {
+      background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.55) 50%, transparent 85%) !important;
+    }
+
+  
+    /* === DEEP ADD-EXPENSE MATCHED FLOATING DOCK === */
+    /* Deep elevated dock capsule matching theme depth */
+    .pill-dock.rich-dock {
+      background: var(--surface) !important;
+      border: 1.5px solid var(--border) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    body.has-dark-bg .pill-dock.rich-dock,
+    body[data-theme="taupe-amoled"] .pill-dock.rich-dock,
+    body[data-theme="midnight-teal"] .pill-dock.rich-dock,
+    body[data-theme="deep-pine"] .pill-dock.rich-dock,
+    body[data-theme="ocean-grain"] .pill-dock.rich-dock,
+    body[data-theme="slate-grain"] .pill-dock.rich-dock,
+    body[data-theme="dusty-rose"] .pill-dock.rich-dock {
+      background: rgba(24, 14, 15, 0.88) !important;
+      border: 1.4px solid rgba(217, 197, 169, 0.28) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 240, 220, 0.16) !important;
+    }
+
+    /* Active tab = EXACT same deep style as + Add Expense (var(--accent) + var(--on-accent) + glossy shine!) */
+    .pill-dock.rich-dock .pd-btn.active,
+    .pill-dock.rich-dock .pd-btn.pd-home.active,
+    .pill-dock.rich-dock .pd-btn.pd-budget.active,
+    .pill-dock.rich-dock .pd-btn.pd-report.active,
+    .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu,
+    body.has-dark-bg .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="taupe-amoled"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="midnight-teal"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="deep-pine"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="ocean-grain"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="slate-grain"] .pill-dock.rich-dock .pd-btn.active,
+    body[data-theme="dusty-rose"] .pill-dock.rich-dock .pd-btn.active,
+    body.has-dark-bg .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu,
+    body[data-theme="taupe-amoled"] .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu {
+      background: var(--accent) !important;
+      color: var(--on-accent) !important;
+      border: 1.2px solid rgba(255, 255, 255, 0.35) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+      transform: translate3d(0, -1px, 0) !important;
+    }
+    .pill-dock.rich-dock .pd-btn.active .pd-lbl,
+    .root-stage.drawer-open .pill-dock.rich-dock .pd-btn.pd-menu .pd-lbl {
+      color: var(--on-accent) !important;
+      font-weight: 800 !important;
+    }
+    .pill-dock.rich-dock .pd-btn.active::after {
+      background: linear-gradient(110deg, transparent 12%, rgba(255, 255, 255, 0.52) 50%, transparent 88%) !important;
+    }
+
+  
+    /* === SAGE OLIVE MAIN THEME HEADER & DOCK POLISH === */
+    body[data-theme="sage-olive"] .m3-ico-btn {
+      color: #FAFDF9 !important;
+    }
+    body[data-theme="sage-olive"] .pill-dock.rich-dock {
+      background: rgba(27, 48, 34, 0.84) !important;
+      border: 1.4px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: 0 12px 28px rgba(15, 28, 19, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+    body[data-theme="sage-olive"] .pill-dock.rich-dock .pd-btn:not(.active) {
+      color: rgba(247, 251, 246, 0.85) !important;
+    }
+    body[data-theme="sage-olive"] .side-drawer .dlang-btn:not(.active) {
+      color: rgba(250, 253, 249, 0.84) !important;
+    }
+    body[data-theme="sage-olive"] .side-drawer .drawer-name,
+    body[data-theme="sage-olive"] .side-drawer .drawer-hello {
+      color: #FAFDF9 !important;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3176,7 +3791,7 @@
       </div>
       <button class="drawer-upd-ico" id="dAppUpdate" type="button" title="App Update" aria-label="App Update">
         <span class="upd-spin-ico">🔄</span>
-        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.0.6</span>
+        <span class="upd-mini-ver" id="drawerUpdateBadge">v4.1.0</span>
       </button>
     </div>
     <button class="drawer-gmail-chip" id="drawerGmailChip" type="button">
@@ -3205,26 +3820,48 @@
     <div class="bg-dim-overlay" id="bgDimOverlay"></div>
     <div class="drawer-catch" id="drawerCatch"></div>
 
-    <header class="top-bar">
-      <div class="top-left">
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">
-          <span class="mb-fire-aura" aria-hidden="true"></span>
-          <span class="mb-spark sp1" aria-hidden="true"></span>
-          <span class="mb-spark sp2" aria-hidden="true"></span>
-          <span class="mb-spark sp3" aria-hidden="true"></span>
-          <span class="mb-spark sp4" aria-hidden="true"></span>
-          <span class="mb-ico">☰</span>
-        </button>
+    <header class="top-bar m3-header">
+      <div class="top-left m3-profile-tap" id="topProfileBtn" role="button" tabindex="0" aria-label="Wallet & Profile">
+        <div class="m3-avatar-ring">
+          <div class="m3-avatar-inner" id="topAvatarInitial">A</div>
+        </div>
         <div style="min-width:0;">
-          <div class="top-sub on-bg-muted" id="headerMonth">DECEMBER 2026</div>
-          <div class="top-title on-bg" id="headerTitle">Track Your Hisab!</div>
+          <div class="m3-user-name on-bg" id="headerUserName">Amar Hisab</div>
+          <div class="m3-user-sub on-bg-muted" id="headerTitle">Track Your Expenses!</div>
+          <div class="m3-user-meta on-bg-muted" id="headerMonth">DECEMBER 2026</div>
         </div>
       </div>
-      <div class="top-right">
-        <button class="menu-btn bell-quick-btn" id="quickRemBtn" type="button" title="Notification Reminder" aria-label="Notification Reminder">🔔<span class="bell-dot" id="topRemDot"></span></button>
-        <button class="menu-btn" id="quickThemeBtn" type="button" title="Themes & Background" aria-label="Themes">
-          <span class="tb-ico">🎨</span>
-          <span class="tb-star" aria-hidden="true">✨</span>
+      <div class="top-right m3-top-icons">
+        <button class="m3-ico-btn" id="quickThemeBtn" type="button" title="Themes & Background" aria-label="Themes">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="palGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="55%" stop-color="#6366F1"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z" fill="url(#palGrad)"/>
+            <circle cx="6.5" cy="11.5" r="1.45" fill="#F8FAFC"/>
+            <circle cx="9.5" cy="7.5" r="1.45" fill="#F8FAFC"/>
+            <circle cx="14.5" cy="7.5" r="1.45" fill="#F8FAFC"/>
+            <circle cx="17.5" cy="11.5" r="1.45" fill="#F8FAFC"/>
+          </svg>
+        </button>
+        <button class="m3-ico-btn" id="topCalBtn" type="button" title="Calendar Tracker" aria-label="Calendar">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="3.5"/>
+            <line x1="8" y1="2.2" x2="8" y2="5.6"/>
+            <line x1="12" y1="2.2" x2="12" y2="5.6"/>
+            <line x1="16" y1="2.2" x2="16" y2="5.6"/>
+            <text id="topCalDayNum" x="12" y="16.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="9.5" font-weight="800" font-family="Outfit, sans-serif">5</text>
+          </svg>
+        </button>
+        <button class="m3-ico-btn bell-quick-btn" id="quickRemBtn" type="button" title="Notification Reminder" aria-label="Notification Reminder">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+          <span class="bell-dot" id="topRemDot"></span>
         </button>
       </div>
     </header>
@@ -3435,6 +4072,26 @@
     </div>
 
     <button class="fab-khoroc" id="topAddBtn" type="button" data-i18n="fab_add">＋ Add Expense</button>
+
+    <!-- FLOATING PILL BOTTOM NAVIGATION BAR -->
+    <nav class="pill-dock rich-dock" id="pillDock" aria-label="Primary Navigation">
+      <button class="pd-btn pd-home active" data-bpage="0" type="button">
+        <span class="pd-ico-badge" aria-hidden="true">🏠</span>
+        <span class="pd-lbl" data-pnav="home">Home</span>
+      </button>
+      <button class="pd-btn pd-budget" data-bpage="1" type="button">
+        <span class="pd-ico-badge" aria-hidden="true">📊</span>
+        <span class="pd-lbl" data-pnav="budget">Budget</span>
+      </button>
+      <button class="pd-btn pd-report" data-bpage="3" type="button">
+        <span class="pd-ico-badge" aria-hidden="true">📄</span>
+        <span class="pd-lbl" data-pnav="report">Report</span>
+      </button>
+      <button class="pd-btn pd-menu" id="menuBtn" type="button" aria-label="Menu">
+        <span class="pd-ico-badge pd-fire-badge" aria-hidden="true">☰</span>
+        <span class="pd-lbl" data-pnav="menu">Menu</span>
+      </button>
+    </nav>
   </div>
 </div>
 
@@ -3709,7 +4366,7 @@
     </div>
 
     <div class="upd-card">
-      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.0.6</span></div>
+      <div class="upd-row"><span data-i18n="upd_inst">Installed Version</span><span id="updCurrVer">v4.1.0</span></div>
       <div class="upd-row"><span data-i18n="upd_latest">Latest Version</span><span id="updLatestVer">Checking...</span></div>
       <div class="upd-row"><span data-i18n="upd_size">APK Size</span><span id="updApkSize">—</span></div>
     </div>
@@ -3880,7 +4537,7 @@
   </div>
 </div>
 
-<!-- v4.0.6 CLEAN GMAIL & BACKUP SHEET -->
+<!-- v4.1.0 CLEAN GMAIL & BACKUP SHEET -->
 <div class="backdrop" id="backupSheet">
   <div class="sheet">
     <div class="handle"></div>
@@ -3926,7 +4583,7 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
         <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
           <div style="font-size:10px;color:#94A3B8;">App Version</div>
-          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.0.6</div>
+          <div style="font-size:14px;font-weight:800;color:#34D399;" id="admVer">v4.1.0</div>
         </div>
         <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px 11px;">
           <div style="font-size:10px;color:#94A3B8;">Total Records</div>
@@ -4007,10 +4664,10 @@
       balance: 0,
       income: 0,
       budget: 0,
-      theme: "taupe-amoled",
+      theme: "sage-olive",
       lang: "en",
       custom: { bg: "#01232C", surf: "#0A333E", acc: "#2DD4BF", txt: "#F1F8F8" },
-      bgPhoto: LUXURY_BGS.crimson,
+      bgPhoto: "",
       bgDim: 28,
       expenses: [],
       wallets: [
@@ -4033,10 +4690,10 @@
       balance: 0,
       income: 0,
       budget: 0,
-      theme: "taupe-amoled",
+      theme: "sage-olive",
       lang: keepLang || "en",
       custom: { bg: "#01232C", surf: "#0A333E", acc: "#2DD4BF", txt: "#F1F8F8" },
-      bgPhoto: LUXURY_BGS.crimson,
+      bgPhoto: "",
       bgDim: 28,
       lastSetupMonth: "",
       expenses: [],
@@ -4060,11 +4717,11 @@
       if (!Array.isArray(merged.debts)) merged.debts = [];
       if (!merged.gmail) merged.gmail = defaultState().gmail;
       if (merged.bgPhoto) merged.bgPhoto = resolveBgPhoto(merged.bgPhoto);
-      if (!merged.mainThemeAppliedV403 && merged.theme === "classic-light" && !merged.bgPhoto) {
-        merged.theme = "taupe-amoled";
-        merged.bgPhoto = LUXURY_BGS.crimson;
+      if (!merged.mainThemeAppliedV410) {
+        merged.theme = "sage-olive";
+        merged.bgPhoto = "";
         merged.bgDim = 28;
-        merged.mainThemeAppliedV403 = true;
+        merged.mainThemeAppliedV410 = true;
       }
       return merged;
     } catch { return defaultState(); }
@@ -4180,7 +4837,12 @@
     if (resolvedBg) {
       if (window.__lastBgUri !== resolvedBg) {
         window.__lastBgUri = resolvedBg;
-        shell.style.backgroundImage = `url(${resolvedBg})`;
+        const bgVal = `url(${resolvedBg})`;
+        shell.style.backgroundImage = bgVal;
+        const dr = document.querySelector(".side-drawer");
+        const rs = document.getElementById("rootStage");
+        if (dr) { dr.style.backgroundImage = bgVal; dr.style.backgroundSize = "cover"; dr.style.backgroundPosition = "center"; }
+        if (rs) { rs.style.backgroundImage = bgVal; rs.style.backgroundSize = "cover"; rs.style.backgroundPosition = "center"; }
       }
       dim.style.backgroundColor = `rgba(0, 0, 0, ${(state.bgDim ?? 25) / 100})`;
       const isDarkBg = (state.theme === "taupe-amoled" || state.theme === "midnight-teal" || state.theme === "deep-pine" || (state.bgDim ?? 25) >= 22);
@@ -4189,6 +4851,10 @@
       if (window.__lastBgUri !== "") {
         window.__lastBgUri = "";
         shell.style.backgroundImage = "none";
+        const dr = document.querySelector(".side-drawer");
+        const rs = document.getElementById("rootStage");
+        if (dr) dr.style.backgroundImage = "none";
+        if (rs) rs.style.backgroundImage = "none";
       }
       dim.style.backgroundColor = "rgba(0, 0, 0, 0)";
       document.body.classList.remove("has-dark-bg");
@@ -4212,6 +4878,7 @@
     document.getElementById("headerTitle").textContent = titles[page];
     document.querySelectorAll(".bnav-btn").forEach((b, i) => b.classList.toggle("active", i === page));
     document.querySelectorAll(".drawer-item[data-dpage]").forEach(b => b.classList.toggle("active", Number(b.dataset.dpage) === page));
+    if (typeof syncPillDockUI === "function") syncPillDockUI();
 
     const wasDrawerOpen = document.getElementById("rootStage").classList.contains("drawer-open");
     const pages = document.querySelectorAll("#slideTrack > .page");
@@ -4240,6 +4907,7 @@
   function render() {
     document.getElementById("drawerName").textContent = state.name || "Amar Hisab";
     document.getElementById("drawerInitial").textContent = (state.name || "A").trim().charAt(0).toUpperCase();
+    if (typeof syncPillDockUI === "function") syncPillDockUI();
 
     const monthLabel = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
     document.getElementById("headerMonth").textContent = monthLabel.toUpperCase();
@@ -5042,7 +5710,7 @@
   // =========================================================
   // IN-BUILT GITHUB APP UPDATER (LEFT MENU BAR)
   // =========================================================
-  const FALLBACK_VERSION = "4.0.6";
+  const FALLBACK_VERSION = "4.1.0";
   const GITHUB_LATEST_API = "https://api.github.com/repos/rifu4982/Amar-HIsab-App/releases/latest";
   const RELEASES_PAGE_URL = "https://github.com/rifu4982/Amar-HIsab-App/releases";
   const STORE_PAGE_URL = "https://rifu4982.github.io/Rifu-App/";
@@ -6499,6 +7167,9 @@
       };
     } else {
       nextState = freshBlankState(currentLang);
+      const rawPrefix = email.split("@")[0].replace(/[._-]+/g, " ").trim();
+      const niceName = rawPrefix ? rawPrefix.replace(/\b\w/g, c => c.toUpperCase()).slice(0, 22) : "Amar Hisab";
+      nextState.name = niceName;
       nextState.gmail = { loggedIn: true, email, autoSync: true, lastSyncedAt: nowStr };
     }
 
@@ -6534,6 +7205,13 @@
   window.onGoogleAccountPicked = function(email) {
     if (email) completeGmailSignIn(email);
   };
+  window.onGooglePickerFallback = function() {
+    const inp = document.getElementById("ggEmailInput");
+    if (inp) {
+      inp.focus();
+      toast(state.lang === "bn" ? "আপনার জিমেইল লিখে Continue চাপুন" : "Enter your Gmail address & tap Continue");
+    }
+  };
 
   function openGoogleAccountPicker() {
     try {
@@ -6550,10 +7228,8 @@
       Object.keys(cmap).forEach(em => { if (em && !saved.includes(em)) saved.push(em); });
     } catch {}
     if (state.gmail && state.gmail.email && !saved.includes(state.gmail.email)) saved.unshift(state.gmail.email);
-    ["rifat.hisab@gmail.com", "user2.demo@gmail.com"].forEach(e => {
-      if (!saved.includes(e)) saved.push(e);
-    });
-    listEl.innerHTML = saved.map(em => `
+    // Show only real Gmail accounts previously signed in on this device (no hardcoded fake emails)
+    listEl.innerHTML = saved.length ? saved.map(em => `
       <button class="gpick-row" type="button" data-gpick="${esc(em)}">
         <div class="gpick-av">${esc(em[0].toUpperCase())}</div>
         <div>
@@ -6561,7 +7237,7 @@
           <div style="font-size:11.5px;color:var(--text-muted);">${esc(em)}</div>
         </div>
       </button>
-    `).join("");
+    `).join("") : `<div style="font-size:12px;color:#64748B;padding:6px 2px 10px;">${state.lang === "bn" ? "নিচে আপনার নিজের জিমেইল ঠিকানা লিখে সাইন ইন করুন:" : "Enter your own Gmail address below to sign in:"}</div>`;
     listEl.querySelectorAll("[data-gpick]").forEach(b => {
       b.addEventListener("click", () => completeGmailSignIn(b.dataset.gpick));
     });
@@ -6820,8 +7496,51 @@
     document.body.classList.toggle("app-hidden", document.hidden);
   });
 
+  
+  // Wire Image-1 Header & Image-2 Floating Pill Bottom Dock
+  (function initModernHeaderAndDock() {
+    const dayEl = document.getElementById("topCalDayNum");
+    if (dayEl) dayEl.textContent = String(new Date().getDate());
+
+    document.getElementById("topProfileBtn")?.addEventListener("click", () => {
+      document.getElementById("dWallet")?.click();
+    });
+    document.getElementById("topCalBtn")?.addEventListener("click", () => goPage(2));
+    document.querySelectorAll(".pd-btn[data-bpage]").forEach(btn => {
+      btn.addEventListener("click", () => goPage(Number(btn.dataset.bpage)));
+    });
+  })();
+
+  function syncPillDockUI() {
+    document.querySelectorAll(".pd-btn[data-bpage]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.bpage) === page);
+    });
+    const isBn = state.lang === "bn";
+    const labels = isBn
+      ? { home: "হোম", budget: "বাজেট", report: "রিপোর্ট", lend: "দেনা-পাওনা", menu: "মেনু" }
+      : { home: "Home", budget: "Budget", report: "Report", lend: "Lend", menu: "Menu" };
+    document.querySelectorAll("[data-pnav]").forEach(el => {
+      const k = el.dataset.pnav;
+      if (labels[k]) el.textContent = labels[k];
+    });
+    const nm = document.getElementById("headerUserName");
+    const av = document.getElementById("topAvatarInitial");
+    const hm = document.getElementById("headerMonth");
+    if (nm) nm.textContent = state.name || "Amar Hisab";
+    if (av) av.textContent = (state.name || "A").trim().charAt(0).toUpperCase();
+    if (hm && state.gmail && state.gmail.loggedIn && state.gmail.email) {
+      hm.textContent = state.gmail.email;
+      hm.style.textTransform = "none";
+      hm.style.letterSpacing = "0.1px";
+    } else if (hm) {
+      hm.style.textTransform = "uppercase";
+      hm.style.letterSpacing = "0.55px";
+    }
+  }
+
   applyTheme();
   applyLanguage();
+  syncPillDockUI();
   render();
   goPage(0);
 })();

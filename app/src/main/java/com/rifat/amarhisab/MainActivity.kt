@@ -172,10 +172,15 @@ class MainActivity : Activity() {
             runOnUiThread {
                 try {
                     val intent = AccountManager.newChooseAccountIntent(
-                        null, null, arrayOf("com.google"), null, null, null, null
+                        null, null, arrayOf("com.google"),
+                        "Choose your Gmail account for Amar Hisab",
+                        null, null, null
                     )
                     startActivityForResult(intent, GOOGLE_ACCT_REQ)
                 } catch (_: Exception) {
+                    if (this@MainActivity::webView.isInitialized) {
+                        webView.evaluateJavascript("window.onGooglePickerFallback && window.onGooglePickerFallback()", null)
+                    }
                 }
             }
         }
@@ -247,9 +252,9 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.6"
+                packageManager.getPackageInfo(packageName, 0).versionName ?: "4.1.0"
             } catch (e: Exception) {
-                "4.0.6"
+                "4.1.0"
             }
         }
 
