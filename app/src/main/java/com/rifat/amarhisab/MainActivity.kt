@@ -6,6 +6,9 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlarmManager
 import android.app.NotificationManager
+import android.graphics.BitmapFactory
+import android.app.PendingIntent
+import android.app.NotificationChannel
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -255,6 +258,57 @@ class MainActivity : Activity() {
                 packageManager.getPackageInfo(packageName, 0).versionName ?: "4.1.0"
             } catch (e: Exception) {
                 "4.1.0"
+            }
+        }
+
+
+        @JavascriptInterface
+        fun showUpdateNotification(version: String, downloadUrl: String) {
+            runOnUiThread {
+                try {
+                    val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                    val chId = "amar_hisab_updates"
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        val ch = NotificationChannel(chId, "App Updates", NotificationManager.IMPORTANCE_HIGH).apply {
+                            description = "Alerts when a new Amar Hisab update is available"
+                            enableVibration(true)
+                        }
+                        nm.createNotificationChannel(ch)
+                    }
+                    val targetUrl = if (downloadUrl.isNotBlank()) downloadUrl else "https://github.com/rifu4982/Amar-HIsab-App/releases"
+                    val openIntent = Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    val piFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    } else {
+                        PendingIntent.FLAG_UPDATE_CURRENT
+                    }
+                    val pi = PendingIntent.getActivity(this@MainActivity, 4100, openIntent, piFlags)
+                    val largeIco = try {
+                        BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher)
+                    } catch (_: Exception) { null }
+
+                    val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        Notification.Builder(this@MainActivity, chId)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        Notification.Builder(this@MainActivity)
+                    }
+                    builder
+                        .setSmallIcon(R.drawable.ic_notif_hisab)
+                        .setContentTitle("🚀 Amar Hisab v$version Update Available!")
+                        .setContentText("Tap to download the latest Amar Hisab update.")
+                        .setAutoCancel(true)
+                        .setContentIntent(pi)
+                    if (largeIco != null) builder.setLargeIcon(largeIco)
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                        @Suppress("DEPRECATION")
+                        builder.setPriority(Notification.PRIORITY_HIGH)
+                    }
+                    nm.notify(4100, builder.build())
+                } catch (_: Exception) {
+                }
             }
         }
 

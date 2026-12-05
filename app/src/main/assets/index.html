@@ -5838,6 +5838,22 @@
         dlBtn.style.display = "block";
         if (autoPopup && !sessionStorage.getItem("amar_hisab_upd_popup_shown")) {
           sessionStorage.setItem("amar_hisab_upd_popup_shown", "1");
+          // 1. Fire native Android heads-up system notification popup
+          try {
+            if (window.AndroidBridge && typeof window.AndroidBridge.showUpdateNotification === "function") {
+              window.AndroidBridge.showUpdateNotification(tag, dlUrl);
+            }
+          } catch (_) {}
+          // 2. Show in-app heads-up notification banner + Update Modal popup
+          const nb = document.getElementById("notifBanner");
+          if (nb) {
+            const msgEl = document.getElementById("notifBannerMsg");
+            const tagEl = document.getElementById("notifSoundTag");
+            if (msgEl) msgEl.textContent = state.lang === "bn" ? ("🚀 নতুন আপডেট v" + tag + " এসেছে! ডাউনলোড করুন।") : ("🚀 Amar Hisab v" + tag + " Update Available!");
+            if (tagEl) tagEl.textContent = "Update v" + tag;
+            nb.classList.add("show");
+            setTimeout(() => nb.classList.remove("show"), 5000);
+          }
           document.getElementById("updateModal")?.classList.add("open");
         }
       } else {
@@ -7271,6 +7287,10 @@
     sessionStorage.setItem("amar_hisab_gg_skip", "1");
     document.getElementById("gmailGate").classList.remove("show");
     maybeShowMonthlyWalletSetup();
+    setTimeout(() => checkForAppUpdate(true, true), 1200);
+  });
+  window.addEventListener("online", () => {
+    setTimeout(() => checkForAppUpdate(true, true), 1500);
   });
 
   function updateRemGmailUI() {
